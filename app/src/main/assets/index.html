@@ -1244,10 +1244,11 @@
             </div>
         </div>
         <div class="mini-controls" onclick="event.stopPropagation()">
+            <button class="mini-btn" id="miniOfflineBtn" onclick="saveCurrentOffline()" title="Çevrimdışı Kaydet" style="color:#10B981; font-size:16px;">📶</button>
+            <button class="mini-btn" id="miniPlaylistBtn" onclick="openAddToPlaylistModal()" title="Çalma Listesi" style="color:#38BDF8; font-size:16px;">➕</button>
             <button class="mini-btn" id="miniPrevBtn" onclick="prevTrack()">⏮</button>
             <button class="mini-btn mini-play-btn" id="miniPlayBtn" onclick="togglePlay()">▶</button>
             <button class="mini-btn" id="miniNextBtn" onclick="nextTrack()">⏭</button>
-            <button class="mini-btn" id="miniFavBtn" onclick="toggleFavorite()" style="color:#EC4899; font-size:14px;">🤍</button>
         </div>
     </div>
 
@@ -1313,15 +1314,12 @@
             <button class="ctrl-btn" onclick="skipForward(10)" title="10s İleri" style="font-size:12px; font-weight:800; color:#38BDF8;">10 ⏩</button>
         </div>
 
-        <div class="modal-actions-row" id="modalActionsRow" style="display:flex; gap:8px;">
-            <button class="action-button-main" id="modalOfflineBtn" onclick="saveCurrentOffline()" style="flex:1; background:linear-gradient(135deg, #10B981, #059669);">
-                <span>📶 Çevrimdışı</span>
+        <div class="modal-actions-row" id="modalActionsRow" style="display:flex; gap:10px;">
+            <button class="action-button-main" id="modalOfflineBtn" onclick="saveCurrentOffline()" style="flex:1; background:linear-gradient(135deg, #10B981, #059669); font-weight:700; font-size:13px; padding:12px 8px; border-radius:14px; box-shadow:0 4px 15px rgba(16,185,129,0.3);">
+                <span>📶 Çevrimdışı Kaydet</span>
             </button>
-            <button class="action-button-secondary" id="modalLikeBtn" onclick="toggleFavorite()" style="flex:1; border-color:#EC4899; color:#EC4899;">
-                <span id="modalLikeIcon">🤍</span> <span id="modalLikeText">Favori</span>
-            </button>
-            <button class="action-button-secondary" onclick="openAddToPlaylistModal()" style="flex:1; border-color:#38BDF8; color:#38BDF8;">
-                <span>➕ Liste</span>
+            <button class="action-button-secondary" onclick="openAddToPlaylistModal()" style="flex:1; border:1px solid #38BDF8; color:#38BDF8; background:rgba(56,189,248,0.1); font-weight:700; font-size:13px; padding:12px 8px; border-radius:14px;">
+                <span>➕ Çalma Listesi</span>
             </button>
         </div>
     </div>
@@ -1616,9 +1614,8 @@
                     <div class="track-right">
                         <span class="track-duration">${t.duration || 'Full'}</span>
                         <div class="track-btn-stack">
-                            <button class="offline-badge-btn" onclick="event.stopPropagation(); quickSaveOffline(${i}, false)"><span>📶</span><span>Çevrimdışı</span></button>
-                            <button class="offline-badge-btn" style="background:rgba(236,72,153,0.15); border-color:rgba(236,72,153,0.4); color:#EC4899;" onclick="event.stopPropagation(); toggleFavIndex(${i})"><span>❤️</span><span>Favori</span></button>
-                            <button class="offline-badge-btn" style="background:rgba(56,189,248,0.18); border-color:rgba(56,189,248,0.5); color:#38BDF8;" onclick="event.stopPropagation(); openAddToPlaylistModal(CURRENT_PLAYLIST[${i}])"><span>➕</span><span>Liste</span></button>
+                            <button class="offline-badge-btn" onclick="event.stopPropagation(); quickSaveOffline(${i}, false)"><span>📶</span><span>Çevrimdışı Kaydet</span></button>
+                            <button class="offline-badge-btn" style="background:rgba(56,189,248,0.18); border-color:rgba(56,189,248,0.5); color:#38BDF8;" onclick="event.stopPropagation(); openAddToPlaylistModal(CURRENT_PLAYLIST[${i}])"><span>➕</span><span>Çalma Listesi</span></button>
                         </div>
                         <div class="play-btn-circle">${!isRadioMode && i === currentIndex && isPlaying ? '⏸' : '▶'}</div>
                     </div>
@@ -2146,9 +2143,8 @@
                         <div class="track-right">
                             <span class="track-duration">${t.duration || 'Full'}</span>
                             <div class="track-btn-stack">
-                                <button class="offline-badge-btn" onclick="event.stopPropagation(); quickSaveOffline(${actualIdx}, true)"><span>📶</span><span>Çevrimdışı</span></button>
-                                <button class="offline-badge-btn" style="background:rgba(236,72,153,0.15); border-color:rgba(236,72,153,0.4); color:#EC4899;" onclick="event.stopPropagation(); toggleSearchFavIndex(${actualIdx})"><span>❤️</span><span>Favori</span></button>
-                                <button class="offline-badge-btn" style="background:rgba(56,189,248,0.18); border-color:rgba(56,189,248,0.5); color:#38BDF8;" onclick="event.stopPropagation(); openAddToPlaylistModal(SEARCH_RESULTS[${actualIdx}])"><span>➕</span><span>Liste</span></button>
+                                <button class="offline-badge-btn" onclick="event.stopPropagation(); quickSaveOffline(${actualIdx}, true)"><span>📶</span><span>Çevrimdışı Kaydet</span></button>
+                                <button class="offline-badge-btn" style="background:rgba(56,189,248,0.18); border-color:rgba(56,189,248,0.5); color:#38BDF8;" onclick="event.stopPropagation(); openAddToPlaylistModal(SEARCH_RESULTS[${actualIdx}])"><span>➕</span><span>Çalma Listesi</span></button>
                             </div>
                             <div class="play-btn-circle">▶</div>
                         </div>
