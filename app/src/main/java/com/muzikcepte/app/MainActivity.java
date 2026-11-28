@@ -548,18 +548,15 @@ public class MainActivity extends AppCompatActivity {
                         productDetailsMap.put(pd.getProductId(), pd);
                         vipProductDetails = pd;
                     }
+                    syncPricesToWebView();
                 }
             }
         );
 
-        // 2. Subscriptions (Monthly & Weekly)
+        // 2. Subscriptions (Monthly)
         List<QueryProductDetailsParams.Product> subsList = new ArrayList<>();
         subsList.add(QueryProductDetailsParams.Product.newBuilder()
                 .setProductId(PRODUCT_ID_MONTHLY)
-                .setProductType(BillingClient.ProductType.SUBS)
-                .build());
-        subsList.add(QueryProductDetailsParams.Product.newBuilder()
-                .setProductId(PRODUCT_ID_WEEKLY)
                 .setProductType(BillingClient.ProductType.SUBS)
                 .build());
 
@@ -572,9 +569,39 @@ public class MainActivity extends AppCompatActivity {
                     for (ProductDetails pd : productDetailsResult.getProductDetailsList()) {
                         productDetailsMap.put(pd.getProductId(), pd);
                     }
+                    syncPricesToWebView();
                 }
             }
         );
+    }
+
+    private void syncPricesToWebView() {
+        runOnUiThread(() -> {
+            try {
+                String lifetimePrice = null;
+                ProductDetails lt = productDetailsMap.get(PRODUCT_ID_LIFETIME);
+                if (lt == null) lt = productDetailsMap.get(PRODUCT_ID_LIFETIME_LEGACY);
+                if (lt != null && lt.getOneTimePurchaseOfferDetails() != null) {
+                    lifetimePrice = lt.getOneTimePurchaseOfferDetails().getFormattedPrice();
+                }
+
+                String monthlyPrice = null;
+                ProductDetails mo = productDetailsMap.get(PRODUCT_ID_MONTHLY);
+                if (mo != null && mo.getSubscriptionOfferDetails() != null && !mo.getSubscriptionOfferDetails().isEmpty()) {
+                    ProductDetails.SubscriptionOfferDetails offer = mo.getSubscriptionOfferDetails().get(0);
+                    if (offer.getPricingPhases() != null && offer.getPricingPhases().getPricingPhaseList() != null && !offer.getPricingPhases().getPricingPhaseList().isEmpty()) {
+                        monthlyPrice = offer.getPricingPhases().getPricingPhaseList().get(0).getFormattedPrice();
+                    }
+                }
+
+                if (webView != null && (lifetimePrice != null || monthlyPrice != null)) {
+                    String js = "if(window.updateVipPrices) window.updateVipPrices(" +
+                            (lifetimePrice != null ? "'" + lifetimePrice + "'" : "null") + ", " +
+                            (monthlyPrice != null ? "'" + monthlyPrice + "'" : "null") + ");";
+                    webView.evaluateJavascript(js, null);
+                }
+            } catch (Exception ignored) {}
+        });
     }
 
     private void restorePreviousPurchases() {
