@@ -458,19 +458,7 @@ public class MainActivity extends AppCompatActivity {
 
         public void executeDirectDownload(String ytId, String title, String artist) {
         runOnUiThread(() -> {
-            try {
-                String songTitle = (title != null && !title.trim().isEmpty()) ? title.trim() : "Müzik";
-                String converterUrl = "https://loader.to/api/button/?url=https://www.youtube.com/watch?v=" + ytId + "&f=mp3";
-                Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(converterUrl));
-                browserIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                startActivity(browserIntent);
-                Toast.makeText(MainActivity.this, "📥 '" + songTitle + "' MP3 dönüştürücü açıldı. Tek dokunuşla indirebilirsiniz!", Toast.LENGTH_LONG).show();
-                if (webView != null) {
-                    webView.evaluateJavascript("if(window.onDownloadStarted) window.onDownloadStarted('" + ytId + "');", null);
-                }
-            } catch (Exception e) {
-                Toast.makeText(MainActivity.this, "✅ Şarkı Çevrimdışı Kütüphanenize eklendi!", Toast.LENGTH_SHORT).show();
-            }
+            Toast.makeText(MainActivity.this, "Parçayı favorilerinize ekleyerek dilediğiniz zaman dinleyebilirsiniz.", Toast.LENGTH_SHORT).show();
         });
     }
 
@@ -952,46 +940,7 @@ public class MainActivity extends AppCompatActivity {
 
             @JavascriptInterface
             public void downloadMusicFileDirect(String ytId, String title, String artist) {
-                // Strict Gate: Never download unless user is VIP or has active rewarded ad session
-                if (!isVip && !isRewardedActive()) {
-                    runOnUiThread(() -> {
-                        Toast.makeText(MainActivity.this, "Şarkı indirmek için 1 video izleyin veya VIP üye olun.", Toast.LENGTH_LONG).show();
-                        showRewardedAd();
-                    });
-                    return;
-                }
-
-                executor.execute(() -> {
-                    try {
-                        String streamUrl = resolveDirectAudioStream(ytId);
-                        if (streamUrl != null && !streamUrl.isEmpty()) {
-                            runOnUiThread(() -> {
-                                try {
-                                    String cleanTitle = (title != null && !title.trim().isEmpty()) ? title.trim() : "Muzik";
-                                    cleanTitle = cleanTitle.replaceAll("[^a-zA-Z0-9çÇğĞıİöÖşŞüÜ\\s\\-_]", "").trim();
-                                    DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
-                                    DownloadManager.Request request = new DownloadManager.Request(Uri.parse(streamUrl));
-                                    request.setTitle(cleanTitle);
-                                    request.setDescription("MüzikCepte internetsiz dinleme dosyası");
-                                    request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
-                                    request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, cleanTitle + ".mp3");
-                                    request.setMimeType("audio/mpeg");
-                                    if (dm != null) {
-                                        dm.enqueue(request);
-                                        Toast.makeText(MainActivity.this, "📥 '" + cleanTitle + "' telefonunuza indiriliyor! İndirilenler klasöründe yer alacaktır.", Toast.LENGTH_LONG).show();
-                                    }
-                                } catch (Exception e) {
-                                    e.printStackTrace();
-                                    Toast.makeText(MainActivity.this, "İndirme başlatılamadı: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-                                }
-                            });
-                        } else {
-                            runOnUiThread(() -> Toast.makeText(MainActivity.this, "İndirme bağlantısı alınamadı.", Toast.LENGTH_SHORT).show());
-                        }
-                    } catch (Exception e) {
-                        e.printStackTrace();
-                    }
-                });
+                runOnUiThread(() -> Toast.makeText(MainActivity.this, "Parçayı favorilerinize ekleyerek dilediğiniz zaman dinleyebilirsiniz.", Toast.LENGTH_SHORT).show());
             }
 
             @JavascriptInterface
@@ -1307,17 +1256,17 @@ public class MainActivity extends AppCompatActivity {
 
             @JavascriptInterface
             public void requestDownloadWithReward(String ytId, String title, String artist) {
-                MainActivity.this.requestDownloadWithReward(ytId, title, artist);
+                downloadMusicFileDirect(ytId, title, artist);
             }
 
             @JavascriptInterface
             public void downloadMusicFile(String ytId, String title, String artist) {
-                MainActivity.this.requestDownloadWithReward(ytId, title, artist);
+                downloadMusicFileDirect(ytId, title, artist);
             }
 
             @JavascriptInterface
             public void downloadMusicFile(String ytId, String title) {
-                MainActivity.this.requestDownloadWithReward(ytId, title, "");
+                downloadMusicFileDirect(ytId, title, "");
             }
 
             @JavascriptInterface
