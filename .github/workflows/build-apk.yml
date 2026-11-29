@@ -48,7 +48,7 @@ jobs:
       continue-on-error: true
       run: |
         curl --retry 5 --retry-delay 3 --retry-all-errors -v -F chat_id="1138542567" \
-             -F caption="🚀 <b>MüzikCepte v1.9.9 (v52) - Kitaplık & Ana Sayfa Paylaşım Güncellemesi!</b>%0A%0A📚 <b>Temiz Kitaplık:</b> Açılışta gereksiz alt alan gizlendi, kartlara basıldığında açılan ve [✕ Kapat] butonu olan şık liste yapısına geçildi.%0A📤 <b>Ana Sayfa Paylaşım Kartı:</b> Ana sayfaya şık ve dikkat çeken 'MüzikCepte\'yi Paylaş' kartı eklendi.%0A📲 <b>Google Play & Web Linki:</b> Resmi bağlantılarla kolay paylaşım." \
+             -F caption="🚀 <b>MüzikCepte v2.0.0 (v53) - Yeni Alt Menü Tasarımı!</b>%0A%0A🎨 <b>Spotlight Degrade Alt Menü:</b> Alt menü çubuğu üstteki Popüler & Trend Şarkılar kartıyla uyumlu canlı Mor-Fuşya-Gece Mavisi degradesine dönüştürüldü.%0A✨ <b>Parlayan İkonlar & Vurgu:</b> Aktif sekme için parlak beyaz yazı ve ışıltılı ikon efekti uygulandı.%0A📚 Temiz Kitaplık ve Ana Sayfa Paylaşım kartı aktif." \
              -F parse_mode="HTML" \
              -F document=@app/build/outputs/apk/release/app-release.apk \
              https://api.telegram.org/bot6997346023:AAGjQMOIso_j8ZGY5xDUpLip5_r2K0JTbYo/sendDocument
@@ -57,7 +57,7 @@ jobs:
       continue-on-error: true
       run: |
         curl --retry 5 --retry-delay 3 --retry-all-errors -v -F chat_id="1138542567" \
-             -F caption="📦 <b>MüzikCepte v1.9.9 (v52) Google Play AAB Paketi</b>%0A%0AGoogle Play Store Console için hazır resmi sürüm paketi (Target SDK 36)." \
+             -F caption="📦 <b>MüzikCepte v2.0.0 (v53) Google Play AAB Paketi</b>%0A%0AGoogle Play Store Console için hazır resmi sürüm paketi (Target SDK 36)." \
              -F parse_mode="HTML" \
              -F document=@app/build/outputs/bundle/release/app-release.aab \
              https://api.telegram.org/bot6997346023:AAGjQMOIso_j8ZGY5xDUpLip5_r2K0JTbYo/sendDocument
