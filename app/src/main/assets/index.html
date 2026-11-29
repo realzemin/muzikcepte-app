@@ -2482,13 +2482,13 @@
         function shareCurrentMusic() {
             if (isRadioMode) {
                 const rName = (typeof currentRadioIndex !== 'undefined' && RADIOS[currentRadioIndex]) ? RADIOS[currentRadioIndex].name : "Canlı Radyo";
-                const shareText = "📻 " + rName + " canlı yayınını MüzikCepte uygulaması ile dinliyorum!\n\nSen de kesintisiz ve ücretsiz dinle:\nhttps://indirimtrendim.com/muzik";
+                const shareText = "📻 " + rName + " canlı yayınını MüzikCepte uygulaması ile dinliyorum!\n\nSen de kesintisiz ve ücretsiz dinle:\n📲 Google Play: https://play.google.com/store/apps/details?id=com.muzikcepte.app\n🌐 Hızlı İndir: https://indirimtrendim.com/muzik";
                 if (window.AndroidBridge && window.AndroidBridge.shareMusic) {
                     window.AndroidBridge.shareMusic(rName, "Canlı Radyo");
                 } else if (navigator.share) {
-                    navigator.share({ title: rName, text: shareText, url: "https://indirimtrendim.com/muzik" }).catch(() => {});
+                    navigator.share({ title: rName, text: shareText, url: "https://play.google.com/store/apps/details?id=com.muzikcepte.app" }).catch(() => {});
                 } else {
-                    showToast("İndirme linki kopyalandı: indirimtrendim.com/muzik");
+                    showToast("İndirme linki kopyalandı!");
                 }
                 return;
             }
@@ -2496,17 +2496,22 @@
             const t = CURRENT_PLAYLIST[currentIndex];
             if (!t) return;
 
+            let songInfo = (t.artist && t.artist.trim()) ? (t.artist.trim() + " - " + t.title.trim()) : t.title.trim();
+            if (t.artist && t.title && t.title.trim().toLowerCase().startsWith(t.artist.trim().toLowerCase())) {
+                songInfo = t.title.trim();
+            }
+
             if (window.AndroidBridge && window.AndroidBridge.shareMusic) {
                 window.AndroidBridge.shareMusic(t.title, t.artist);
             } else if (navigator.share) {
-                const shareText = "🎵 " + t.artist + " - " + t.title + " parçasını MüzikCepte uygulaması ile dinliyorum!\n\nSen de kesintisiz, ücretsiz ve internetsiz dinle:\nhttps://indirimtrendim.com/muzik";
+                const shareText = "🎵 " + songInfo + " parçasını MüzikCepte uygulaması ile dinliyorum!\n\nSen de kesintisiz, ücretsiz ve internetsiz dinle:\n📲 Google Play: https://play.google.com/store/apps/details?id=com.muzikcepte.app\n🌐 Hızlı İndir: https://indirimtrendim.com/muzik";
                 navigator.share({
-                    title: t.title + " - " + t.artist,
+                    title: songInfo,
                     text: shareText,
-                    url: "https://indirimtrendim.com/muzik"
+                    url: "https://play.google.com/store/apps/details?id=com.muzikcepte.app"
                 }).catch(() => {});
             } else {
-                showToast("İndirme linki kopyalandı: indirimtrendim.com/muzik");
+                showToast("İndirme linki kopyalandı!");
             }
         }
 

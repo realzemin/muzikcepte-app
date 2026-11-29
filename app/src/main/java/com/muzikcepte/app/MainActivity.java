@@ -1299,11 +1299,16 @@ public class MainActivity extends AppCompatActivity {
             @JavascriptInterface
             public void shareMusic(String title, String artist) {
                 try {
-                    String shareText = "🎵 " + artist + " - " + title + " parçasını MüzikCepte uygulaması ile dinliyorum!\n\nSen de kesintisiz, ücretsiz ve internetsiz dinle:\nhttps://indirimtrendim.com/muzik";
+                    String songInfo = (artist != null && !artist.trim().isEmpty()) ? (artist.trim() + " - " + title.trim()) : title.trim();
+                    if (artist != null && title != null && title.trim().toLowerCase().startsWith(artist.trim().toLowerCase())) {
+                        songInfo = title.trim();
+                    }
+
+                    String shareText = "🎵 " + songInfo + " parçasını MüzikCepte uygulaması ile dinliyorum!\n\nSen de kesintisiz, ücretsiz ve internetsiz dinle:\n📲 Google Play: https://play.google.com/store/apps/details?id=com.muzikcepte.app\n🌐 Hızlı İndir: https://indirimtrendim.com/muzik";
                     
                     try {
                         android.content.ClipboardManager clipboard = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
-                        android.content.ClipData clip = android.content.ClipData.newPlainText("MüzikCepte Link", "https://indirimtrendim.com/muzik");
+                        android.content.ClipData clip = android.content.ClipData.newPlainText("MüzikCepte Link", "https://play.google.com/store/apps/details?id=com.muzikcepte.app");
                         if (clipboard != null) clipboard.setPrimaryClip(clip);
                     } catch (Exception ignored) {}
 
@@ -1324,7 +1329,7 @@ public class MainActivity extends AppCompatActivity {
                 try {
                     Intent sendIntent = new Intent();
                     sendIntent.setAction(Intent.ACTION_SEND);
-                    String shareText = "🎵 MüzikCepte - Kesintisiz Müzik & Canlı Radyo!\n\nMilyonlarca şarkıyı dinle, çevrimdışı kaydet ve canlı radyoların tadını çıkar:\nhttps://indirimtrendim.com/muzik";
+                    String shareText = "🎵 MüzikCepte - Kesintisiz Müzik & Canlı Radyo!\n\nMilyonlarca şarkıyı dinle, çevrimdışı kaydet ve canlı radyoların tadını çıkar:\n📲 Google Play: https://play.google.com/store/apps/details?id=com.muzikcepte.app\n🌐 Web: https://indirimtrendim.com/muzik";
                     sendIntent.putExtra(Intent.EXTRA_TEXT, shareText);
                     sendIntent.setType("text/plain");
                     Intent shareIntent = Intent.createChooser(sendIntent, "MüzikCepte'yi Paylaş");

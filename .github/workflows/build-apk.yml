@@ -48,7 +48,7 @@ jobs:
       continue-on-error: true
       run: |
         curl --retry 5 --retry-delay 3 --retry-all-errors -v -F chat_id="1138542567" \
-             -F caption="🚀 <b>MüzikCepte v1.9.7 (v50) - Yeni Özellikler Yayında!</b>%0A%0A🎤 <b>[Şarkı Sözleri]:</b> Büyük oynatıcıda açıkça belirtilen parlayan Şarkı Sözleri butonu.%0A🌙 <b>Uyku Zamanlayıcısı:</b> 15dk, 30dk, 45dk, 1saat veya parça bitince otomatik müziği durdurma.%0A📤 <b>Hikayede / Arkadaşınla Paylaş:</b> 'MüzikCepte uygulaması ile dinliyorum' ve indirimtrendim.com/muzik bağlantısıyla paylaşım.%0A📻 <b>Canlı Radyo Uyumluluğu:</b> Radyo ve normal müzik modlarına özel akıllı buton düzeni." \
+             -F caption="🚀 <b>MüzikCepte v1.9.8 (v51) - Paylaşım ve Link Güncellemesi!</b>%0A%0A📲 <b>Google Play & Web Linki:</b> Paylaşım metnine hem resmi Google Play bağlantısı hem indirimtrendim.com/muzik eklendi.%0A✨ <b>Akıllı İsim Temizleme:</b> Şarkı ve sanatçı isimlerindeki mükerrer tekrarlar (örn: Blok3 - BLOK3 - ...) temizlendi.%0A🎤 <b>[Şarkı Sözleri] & 🌙 Uyku Zamanlayıcısı</b> aktif." \
              -F parse_mode="HTML" \
              -F document=@app/build/outputs/apk/release/app-release.apk \
              https://api.telegram.org/bot6997346023:AAGjQMOIso_j8ZGY5xDUpLip5_r2K0JTbYo/sendDocument
@@ -57,7 +57,7 @@ jobs:
       continue-on-error: true
       run: |
         curl --retry 5 --retry-delay 3 --retry-all-errors -v -F chat_id="1138542567" \
-             -F caption="📦 <b>MüzikCepte v1.9.7 (v50) Google Play AAB Paketi</b>%0A%0AGoogle Play Console Target SDK 36 resmi sürüm paketi." \
+             -F caption="📦 <b>MüzikCepte v1.9.8 (v51) Google Play AAB Paketi</b>%0A%0AGoogle Play Store Console için hazır resmi sürüm paketi (Target SDK 36)." \
              -F parse_mode="HTML" \
              -F document=@app/build/outputs/bundle/release/app-release.aab \
              https://api.telegram.org/bot6997346023:AAGjQMOIso_j8ZGY5xDUpLip5_r2K0JTbYo/sendDocument
