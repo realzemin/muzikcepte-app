@@ -969,6 +969,26 @@
             text-align: center;
         }
 
+        .timer-opt-btn {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 13px 16px;
+            color: #E2E8F0;
+            font-size: 14px;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.2s;
+        }
+        .timer-opt-btn:active {
+            background: rgba(56, 189, 248, 0.2);
+            border-color: #38BDF8;
+        }
+
         /* Lyrics Sheet */
         .lyrics-sheet {
             position: fixed;
@@ -1277,7 +1297,19 @@
         <div class="modal-top-bar">
             <button class="icon-btn" onclick="closeFullPlayer()">▼</button>
             <span id="fullHeaderMode" style="font-size:12px; font-weight:700; color:var(--text-sub); letter-spacing:1px;">MÜZİK OYNATILIYOR</span>
-            <button class="icon-btn" onclick="openLyrics()">🎤</button>
+            <div style="display:flex; align-items:center; gap:8px;">
+                <button class="icon-btn" id="fullSleepTimerBtn" onclick="openSleepTimerModal()" title="Uyku Zamanlayıcısı" style="position:relative;">
+                    <span>🌙</span>
+                    <span id="sleepTimerBadge" style="display:none; position:absolute; top:-4px; right:-4px; background:#38BDF8; color:#0F172A; font-size:9px; font-weight:900; border-radius:10px; padding:1px 5px; box-shadow:0 0 6px rgba(56,189,248,0.8);"></span>
+                </button>
+                <button class="icon-btn" onclick="shareCurrentMusic()" title="Şarkıyı Paylaş">
+                    <span>📤</span>
+                </button>
+                <button class="lyrics-pill-btn" id="fullLyricsBtn" onclick="openLyrics()" style="background:linear-gradient(135deg, rgba(56,189,248,0.22), rgba(99,102,241,0.28)); border:1.5px solid #38BDF8; border-radius:20px; padding:6px 12px; font-size:12px; font-weight:800; color:#38BDF8; display:flex; align-items:center; gap:5px; box-shadow:0 0 12px rgba(56,189,248,0.35); cursor:pointer;">
+                    <span style="font-size:14px;">🎤</span>
+                    <span>Şarkı Sözleri</span>
+                </button>
+            </div>
         </div>
 
         <div class="big-vinyl-wrap">
@@ -1332,6 +1364,28 @@
         </div>
         <div class="lyrics-content" id="lyricsContent">
             Şarkı sözleri aranıyor...
+        </div>
+    </div>
+
+    <!-- Sleep Timer Sheet -->
+    <div class="lyrics-sheet" id="sleepTimerSheet" style="height:auto; max-height:85%;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-size:20px;">🌙</span>
+                <span style="font-weight:800; font-size:17px; color:#fff;">Uyku Zamanlayıcısı</span>
+            </div>
+            <button class="icon-btn" onclick="closeSleepTimerModal()">✕</button>
+        </div>
+        <p style="font-size:12px; color:var(--text-sub); margin-bottom:16px;">
+            Müziğin otomatik duracağı süreyi seçin:
+        </p>
+        <div style="display:flex; flex-direction:column; gap:10px;" id="sleepTimerOptionsList">
+            <button class="timer-opt-btn" onclick="setSleepTimer(15)"><span>⏱️ 15 Dakika sonra</span></button>
+            <button class="timer-opt-btn" onclick="setSleepTimer(30)"><span>⏱️ 30 Dakika sonra</span> <span style="font-size:11px; color:#F59E0B; font-weight:800; margin-left:6px;">(Önerilen)</span></button>
+            <button class="timer-opt-btn" onclick="setSleepTimer(45)"><span>⏱️ 45 Dakika sonra</span></button>
+            <button class="timer-opt-btn" onclick="setSleepTimer(60)"><span>⏱️ 1 Saat sonra</span></button>
+            <button class="timer-opt-btn" onclick="setSleepTimer(-1)"><span>🎵 Bu Şarkı Bitince</span></button>
+            <button class="timer-opt-btn" id="timerCancelBtn" onclick="setSleepTimer(0)" style="border-color:rgba(239,68,68,0.4); color:#EF4444; display:none;"><span>❌ Zamanlayıcıyı Kapat</span></button>
         </div>
     </div>
 
@@ -1688,6 +1742,7 @@
             document.getElementById('seekbarContainer').style.display = 'none';
             document.getElementById('radioLiveBar').style.display = 'block';
             document.getElementById('modalActionsRow').style.display = 'none';
+            const lyBtn = document.getElementById('fullLyricsBtn'); if (lyBtn) lyBtn.style.display = 'none';
 
             updatePlayButtons();
             renderRadios();
@@ -1738,6 +1793,7 @@
             document.getElementById('seekbarContainer').style.display = 'block';
             document.getElementById('radioLiveBar').style.display = 'none';
             document.getElementById('modalActionsRow').style.display = 'flex';
+            const lyBtn = document.getElementById('fullLyricsBtn'); if (lyBtn) lyBtn.style.display = 'flex';
 
             // Şarkı çalmaya başlayınca doğrudan büyük player açılsın
             openFullPlayer();
@@ -1828,6 +1884,13 @@
         }
 
         function nextTrack() {
+            if (sleepTimerSongEnd) {
+                sleepTimerSongEnd = false;
+                setSleepTimer(0);
+                if (isPlaying) togglePlay();
+                showToast("🌙 Şarkı bitti, uyku zamanlayıcısı müziği durdurdu.");
+                return;
+            }
             if (isRadioMode) {
                 const nextIdx = (currentRadioIndex + 1) % RADIOS.length;
                 playRadio(nextIdx);
@@ -2323,6 +2386,128 @@
 
         function closeLyrics() {
             document.getElementById('lyricsSheet').classList.remove('active');
+        }
+
+        // ==========================================
+        // UYKU ZAMANLAYICISI (SLEEP TIMER)
+        // ==========================================
+        let sleepTimerId = null;
+        let sleepTimerEndTime = null;
+        let sleepTimerSongEnd = false;
+        let sleepTimerInterval = null;
+
+        function openSleepTimerModal() {
+            const sheet = document.getElementById('sleepTimerSheet');
+            if (sheet) sheet.classList.add('active');
+        }
+
+        function closeSleepTimerModal() {
+            const sheet = document.getElementById('sleepTimerSheet');
+            if (sheet) sheet.classList.remove('active');
+        }
+
+        function setSleepTimer(minutes) {
+            if (sleepTimerId) {
+                clearTimeout(sleepTimerId);
+                sleepTimerId = null;
+            }
+            if (sleepTimerInterval) {
+                clearInterval(sleepTimerInterval);
+                sleepTimerInterval = null;
+            }
+            sleepTimerEndTime = null;
+            sleepTimerSongEnd = false;
+
+            const badge = document.getElementById('sleepTimerBadge');
+            const cancelBtn = document.getElementById('timerCancelBtn');
+
+            if (minutes === 0) {
+                if (badge) badge.style.display = 'none';
+                if (cancelBtn) cancelBtn.style.display = 'none';
+                showToast("🌙 Uyku zamanlayıcısı kapatıldı.");
+                closeSleepTimerModal();
+                return;
+            }
+
+            if (minutes === -1) {
+                sleepTimerSongEnd = true;
+                if (badge) {
+                    badge.innerText = "SON";
+                    badge.style.display = 'block';
+                }
+                if (cancelBtn) cancelBtn.style.display = 'block';
+                showToast("🎵 Müzik bu şarkı bitince durdurulacak.");
+                closeSleepTimerModal();
+                return;
+            }
+
+            sleepTimerEndTime = Date.now() + minutes * 60 * 1000;
+            if (badge) {
+                badge.innerText = minutes + "m";
+                badge.style.display = 'block';
+            }
+            if (cancelBtn) cancelBtn.style.display = 'block';
+            showToast(`🌙 Uyku zamanlayıcısı ayarlandı: ${minutes} dakika sonra duracak.`);
+            closeSleepTimerModal();
+
+            sleepTimerInterval = setInterval(() => {
+                if (!sleepTimerEndTime) return;
+                const remaining = Math.max(0, Math.ceil((sleepTimerEndTime - Date.now()) / 60000));
+                if (badge) {
+                    if (remaining > 0) {
+                        badge.innerText = remaining + "m";
+                    } else {
+                        badge.style.display = 'none';
+                    }
+                }
+            }, 30000);
+
+            sleepTimerId = setTimeout(() => {
+                if (isPlaying) {
+                    togglePlay();
+                }
+                if (window.AndroidBridge && window.AndroidBridge.pausePlayback) {
+                    window.AndroidBridge.pausePlayback();
+                }
+                if (badge) badge.style.display = 'none';
+                if (cancelBtn) cancelBtn.style.display = 'none';
+                if (sleepTimerInterval) clearInterval(sleepTimerInterval);
+                showToast("🌙 Uyku zamanlayıcısı doldu, müzik durduruldu.");
+            }, minutes * 60 * 1000);
+        }
+
+        // ==========================================
+        // PAYLAŞ (SHARE MUSIC & RADIO)
+        // ==========================================
+        function shareCurrentMusic() {
+            if (isRadioMode) {
+                const rName = (typeof currentRadioIndex !== 'undefined' && RADIOS[currentRadioIndex]) ? RADIOS[currentRadioIndex].name : "Canlı Radyo";
+                const shareText = "📻 " + rName + " canlı yayınını MüzikCepte uygulaması ile dinliyorum!\n\nSen de kesintisiz ve ücretsiz dinle:\nhttps://indirimtrendim.com/muzik";
+                if (window.AndroidBridge && window.AndroidBridge.shareMusic) {
+                    window.AndroidBridge.shareMusic(rName, "Canlı Radyo");
+                } else if (navigator.share) {
+                    navigator.share({ title: rName, text: shareText, url: "https://indirimtrendim.com/muzik" }).catch(() => {});
+                } else {
+                    showToast("İndirme linki kopyalandı: indirimtrendim.com/muzik");
+                }
+                return;
+            }
+
+            const t = CURRENT_PLAYLIST[currentIndex];
+            if (!t) return;
+
+            if (window.AndroidBridge && window.AndroidBridge.shareMusic) {
+                window.AndroidBridge.shareMusic(t.title, t.artist);
+            } else if (navigator.share) {
+                const shareText = "🎵 " + t.artist + " - " + t.title + " parçasını MüzikCepte uygulaması ile dinliyorum!\n\nSen de kesintisiz, ücretsiz ve internetsiz dinle:\nhttps://indirimtrendim.com/muzik";
+                navigator.share({
+                    title: t.title + " - " + t.artist,
+                    text: shareText,
+                    url: "https://indirimtrendim.com/muzik"
+                }).catch(() => {});
+            } else {
+                showToast("İndirme linki kopyalandı: indirimtrendim.com/muzik");
+            }
         }
 
         window.onLyricsLoaded = function(data) {
