@@ -864,19 +864,14 @@ public class MainActivity extends AppCompatActivity {
                                 }
                             });
                         } else {
-                            // RapidAPI kota aşıldıysa veya ses akışı alınamadıysa doğrudan YouTube IFrame ile kesintisiz çal
                             runOnUiThread(() -> {
-                                if (webView != null) {
-                                    webView.evaluateJavascript("if(window.playViaYtPlayer) window.playViaYtPlayer('" + ytId + "');", null);
-                                }
+                                Toast.makeText(MainActivity.this, "Ses akışı alınamadı, internet bağlantınızı kontrol edin.", Toast.LENGTH_SHORT).show();
                             });
                         }
                     } catch (Exception e) {
                         e.printStackTrace();
                         runOnUiThread(() -> {
-                            if (webView != null) {
-                                webView.evaluateJavascript("if(window.playViaYtPlayer) window.playViaYtPlayer('" + ytId + "');", null);
-                            }
+                            Toast.makeText(MainActivity.this, "Ses akışı alınamadı.", Toast.LENGTH_SHORT).show();
                         });
                     }
                 });
@@ -1117,8 +1112,8 @@ public class MainActivity extends AppCompatActivity {
                 conn.setRequestProperty("X-RapidAPI-Key", apiKey.trim());
                 conn.setRequestProperty("X-RapidAPI-Host", "youtube-mp36.p.rapidapi.com");
                 conn.setRequestProperty("User-Agent", "MuzikCepte/1.8.5");
-                conn.setConnectTimeout(6000);
-                conn.setReadTimeout(8000);
+                conn.setConnectTimeout(10000);
+                conn.setReadTimeout(15000);
 
                 int code = conn.getResponseCode();
                 if (code == 200) {
@@ -1174,7 +1169,7 @@ public class MainActivity extends AppCompatActivity {
                     conn.setRequestProperty("User-Agent", "com.google.android.youtube/20.10.38 (Linux; U; Android 14; TR) gzip");
                     conn.setDoOutput(true);
                     conn.setConnectTimeout(8000);
-                    conn.setReadTimeout(8000);
+                    conn.setReadTimeout(15000);
 
                     try (OutputStream os = conn.getOutputStream()) {
                         os.write(postBytes);

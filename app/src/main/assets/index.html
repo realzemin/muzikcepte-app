@@ -1636,28 +1636,7 @@
         const radioAudio = document.getElementById('liveRadioPlayer');
 
         // Native Android C++ MediaPlayer Callbacks (Stutter-Free Pure Audio Engine)
-        let isNativeMode = false;
-
-        window.setPlaybackMode = function(mode) {
-            isNativeMode = (mode === 'native');
-        };
-
-        window.playViaYtPlayer = function(ytId) {
-            isNativeMode = false;
-            if (ytPlayer && ytReady && ytPlayer.loadVideoById) {
-                ytPlayer.loadVideoById({ videoId: ytId });
-                isPlaying = true;
-                isUserPaused = false;
-                updatePlayButtons();
-                startProgress();
-                notifyAndroidBackground(true);
-            } else {
-                pendingTrackToPlay = ytId;
-            }
-        };
-
         window.onNativeProgress = function(cur, dur) {
-            if (!isNativeMode) return;
             if (isSeeking) return;
             const curEl = document.getElementById('currentTime');
             const totEl = document.getElementById('totalDuration');
@@ -1943,18 +1922,16 @@
             updatePlayButtons();
             updateFavBadges();
 
-            // 1. Önce RapidAPI Saf MP3 Native Akış Motoru (Kotası varsa doğrudan saf sesle çalar)
+            // Hardware C++ Android Audio Streamer via RapidAPI MP3 (100% Pure Audio, Zero Video, Instant Buffering)
             if (window.AndroidBridge && window.AndroidBridge.playTrackNative) {
                 if (ytPlayer && ytReady && ytPlayer.pauseVideo) {
                     try { ytPlayer.pauseVideo(); } catch(e){}
                 }
                 window.AndroidBridge.playTrackNative(t.id, t.title, t.artist, t.art || t.thumb || '');
             } else if (ytPlayer && ytReady && ytPlayer.loadVideoById) {
-                isNativeMode = false;
                 ytPlayer.loadVideoById({
                     videoId: t.id
                 });
-                startProgress();
             } else {
                 pendingTrackToPlay = t.id;
             }
@@ -1984,7 +1961,7 @@
         }
 
         function togglePlay() {
-            if (isNativeMode && window.AndroidBridge && window.AndroidBridge.toggleNativePlayback) {
+            if (window.AndroidBridge && window.AndroidBridge.toggleNativePlayback) {
                 window.AndroidBridge.toggleNativePlayback();
                 isPlaying = !isPlaying;
                 isUserPaused = !isPlaying;
@@ -3287,7 +3264,7 @@
             }
             const targetSec = Math.round((parseFloat(val) / 100) * dur);
 
-            if (isNativeMode && window.AndroidBridge && window.AndroidBridge.seekTo) {
+            if (window.AndroidBridge && window.AndroidBridge.seekTo) {
                 window.AndroidBridge.seekTo(targetSec);
             } else if (!isRadioMode && ytPlayer && ytReady && ytPlayer.seekTo) {
                 try {
@@ -3303,7 +3280,7 @@
         }
 
         function skipBackward(sec = 10) {
-            if (isNativeMode && window.AndroidBridge && window.AndroidBridge.skipSeconds) {
+            if (window.AndroidBridge && window.AndroidBridge.skipSeconds) {
                 window.AndroidBridge.skipSeconds(-sec);
                 return;
             }
@@ -3322,7 +3299,7 @@
         }
 
         function skipForward(sec = 10) {
-            if (isNativeMode && window.AndroidBridge && window.AndroidBridge.skipSeconds) {
+            if (window.AndroidBridge && window.AndroidBridge.skipSeconds) {
                 window.AndroidBridge.skipSeconds(sec);
                 return;
             }
