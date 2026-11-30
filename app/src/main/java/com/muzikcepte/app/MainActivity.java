@@ -1096,7 +1096,7 @@ public class MainActivity extends AppCompatActivity {
 
 
     private final java.util.concurrent.ConcurrentHashMap<String, String> rapidAudioCache = new java.util.concurrent.ConcurrentHashMap<>();
-    private static final String[] RAPID_API_KEYS = {
+    private final String[] RAPID_API_KEYS = {
         "b679f59925mshde76e681de5fc13p1f973ejsn08126948d58f"
     };
 
