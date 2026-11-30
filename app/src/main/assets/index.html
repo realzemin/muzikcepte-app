@@ -1560,7 +1560,28 @@
         const radioAudio = document.getElementById('liveRadioPlayer');
 
         // Native Android C++ MediaPlayer Callbacks (Stutter-Free Pure Audio Engine)
+        let isNativeMode = false;
+
+        window.setPlaybackMode = function(mode) {
+            isNativeMode = (mode === 'native');
+        };
+
+        window.playViaYtPlayer = function(ytId) {
+            isNativeMode = false;
+            if (ytPlayer && ytReady && ytPlayer.loadVideoById) {
+                ytPlayer.loadVideoById({ videoId: ytId });
+                isPlaying = true;
+                isUserPaused = false;
+                updatePlayButtons();
+                startProgress();
+                notifyAndroidBackground(true);
+            } else {
+                pendingTrackToPlay = ytId;
+            }
+        };
+
         window.onNativeProgress = function(cur, dur) {
+            if (!isNativeMode) return;
             if (isSeeking) return;
             const curEl = document.getElementById('currentTime');
             const totEl = document.getElementById('totalDuration');
@@ -1846,15 +1867,30 @@
             updatePlayButtons();
             updateFavBadges();
 
-            // Hardware C++ Android Audio Streamer via RapidAPI MP3 (100% Pure Audio, Zero Video, Instant Buffering)
-            if (window.AndroidBridge && window.AndroidBridge.playTrackNative) {
-                window.AndroidBridge.playTrackNative(t.id, t.title, t.artist, t.art || t.thumb || '');
-            } else if (ytPlayer && ytReady && ytPlayer.loadVideoById) {
-                ytPlayer.loadVideoById({
-                    videoId: t.id
-                });
+            // Çevrimdışı kayıtlı şarkı kontrolü
+            const isOffline = (window.AndroidBridge && window.AndroidBridge.isTrackOffline && window.AndroidBridge.isTrackOffline(t.id));
+            if (isOffline) {
+                isNativeMode = true;
+                if (ytPlayer && ytReady && ytPlayer.pauseVideo) {
+                    try { ytPlayer.pauseVideo(); } catch(e){}
+                }
+                if (window.AndroidBridge && window.AndroidBridge.playTrackNative) {
+                    window.AndroidBridge.playTrackNative(t.id, t.title, t.artist, t.art || t.thumb || '');
+                }
             } else {
-                pendingTrackToPlay = t.id;
+                // Online Şarkı: Resmi YouTube IFrame Motoru (Kotaya takılmaz, 429 hatası vermez, kesintisiz döngüde çalar)
+                isNativeMode = false;
+                if (window.AndroidBridge && window.AndroidBridge.stopNativePlayback) {
+                    window.AndroidBridge.stopNativePlayback();
+                }
+                if (ytPlayer && ytReady && ytPlayer.loadVideoById) {
+                    ytPlayer.loadVideoById({
+                        videoId: t.id
+                    });
+                } else {
+                    pendingTrackToPlay = t.id;
+                }
+                startProgress();
             }
 
             notifyAndroidBackground(true);
@@ -1882,7 +1918,7 @@
         }
 
         function togglePlay() {
-            if (window.AndroidBridge && window.AndroidBridge.toggleNativePlayback) {
+            if (isNativeMode && window.AndroidBridge && window.AndroidBridge.toggleNativePlayback) {
                 window.AndroidBridge.toggleNativePlayback();
                 isPlaying = !isPlaying;
                 isUserPaused = !isPlaying;
@@ -1901,10 +1937,12 @@
                     isUserPaused = true;
                     ytPlayer.pauseVideo();
                     isPlaying = false;
+                    stopProgress();
                 } else {
                     isUserPaused = false;
                     ytPlayer.playVideo();
                     isPlaying = true;
+                    startProgress();
                 }
             }
             updatePlayButtons();
@@ -3183,7 +3221,7 @@
             }
             const targetSec = Math.round((parseFloat(val) / 100) * dur);
 
-            if (window.AndroidBridge && window.AndroidBridge.seekTo) {
+            if (isNativeMode && window.AndroidBridge && window.AndroidBridge.seekTo) {
                 window.AndroidBridge.seekTo(targetSec);
             } else if (!isRadioMode && ytPlayer && ytReady && ytPlayer.seekTo) {
                 try {
@@ -3199,7 +3237,7 @@
         }
 
         function skipBackward(sec = 10) {
-            if (window.AndroidBridge && window.AndroidBridge.skipSeconds) {
+            if (isNativeMode && window.AndroidBridge && window.AndroidBridge.skipSeconds) {
                 window.AndroidBridge.skipSeconds(-sec);
                 return;
             }
@@ -3218,7 +3256,7 @@
         }
 
         function skipForward(sec = 10) {
-            if (window.AndroidBridge && window.AndroidBridge.skipSeconds) {
+            if (isNativeMode && window.AndroidBridge && window.AndroidBridge.skipSeconds) {
                 window.AndroidBridge.skipSeconds(sec);
                 return;
             }

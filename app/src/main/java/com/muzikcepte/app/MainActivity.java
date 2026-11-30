@@ -808,6 +808,24 @@ public class MainActivity extends AppCompatActivity {
             }
 
             @JavascriptInterface
+            public boolean isTrackOffline(String ytId) {
+                if (ytId == null || ytId.trim().isEmpty()) return false;
+                File localFile = new File(getFilesDir(), "offline_" + ytId.trim() + ".mp3");
+                return localFile.exists() && localFile.length() > 50000;
+            }
+
+            @JavascriptInterface
+            public void stopNativePlayback() {
+                runOnUiThread(() -> {
+                    try {
+                        Intent serviceIntent = new Intent(MainActivity.this, MusicPlaybackService.class);
+                        serviceIntent.setAction(MusicPlaybackService.ACTION_STOP);
+                        startService(serviceIntent);
+                    } catch (Exception ignored) {}
+                });
+            }
+
+            @JavascriptInterface
             public void closeApp() {
                 runOnUiThread(() -> finish());
             }
@@ -846,12 +864,20 @@ public class MainActivity extends AppCompatActivity {
                                 }
                             });
                         } else {
+                            // RapidAPI kota aşıldıysa veya ses akışı alınamadıysa doğrudan YouTube IFrame ile kesintisiz çal
                             runOnUiThread(() -> {
-                                Toast.makeText(MainActivity.this, "Ses akışı alınamadı, internet bağlantınızı kontrol edin.", Toast.LENGTH_SHORT).show();
+                                if (webView != null) {
+                                    webView.evaluateJavascript("if(window.playViaYtPlayer) window.playViaYtPlayer('" + ytId + "');", null);
+                                }
                             });
                         }
                     } catch (Exception e) {
                         e.printStackTrace();
+                        runOnUiThread(() -> {
+                            if (webView != null) {
+                                webView.evaluateJavascript("if(window.playViaYtPlayer) window.playViaYtPlayer('" + ytId + "');", null);
+                            }
+                        });
                     }
                 });
             }
