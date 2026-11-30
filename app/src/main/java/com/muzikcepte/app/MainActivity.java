@@ -95,11 +95,12 @@ public class MainActivity extends AppCompatActivity {
     public static final String ADMOB_REWARDED_ID = "ca-app-pub-6369758923216272/9604558008";
 
     // Google Play Billing Product ID
+    public static final String PRODUCT_ID_YEARLY = "muzikcepte_vip_yearly";
+    public static final String PRODUCT_ID_MONTHLY = "muzikcepte_vip_monthly";
     public static final String PRODUCT_ID_LIFETIME = "muzikcepte_vip_lifetime";
     public static final String PRODUCT_ID_LIFETIME_LEGACY = "muzikcepte_vip_reklamsiz";
-    public static final String PRODUCT_ID_MONTHLY = "muzikcepte_vip_monthly";
     public static final String PRODUCT_ID_WEEKLY = "muzikcepte_vip_weekly";
-    public static final String PRODUCT_ID_VIP = PRODUCT_ID_LIFETIME;
+    public static final String PRODUCT_ID_VIP = PRODUCT_ID_YEARLY;
 
     private AdView adView;
     private InterstitialAd mInterstitialAd;
@@ -553,8 +554,12 @@ public class MainActivity extends AppCompatActivity {
             }
         );
 
-        // 2. Subscriptions (Monthly)
+        // 2. Subscriptions (Yearly & Monthly)
         List<QueryProductDetailsParams.Product> subsList = new ArrayList<>();
+        subsList.add(QueryProductDetailsParams.Product.newBuilder()
+                .setProductId(PRODUCT_ID_YEARLY)
+                .setProductType(BillingClient.ProductType.SUBS)
+                .build());
         subsList.add(QueryProductDetailsParams.Product.newBuilder()
                 .setProductId(PRODUCT_ID_MONTHLY)
                 .setProductType(BillingClient.ProductType.SUBS)
@@ -578,11 +583,20 @@ public class MainActivity extends AppCompatActivity {
     private void syncPricesToWebView() {
         runOnUiThread(() -> {
             try {
-                String lifetimePrice = null;
-                ProductDetails lt = productDetailsMap.get(PRODUCT_ID_LIFETIME);
-                if (lt == null) lt = productDetailsMap.get(PRODUCT_ID_LIFETIME_LEGACY);
-                if (lt != null && lt.getOneTimePurchaseOfferDetails() != null) {
-                    lifetimePrice = lt.getOneTimePurchaseOfferDetails().getFormattedPrice();
+                String yearlyPrice = null;
+                ProductDetails yr = productDetailsMap.get(PRODUCT_ID_YEARLY);
+                if (yr != null && yr.getSubscriptionOfferDetails() != null && !yr.getSubscriptionOfferDetails().isEmpty()) {
+                    ProductDetails.SubscriptionOfferDetails offer = yr.getSubscriptionOfferDetails().get(0);
+                    if (offer.getPricingPhases() != null && offer.getPricingPhases().getPricingPhaseList() != null && !offer.getPricingPhases().getPricingPhaseList().isEmpty()) {
+                        yearlyPrice = offer.getPricingPhases().getPricingPhaseList().get(0).getFormattedPrice();
+                    }
+                }
+                if (yearlyPrice == null) {
+                    ProductDetails lt = productDetailsMap.get(PRODUCT_ID_LIFETIME);
+                    if (lt == null) lt = productDetailsMap.get(PRODUCT_ID_LIFETIME_LEGACY);
+                    if (lt != null && lt.getOneTimePurchaseOfferDetails() != null) {
+                        yearlyPrice = lt.getOneTimePurchaseOfferDetails().getFormattedPrice();
+                    }
                 }
 
                 String monthlyPrice = null;
@@ -594,9 +608,9 @@ public class MainActivity extends AppCompatActivity {
                     }
                 }
 
-                if (webView != null && (lifetimePrice != null || monthlyPrice != null)) {
+                if (webView != null && (yearlyPrice != null || monthlyPrice != null)) {
                     String js = "if(window.updateVipPrices) window.updateVipPrices(" +
-                            (lifetimePrice != null ? "'" + lifetimePrice + "'" : "null") + ", " +
+                            (yearlyPrice != null ? "'" + yearlyPrice + "'" : "null") + ", " +
                             (monthlyPrice != null ? "'" + monthlyPrice + "'" : "null") + ");";
                     webView.evaluateJavascript(js, null);
                 }
@@ -630,7 +644,7 @@ public class MainActivity extends AppCompatActivity {
                 if (billingResult.getResponseCode() == BillingClient.BillingResponseCode.OK) {
                     for (Purchase purchase : purchases) {
                         for (String prodId : purchase.getProducts()) {
-                            if ((prodId.equals(PRODUCT_ID_MONTHLY) || prodId.equals(PRODUCT_ID_WEEKLY))
+                            if ((prodId.equals(PRODUCT_ID_YEARLY) || prodId.equals(PRODUCT_ID_MONTHLY) || prodId.equals(PRODUCT_ID_WEEKLY))
                                     && purchase.getPurchaseState() == Purchase.PurchaseState.PURCHASED) {
                                 activateVipStatus();
                                 return;
@@ -686,15 +700,17 @@ public class MainActivity extends AppCompatActivity {
             String targetProductId;
             if ("monthly".equalsIgnoreCase(plan)) {
                 targetProductId = PRODUCT_ID_MONTHLY;
-            } else if ("weekly".equalsIgnoreCase(plan)) {
-                targetProductId = PRODUCT_ID_WEEKLY;
+            } else if ("yearly".equalsIgnoreCase(plan)) {
+                targetProductId = PRODUCT_ID_YEARLY;
             } else {
-                targetProductId = PRODUCT_ID_LIFETIME;
+                targetProductId = PRODUCT_ID_YEARLY;
             }
 
             ProductDetails targetProduct = productDetailsMap.get(targetProductId);
-            if (targetProduct == null && "lifetime".equalsIgnoreCase(plan)) {
-                targetProduct = productDetailsMap.get(PRODUCT_ID_LIFETIME_LEGACY);
+            if (targetProduct == null && ("yearly".equalsIgnoreCase(plan) || "lifetime".equalsIgnoreCase(plan))) {
+                targetProduct = productDetailsMap.get(PRODUCT_ID_YEARLY);
+                if (targetProduct == null) targetProduct = productDetailsMap.get(PRODUCT_ID_LIFETIME);
+                if (targetProduct == null) targetProduct = productDetailsMap.get(PRODUCT_ID_LIFETIME_LEGACY);
             }
 
             if (targetProduct != null) {
