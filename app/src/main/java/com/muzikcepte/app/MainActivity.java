@@ -1412,6 +1412,30 @@ public class MainActivity extends AppCompatActivity {
                 }).start();
             }
 
+                    @JavascriptInterface
+            public void openIndirimTrendim() {
+                runOnUiThread(() -> {
+                    try {
+                        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=com.indirimtrendim.app"));
+                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                        startActivity(intent);
+                    } catch (Exception e) {
+                        try {
+                            Intent webIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=com.indirimtrendim.app"));
+                            webIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                            startActivity(webIntent);
+                        } catch (Exception ex) {
+                            Toast.makeText(MainActivity.this, "Google Play açılamadı.", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                });
+            }
+
+            @JavascriptInterface
+            public void openIndirimTrendimPlayStore() {
+                openIndirimTrendim();
+            }
+
         }, "AndroidBridge");
 
         webView.setWebViewClient(new WebViewClient() {
