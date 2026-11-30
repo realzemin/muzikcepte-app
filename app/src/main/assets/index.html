@@ -1867,30 +1867,20 @@
             updatePlayButtons();
             updateFavBadges();
 
-            // Çevrimdışı kayıtlı şarkı kontrolü
-            const isOffline = (window.AndroidBridge && window.AndroidBridge.isTrackOffline && window.AndroidBridge.isTrackOffline(t.id));
-            if (isOffline) {
-                isNativeMode = true;
+            // 1. Önce RapidAPI Saf MP3 Native Akış Motoru (Kotası varsa doğrudan saf sesle çalar)
+            if (window.AndroidBridge && window.AndroidBridge.playTrackNative) {
                 if (ytPlayer && ytReady && ytPlayer.pauseVideo) {
                     try { ytPlayer.pauseVideo(); } catch(e){}
                 }
-                if (window.AndroidBridge && window.AndroidBridge.playTrackNative) {
-                    window.AndroidBridge.playTrackNative(t.id, t.title, t.artist, t.art || t.thumb || '');
-                }
-            } else {
-                // Online Şarkı: Resmi YouTube IFrame Motoru (Kotaya takılmaz, 429 hatası vermez, kesintisiz döngüde çalar)
+                window.AndroidBridge.playTrackNative(t.id, t.title, t.artist, t.art || t.thumb || '');
+            } else if (ytPlayer && ytReady && ytPlayer.loadVideoById) {
                 isNativeMode = false;
-                if (window.AndroidBridge && window.AndroidBridge.stopNativePlayback) {
-                    window.AndroidBridge.stopNativePlayback();
-                }
-                if (ytPlayer && ytReady && ytPlayer.loadVideoById) {
-                    ytPlayer.loadVideoById({
-                        videoId: t.id
-                    });
-                } else {
-                    pendingTrackToPlay = t.id;
-                }
+                ytPlayer.loadVideoById({
+                    videoId: t.id
+                });
                 startProgress();
+            } else {
+                pendingTrackToPlay = t.id;
             }
 
             notifyAndroidBackground(true);

@@ -1095,7 +1095,10 @@ public class MainActivity extends AppCompatActivity {
             }
 
 
-                private final java.util.concurrent.ConcurrentHashMap<String, String> rapidAudioCache = new java.util.concurrent.ConcurrentHashMap<>();
+    private final java.util.concurrent.ConcurrentHashMap<String, String> rapidAudioCache = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final String[] RAPID_API_KEYS = {
+        "b679f59925mshde76e681de5fc13p1f973ejsn08126948d58f"
+    };
 
     public String resolveDirectAudioStream(String ytId) {
         if (ytId == null || ytId.trim().isEmpty()) return null;
@@ -1104,40 +1107,45 @@ public class MainActivity extends AppCompatActivity {
             String cached = rapidAudioCache.get(cleanId);
             if (cached != null && !cached.isEmpty()) return cached;
         }
-        try {
-            String apiUrl = "https://youtube-mp36.p.rapidapi.com/dl?id=" + cleanId;
-            HttpURLConnection conn = (HttpURLConnection) new URL(apiUrl).openConnection();
-            conn.setRequestMethod("GET");
-            conn.setRequestProperty("X-RapidAPI-Key", "b679f59925mshde76e681de5fc13p1f973ejsn08126948d58f");
-            conn.setRequestProperty("X-RapidAPI-Host", "youtube-mp36.p.rapidapi.com");
-            conn.setRequestProperty("User-Agent", "MuzikCepte/1.8.5");
-            conn.setConnectTimeout(8000);
-            conn.setReadTimeout(10000);
 
-            int code = conn.getResponseCode();
-            if (code == 200) {
-                StringBuilder sb = new StringBuilder();
-                try (BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8))) {
-                    String line;
-                    while ((line = reader.readLine()) != null) {
-                        sb.append(line);
-                    }
-                }
-                conn.disconnect();
+        for (String apiKey : RAPID_API_KEYS) {
+            if (apiKey == null || apiKey.trim().isEmpty()) continue;
+            try {
+                String apiUrl = "https://youtube-mp36.p.rapidapi.com/dl?id=" + cleanId;
+                HttpURLConnection conn = (HttpURLConnection) new URL(apiUrl).openConnection();
+                conn.setRequestMethod("GET");
+                conn.setRequestProperty("X-RapidAPI-Key", apiKey.trim());
+                conn.setRequestProperty("X-RapidAPI-Host", "youtube-mp36.p.rapidapi.com");
+                conn.setRequestProperty("User-Agent", "MuzikCepte/1.8.5");
+                conn.setConnectTimeout(6000);
+                conn.setReadTimeout(8000);
 
-                JSONObject json = new JSONObject(sb.toString());
-                if ("ok".equalsIgnoreCase(json.optString("status")) && json.has("link")) {
-                    String link = json.getString("link");
-                    if (link != null && !link.isEmpty()) {
-                        rapidAudioCache.put(cleanId, link);
-                        return link;
+                int code = conn.getResponseCode();
+                if (code == 200) {
+                    StringBuilder sb = new StringBuilder();
+                    try (BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8))) {
+                        String line;
+                        while ((line = reader.readLine()) != null) {
+                            sb.append(line);
+                        }
                     }
+                    conn.disconnect();
+
+                    JSONObject json = new JSONObject(sb.toString());
+                    if ("ok".equalsIgnoreCase(json.optString("status")) && json.has("link")) {
+                        String link = json.getString("link");
+                        if (link != null && !link.isEmpty()) {
+                            rapidAudioCache.put(cleanId, link);
+                            return link;
+                        }
+                    }
+                } else {
+                    conn.disconnect();
+                    // 429 veya başka hata durumunda diğer anahtarı dene
                 }
-            } else {
-                conn.disconnect();
+            } catch (Exception e) {
+                e.printStackTrace();
             }
-        } catch (Exception e) {
-            e.printStackTrace();
         }
         return null;
     }

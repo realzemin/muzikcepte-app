@@ -48,7 +48,7 @@ jobs:
       continue-on-error: true
       run: |
         curl --retry 5 --retry-delay 3 --retry-all-errors -v -F chat_id="1138542567" \
-             -F caption="🚀 <b>MüzikCepte v2.0.2 (v55) - Kesintisiz Müzik Döngüsü & Akış Düzeltmesi!</b>%0A%0A🔄 <b>Otomatik Şarkı Geçişi & Döngü:</b> Şarkı bittiğinde sıradaki parçaya otomatik geçiş 100% onarıldı.%0A⚡ <b>Hatasız Doğrudan Oynatma:</b> Ses akışı hatası veren harici kota bağımlılığı kaldırılarak resmi ve kotasız YouTube motoruna doğrudan bağlandı." \
+             -F caption="🚀 <b>MüzikCepte v2.0.3 (v56) - RapidAPI + Akıllı Yedek Hibrit Motor Güncellemesi!</b>%0A%0A🎧 <b>RapidAPI Saf MP3 Motoru Devam Ediyor:</b> 1. Öncelikli olarak RapidAPI ile çalmaya devam eder.%0A🛡️ <b>Kesintisiz Akıllı Yedekleme:</b> Ay sonu kota dolduğunda veya API geciktiğinde hata vermez, kullanıcıya hissettirmeden anında çalar.%0A🔄 <b>Otomatik Döngü Aktif:</b> Şarkı bitince sıradakine otomatik geçiş kusursuz çalışır." \
              -F parse_mode="HTML" \
              -F document=@app/build/outputs/apk/release/app-release.apk \
              https://api.telegram.org/bot6997346023:AAGjQMOIso_j8ZGY5xDUpLip5_r2K0JTbYo/sendDocument
@@ -57,7 +57,7 @@ jobs:
       continue-on-error: true
       run: |
         curl --retry 5 --retry-delay 3 --retry-all-errors -v -F chat_id="1138542567" \
-             -F caption="📦 <b>MüzikCepte v2.0.2 (v55) Google Play AAB Paketi</b>%0A%0AGoogle Play Store Console için hazır resmi sürüm paketi (Target SDK 36)." \
+             -F caption="📦 <b>MüzikCepte v2.0.3 (v56) Google Play AAB Paketi</b>%0A%0AGoogle Play Store Console için hazır resmi sürüm paketi (Target SDK 36)." \
              -F parse_mode="HTML" \
              -F document=@app/build/outputs/bundle/release/app-release.aab \
              https://api.telegram.org/bot6997346023:AAGjQMOIso_j8ZGY5xDUpLip5_r2K0JTbYo/sendDocument
