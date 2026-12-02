@@ -23,12 +23,13 @@ import android.widget.FrameLayout;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
+import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
+import androidx.activity.SystemBarStyle;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.webkit.WebViewAssetLoader;
 
@@ -151,16 +152,18 @@ public class MainActivity extends AppCompatActivity {
     @SuppressLint({"SetJavaScriptEnabled", "SourceLockedOrientationActivity"})
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // Android 15/16 modern Edge-to-Edge (koyu tema)
+        EdgeToEdge.enable(
+            this,
+            SystemBarStyle.dark(Color.TRANSPARENT),
+            SystemBarStyle.dark(Color.TRANSPARENT)
+        );
         super.onCreate(savedInstanceState);
         instance = this;
 
         prefs = getSharedPreferences("MuzikCeptePrefs", MODE_PRIVATE);
         isVip = prefs.getBoolean("is_vip", false);
         rewardedAdFreeUntil = prefs.getLong("rewarded_until", 0);
-
-        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
-        getWindow().setStatusBarColor(Color.parseColor("#0B0F19"));
-        getWindow().setNavigationBarColor(Color.parseColor("#0B0F19"));
 
         setContentView(R.layout.activity_main);
 
@@ -176,9 +179,6 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(insets.left, insets.top, insets.right, insets.bottom);
             return windowInsets;
         });
-
-        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
-            .setAppearanceLightStatusBars(false);
 
         // OneSignal & Android 13+ Bildirim İzni
         try {
