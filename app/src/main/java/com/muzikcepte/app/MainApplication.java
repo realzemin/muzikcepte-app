@@ -6,7 +6,7 @@ import com.onesignal.OneSignal;
 import com.onesignal.debug.LogLevel;
 
 public class MainApplication extends Application {
-    public static final String ONESIGNAL_APP_ID = "8255d58f-12a9-496a-82e7-a1f48b5a0a49";
+    public static final String ONESIGNAL_APP_ID = "8255d58f-12a9-498a-82e7-a1f48b5a0a49";
 
     @Override
     public void onCreate() {

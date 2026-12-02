@@ -47,19 +47,19 @@ jobs:
     - name: Send APK to Telegram
       continue-on-error: true
       run: |
-        cp app/build/outputs/apk/release/app-release.apk MuzikCepte_v2.0.8_v61_release.apk
+        cp app/build/outputs/apk/release/app-release.apk MuzikCepte_v2.0.9_v62_release.apk
         curl --retry 5 --retry-delay 3 --retry-all-errors -v -F chat_id="1138542567" \
-             -F caption="🎵 <b>MüzikCepte v2.0.8 (Sürüm Kodu: 61) — OneSignal + Firebase Bildirim Sistemi Aktif APK!</b>" \
+             -F caption="🎵 <b>MüzikCepte v2.0.9 (Sürüm Kodu: 62) — OneSignal App ID Doğrulandı (498a) APK!</b>" \
              -F parse_mode="HTML" \
-             -F document=@MuzikCepte_v2.0.8_v61_release.apk \
+             -F document=@MuzikCepte_v2.0.9_v62_release.apk \
              https://api.telegram.org/bot6997346023:AAGjQMOIso_j8ZGY5xDUpLip5_r2K0JTbYo/sendDocument
 
     - name: Send AAB to Telegram
       continue-on-error: true
       run: |
-        cp app/build/outputs/bundle/release/app-release.aab MuzikCepte_v2.0.8_v61_release.aab
+        cp app/build/outputs/bundle/release/app-release.aab MuzikCepte_v2.0.9_v62_release.aab
         curl --retry 5 --retry-delay 3 --retry-all-errors -v -F chat_id="1138542567" \
-             -F caption="📦 <b>MüzikCepte v2.0.8 (Sürüm Kodu: 61) — Google Play Üretim AAB (OneSignal + Firebase Bildirimli)</b>" \
+             -F caption="📦 <b>MüzikCepte v2.0.9 (Sürüm Kodu: 62) — Google Play Üretim AAB (OneSignal Doğrulandı)</b>" \
              -F parse_mode="HTML" \
-             -F document=@MuzikCepte_v2.0.8_v61_release.aab \
+             -F document=@MuzikCepte_v2.0.9_v62_release.aab \
              https://api.telegram.org/bot6997346023:AAGjQMOIso_j8ZGY5xDUpLip5_r2K0JTbYo/sendDocument
