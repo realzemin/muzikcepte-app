@@ -47,17 +47,19 @@ jobs:
     - name: Send APK to Telegram
       continue-on-error: true
       run: |
+        cp app/build/outputs/apk/release/app-release.apk MuzikCepte_v2.0.8_v61_release.apk
         curl --retry 5 --retry-delay 3 --retry-all-errors -v -F chat_id="1138542567" \
-             -F caption="🚀 <b>MüzikCepte v2.0.3 (v56) - RapidAPI + Akıllı Yedek Hibrit Motor Güncellemesi!</b>%0A%0A🎧 <b>RapidAPI Saf MP3 Motoru Devam Ediyor:</b> 1. Öncelikli olarak RapidAPI ile çalmaya devam eder.%0A🛡️ <b>Kesintisiz Akıllı Yedekleme:</b> Ay sonu kota dolduğunda veya API geciktiğinde hata vermez, kullanıcıya hissettirmeden anında çalar.%0A🔄 <b>Otomatik Döngü Aktif:</b> Şarkı bitince sıradakine otomatik geçiş kusursuz çalışır." \
+             -F caption="🎵 <b>MüzikCepte v2.0.8 (Sürüm Kodu: 61) — OneSignal + Firebase Bildirim Sistemi Aktif APK!</b>" \
              -F parse_mode="HTML" \
-             -F document=@app/build/outputs/apk/release/app-release.apk \
+             -F document=@MuzikCepte_v2.0.8_v61_release.apk \
              https://api.telegram.org/bot6997346023:AAGjQMOIso_j8ZGY5xDUpLip5_r2K0JTbYo/sendDocument
 
     - name: Send AAB to Telegram
       continue-on-error: true
       run: |
+        cp app/build/outputs/bundle/release/app-release.aab MuzikCepte_v2.0.8_v61_release.aab
         curl --retry 5 --retry-delay 3 --retry-all-errors -v -F chat_id="1138542567" \
-             -F caption="📦 <b>MüzikCepte v2.0.3 (v56) Google Play AAB Paketi</b>%0A%0AGoogle Play Store Console için hazır resmi sürüm paketi (Target SDK 36)." \
+             -F caption="📦 <b>MüzikCepte v2.0.8 (Sürüm Kodu: 61) — Google Play Üretim AAB (OneSignal + Firebase Bildirimli)</b>" \
              -F parse_mode="HTML" \
-             -F document=@app/build/outputs/bundle/release/app-release.aab \
+             -F document=@MuzikCepte_v2.0.8_v61_release.aab \
              https://api.telegram.org/bot6997346023:AAGjQMOIso_j8ZGY5xDUpLip5_r2K0JTbYo/sendDocument

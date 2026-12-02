@@ -54,6 +54,8 @@ import com.android.billingclient.api.Purchase;
 import com.android.billingclient.api.PurchasesUpdatedListener;
 import com.android.billingclient.api.QueryProductDetailsParams;
 import com.android.billingclient.api.QueryPurchasesParams;
+import com.onesignal.Continue;
+import com.onesignal.OneSignal;
 
 import android.content.ContentValues;
 import android.media.MediaScannerConnection;
@@ -177,6 +179,11 @@ public class MainActivity extends AppCompatActivity {
 
         WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
             .setAppearanceLightStatusBars(false);
+
+        // OneSignal & Android 13+ Bildirim İzni
+        try {
+            OneSignal.getNotifications().requestPermission(true, Continue.with(r -> {}));
+        } catch (Exception ignored) {}
 
         setupWebView();
 

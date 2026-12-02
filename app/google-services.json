@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "724076132535",
+    "project_id": "muzikcepte-bab15",
+    "storage_bucket": "muzikcepte-bab15.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:724076132535:android:468488f46bc2096cc4f532",
+        "android_client_info": {
+          "package_name": "com.muzikcepte.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDTZuUfq1fvcxaIavMTZB9Q9aZ8iJSguKo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
