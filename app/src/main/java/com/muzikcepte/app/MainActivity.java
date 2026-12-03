@@ -1,7 +1,9 @@
 package com.muzikcepte.app;
 
 import android.annotation.SuppressLint;
+import android.app.AlarmManager;
 import android.app.DownloadManager;
+import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -12,6 +14,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Build;
 import android.view.View;
+import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -211,13 +214,49 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void handleOnBackPressed() {
                 webView.evaluateJavascript(
-                    "if(document.getElementById('fullPlayer') && document.getElementById('fullPlayer').classList.contains('active')){ closeFullPlayer(); } else if(window.canGoBackApp && window.canGoBackApp()){ window.goBackApp(); } else { window.AndroidBridge.closeApp(); }",
+                    "if(document.getElementById('carModeOverlay') && document.getElementById('carModeOverlay').classList.contains('active')){ closeCarMode(); } else if(document.getElementById('fullPlayer') && document.getElementById('fullPlayer').classList.contains('active')){ closeFullPlayer(); } else if(window.canGoBackApp && window.canGoBackApp()){ window.goBackApp(); } else { window.AndroidBridge.closeApp(); }",
                     null
                 );
             }
         });
 
+        captureAlarmIntent(getIntent());
         webView.loadUrl("https://appassets.androidplatform.net/assets/index.html");
+    }
+
+    private boolean pendingAlarmTrigger = false;
+    private String pendingAlarmMode = "radio";
+    private int pendingAlarmRadioIdx = 0;
+    private String pendingAlarmLabel = "MüzikCepte Alarm";
+
+    private void captureAlarmIntent(Intent intent) {
+        if (intent != null && intent.getBooleanExtra("extra_alarm_trigger", false)) {
+            pendingAlarmTrigger = true;
+            pendingAlarmMode = intent.getStringExtra("extra_alarm_mode");
+            if (pendingAlarmMode == null) pendingAlarmMode = "radio";
+            pendingAlarmRadioIdx = intent.getIntExtra("extra_alarm_radio_idx", 0);
+            pendingAlarmLabel = intent.getStringExtra("extra_alarm_label");
+            if (pendingAlarmLabel == null) pendingAlarmLabel = "MüzikCepte Alarm";
+            intent.removeExtra("extra_alarm_trigger");
+        }
+    }
+
+    private void dispatchPendingAlarmToJs() {
+        if (pendingAlarmTrigger && webView != null) {
+            pendingAlarmTrigger = false;
+            String safeMode = pendingAlarmMode.replace("'", "");
+            String safeLabel = pendingAlarmLabel.replace("'", "");
+            String js = "if(window.onNativeAlarmTriggered) window.onNativeAlarmTriggered('" + safeMode + "', " + pendingAlarmRadioIdx + ", '" + safeLabel + "');";
+            runOnUiThread(() -> webView.evaluateJavascript(js, null));
+        }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        captureAlarmIntent(intent);
+        dispatchPendingAlarmToJs();
     }
 
     // ==========================================
@@ -1543,6 +1582,111 @@ public class MainActivity extends AppCompatActivity {
                 });
             }
 
+            @JavascriptInterface
+            public void setPlaybackStyle(float speed, float pitch, boolean reverb) {
+                try {
+                    float safeSpd = Math.max(0.75f, Math.min(1.35f, speed));
+                    float safePtc = Math.max(0.75f, Math.min(1.35f, pitch));
+                    if (prefs != null) {
+                        prefs.edit()
+                                .putFloat("playback_speed", safeSpd)
+                                .putFloat("playback_pitch", safePtc)
+                                .putBoolean("playback_reverb", reverb)
+                                .apply();
+                    }
+                    MusicPlaybackService.savedSpeed = safeSpd;
+                    MusicPlaybackService.savedPitch = safePtc;
+                    MusicPlaybackService.savedReverb = reverb;
+                    MusicPlaybackService.applyLiveFxIfRunning();
+                } catch (Throwable ignored) {}
+            }
+
+            @JavascriptInterface
+            public void setKeepScreenOn(boolean keepOn) {
+                runOnUiThread(() -> {
+                    try {
+                        if (keepOn) {
+                            getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                        } else {
+                            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                        }
+                    } catch (Throwable ignored) {}
+                });
+            }
+
+            @JavascriptInterface
+            public void scheduleMusicAlarm(int hour, int minute, String mode, int radioIdx, String radioUrl, String radioName, String label) {
+                runOnUiThread(() -> {
+                    try {
+                        java.util.Calendar cal = java.util.Calendar.getInstance();
+                        cal.set(java.util.Calendar.HOUR_OF_DAY, Math.max(0, Math.min(23, hour)));
+                        cal.set(java.util.Calendar.MINUTE, Math.max(0, Math.min(59, minute)));
+                        cal.set(java.util.Calendar.SECOND, 0);
+                        cal.set(java.util.Calendar.MILLISECOND, 0);
+                        if (cal.getTimeInMillis() <= System.currentTimeMillis() + 5000L) {
+                            cal.add(java.util.Calendar.DAY_OF_YEAR, 1);
+                        }
+
+                        if (prefs != null) {
+                            prefs.edit()
+                                    .putBoolean("alarm_enabled", true)
+                                    .putInt("alarm_hour", hour)
+                                    .putInt("alarm_minute", minute)
+                                    .putString("alarm_mode", mode != null ? mode : "radio")
+                                    .putInt("alarm_radio_idx", radioIdx)
+                                    .putString("alarm_radio_url", radioUrl != null ? radioUrl : "")
+                                    .putString("alarm_radio_name", radioName != null ? radioName : "Canlı Radyo")
+                                    .putString("alarm_label", label != null ? label : "MüzikCepte Alarm")
+                                    .apply();
+                        }
+
+                        AlarmManager am = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
+                        if (am != null) {
+                            Intent alarmIntent = new Intent(MainActivity.this, MusicAlarmReceiver.class);
+                            PendingIntent pi = PendingIntent.getBroadcast(
+                                    MainActivity.this,
+                                    202,
+                                    alarmIntent,
+                                    PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_IMMUTABLE : 0)
+                            );
+                            Intent showIntent = new Intent(MainActivity.this, MainActivity.class);
+                            PendingIntent showPi = PendingIntent.getActivity(
+                                    MainActivity.this,
+                                    203,
+                                    showIntent,
+                                    PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_IMMUTABLE : 0)
+                            );
+                            AlarmManager.AlarmClockInfo info = new AlarmManager.AlarmClockInfo(cal.getTimeInMillis(), showPi);
+                            am.setAlarmClock(info, pi);
+                        }
+                    } catch (Throwable e) {
+                        e.printStackTrace();
+                    }
+                });
+            }
+
+            @JavascriptInterface
+            public void cancelMusicAlarm() {
+                runOnUiThread(() -> {
+                    try {
+                        if (prefs != null) {
+                            prefs.edit().putBoolean("alarm_enabled", false).apply();
+                        }
+                        AlarmManager am = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
+                        if (am != null) {
+                            Intent alarmIntent = new Intent(MainActivity.this, MusicAlarmReceiver.class);
+                            PendingIntent pi = PendingIntent.getBroadcast(
+                                    MainActivity.this,
+                                    202,
+                                    alarmIntent,
+                                    PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_IMMUTABLE : 0)
+                            );
+                            am.cancel(pi);
+                        }
+                    } catch (Throwable ignored) {}
+                });
+            }
+
         }, "AndroidBridge");
 
         webView.setWebViewClient(new WebViewClient() {
@@ -1579,6 +1723,7 @@ public class MainActivity extends AppCompatActivity {
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
                 if (progressBar != null) progressBar.setVisibility(View.GONE);
+                dispatchPendingAlarmToJs();
             }
         });
 

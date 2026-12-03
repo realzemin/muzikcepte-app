@@ -13,8 +13,10 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.media.AudioAttributes;
 import android.media.MediaPlayer;
+import android.media.PlaybackParams;
 import android.media.audiofx.BassBoost;
 import android.media.audiofx.Equalizer;
+import android.media.audiofx.PresetReverb;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
@@ -70,10 +72,14 @@ public class MusicPlaybackService extends Service {
     private MediaPlayer nativePlayer;
     private Equalizer equalizer;
     private BassBoost bassBoost;
+    private PresetReverb presetReverb;
 
     public static volatile MusicPlaybackService activeInstance = null;
     public static volatile String savedEqPreset = "normal";
     public static volatile int savedBassPercent = 0;
+    public static volatile float savedSpeed = 1.0f;
+    public static volatile float savedPitch = 1.0f;
+    public static volatile boolean savedReverb = false;
 
     public static void applyLiveFxIfRunning() {
         MusicPlaybackService svc = activeInstance;
@@ -82,6 +88,7 @@ public class MusicPlaybackService extends Service {
                 try {
                     if (svc.nativePlayer != null) {
                         svc.applyAudioFx(svc.nativePlayer.getAudioSessionId());
+                        svc.applyPlaybackStyleFx(svc.nativePlayer, svc.isRadioMode);
                     }
                 } catch (Throwable ignored) {}
             });
@@ -117,6 +124,9 @@ public class MusicPlaybackService extends Service {
             SharedPreferences p = getSharedPreferences("MuzikCeptePrefs", MODE_PRIVATE);
             savedEqPreset = p.getString("eq_preset", "normal");
             savedBassPercent = p.getInt("bass_level", 0);
+            savedSpeed = p.getFloat("playback_speed", 1.0f);
+            savedPitch = p.getFloat("playback_pitch", 1.0f);
+            savedReverb = p.getBoolean("playback_reverb", false);
         } catch (Throwable ignored) {}
         createNotificationChannel();
 
@@ -397,6 +407,7 @@ public class MusicPlaybackService extends Service {
             nativePlayer.setOnPreparedListener(mp -> {
                 try {
                     applyAudioFx(mp.getAudioSessionId());
+                    applyPlaybackStyleFx(mp, isRadio);
                     mp.start();
                     isPlaying = true;
                     if (!isRadio) {
@@ -518,7 +529,57 @@ public class MusicPlaybackService extends Service {
         }
     }
 
+    private void applyPlaybackStyleFx(MediaPlayer mp, boolean isRadio) {
+        if (mp == null || isRadio) return;
+        // Release previous reverb cleanly
+        if (presetReverb != null) {
+            try {
+                presetReverb.setEnabled(false);
+                presetReverb.release();
+            } catch (Throwable ignored) {}
+            presetReverb = null;
+        }
+        try {
+            float spd = Math.max(0.75f, Math.min(1.35f, savedSpeed));
+            float ptc = Math.max(0.75f, Math.min(1.35f, savedPitch));
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                PlaybackParams params = mp.getPlaybackParams();
+                if (params == null) params = new PlaybackParams();
+                params.setSpeed(spd);
+                params.setPitch(ptc);
+                mp.setPlaybackParams(params);
+            }
+        } catch (Throwable ignored) {}
+
+        if (savedReverb) {
+            try {
+                int sid = mp.getAudioSessionId();
+                if (sid > 0) {
+                    presetReverb = new PresetReverb(0, sid);
+                    presetReverb.setPreset(PresetReverb.PRESET_LARGEHALL);
+                    presetReverb.setEnabled(true);
+                    mp.attachAuxEffect(presetReverb.getId());
+                    mp.setAuxEffectSendLevel(0.65f);
+                }
+            } catch (Throwable ignored) {
+                try { if (presetReverb != null) presetReverb.release(); } catch (Throwable ignored2) {}
+                presetReverb = null;
+            }
+        } else {
+            try {
+                mp.setAuxEffectSendLevel(0.0f);
+            } catch (Throwable ignored) {}
+        }
+    }
+
     private void releaseAudioFx() {
+        if (presetReverb != null) {
+            try {
+                presetReverb.setEnabled(false);
+                presetReverb.release();
+            } catch (Throwable ignored) {}
+            presetReverb = null;
+        }
         if (equalizer != null) {
             try {
                 equalizer.setEnabled(false);

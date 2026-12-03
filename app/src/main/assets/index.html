@@ -1673,6 +1673,320 @@
             border: 1.5px solid rgba(255,255,255,0.3);
         }
 
+        /* ==========================================
+           MÜZİKCEPTE v2.2.0 — ARABA MODU, DOĞA SESLERİ,
+           SLOWED + REVERB, ALARM, SÖZ KARTI
+           ========================================== */
+        .car-mode-overlay {
+            position: fixed;
+            inset: 0;
+            background: #000000;
+            z-index: 99995;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 22px 20px 28px;
+            color: #FFFFFF;
+        }
+        .car-mode-overlay.active {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+        .car-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .car-clock {
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: #F8FAFC;
+        }
+        .car-exit-btn {
+            background: rgba(239,68,68,0.2);
+            border: 2px solid #EF4444;
+            color: #FCA5A5;
+            font-size: 14px;
+            font-weight: 900;
+            padding: 10px 18px;
+            border-radius: 16px;
+            cursor: pointer;
+        }
+        .car-track-block {
+            text-align: center;
+            padding: 10px 6px;
+        }
+        .car-track-title {
+            font-size: 27px;
+            font-weight: 900;
+            line-height: 1.25;
+            color: #FFFFFF;
+            margin-bottom: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .car-track-artist {
+            font-size: 18px;
+            font-weight: 700;
+            color: #38BDF8;
+        }
+        .car-controls-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 22px;
+            margin: 10px 0;
+        }
+        .car-big-btn {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.28);
+            background: #141414;
+            color: #FFFFFF;
+            font-size: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .car-big-btn:active { transform: scale(0.92); }
+        .car-big-btn.main-play {
+            width: 106px;
+            height: 106px;
+            font-size: 40px;
+            background: var(--gradient-accent);
+            border-color: rgba(255,255,255,0.55);
+            box-shadow: 0 0 32px rgba(139,92,246,0.55);
+        }
+        .car-bottom-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .car-wide-btn {
+            padding: 16px 12px;
+            border-radius: 18px;
+            background: #141414;
+            border: 2px solid rgba(255,255,255,0.18);
+            color: #FFFFFF;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* Ambient Nature Mixer */
+        .ambient-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .ambient-pad {
+            padding: 14px 10px;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.05);
+            border: 1.5px solid rgba(255,255,255,0.1);
+            color: #E2E8F0;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .ambient-pad.active {
+            background: linear-gradient(135deg, rgba(16,185,129,0.26), rgba(6,182,212,0.22));
+            border-color: #10B981;
+            color: #FFFFFF;
+            box-shadow: 0 4px 16px rgba(16,185,129,0.28);
+        }
+
+        /* Selectable Lyrics Lines */
+        .lyric-line-item {
+            padding: 7px 10px;
+            border-radius: 10px;
+            margin-bottom: 4px;
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease;
+            border: 1px solid transparent;
+        }
+        .lyric-line-item.selected {
+            background: rgba(139,92,246,0.28);
+            border-color: rgba(167,139,250,0.7);
+            color: #FFFFFF;
+            font-weight: 800;
+        }
+
+        /* Alarm Input */
+        .alarm-time-input {
+            background: rgba(15,23,42,0.88);
+            border: 1.5px solid rgba(139,92,246,0.45);
+            border-radius: 14px;
+            color: #FFFFFF;
+            font-size: 24px;
+            font-weight: 900;
+            padding: 10px 14px;
+            width: 100%;
+            text-align: center;
+            color-scheme: dark;
+        }
+        .alarm-select {
+            background: rgba(15,23,42,0.88);
+            border: 1.5px solid rgba(255,255,255,0.14);
+            border-radius: 13px;
+            color: #F8FAFC;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 11px 12px;
+            width: 100%;
+        }
+
+        /* ==========================================
+           AŞAMA 2 — SOSYAL ARENA (KAPIŞMA + YORUM,
+           CANLI ODALAR, HAFTALIK LİDERLİK TABLOSU)
+           ========================================== */
+        .arena-switch-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .arena-switch-btn {
+            padding: 9px 6px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-sub);
+            font-size: 11.5px;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: center;
+        }
+        .arena-switch-btn.active {
+            background: var(--gradient-accent);
+            border-color: rgba(255,255,255,0.35);
+            color: #fff;
+        }
+        .battle-vs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+            position: relative;
+        }
+        .battle-side {
+            background: rgba(15,23,42,0.85);
+            border: 1.5px solid rgba(255,255,255,0.12);
+            border-radius: 16px;
+            padding: 10px;
+            text-align: center;
+            transition: border-color 0.2s ease, transform 0.15s ease;
+        }
+        .battle-side.voted {
+            border-color: #10B981;
+            box-shadow: 0 0 18px rgba(16,185,129,0.28);
+        }
+        .battle-art {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 8px;
+        }
+        .battle-vs-badge {
+            position: absolute;
+            left: 50%;
+            top: 38%;
+            transform: translate(-50%, -50%);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #F97316, #EF4444);
+            border: 2.5px solid #0B0F19;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(239,68,68,0.55);
+            z-index: 3;
+        }
+        .tug-bar-wrap {
+            height: 12px;
+            border-radius: 10px;
+            background: rgba(236,72,153,0.45);
+            overflow: hidden;
+            display: flex;
+            margin: 6px 0;
+        }
+        .tug-bar-left {
+            background: linear-gradient(90deg, #8B5CF6, #38BDF8);
+            transition: width 0.35s ease;
+        }
+        .tug-bar-right {
+            background: linear-gradient(90deg, #EC4899, #F97316);
+            transition: width 0.35s ease;
+        }
+        .comment-item {
+            background: rgba(255,255,255,0.045);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 13px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+        }
+        .room-card {
+            background: rgba(15,23,42,0.82);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 12px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .room-live-stage {
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at top, rgba(139,92,246,0.3), rgba(15,23,42,0.94));
+            border: 1.5px solid rgba(167,139,250,0.45);
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .floating-emoji {
+            position: absolute;
+            bottom: 40px;
+            font-size: 26px;
+            pointer-events: none;
+            animation: floatUpEmoji 1.6s ease-out forwards;
+        }
+        @keyframes floatUpEmoji {
+            0% { transform: translateY(0) scale(0.7); opacity: 1; }
+            100% { transform: translateY(-150px) scale(1.35); opacity: 0; }
+        }
+        .lb-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            border-radius: 13px;
+            background: rgba(255,255,255,0.045);
+            border: 1px solid rgba(255,255,255,0.08);
+            margin-bottom: 7px;
+        }
+        .lb-row.me {
+            background: rgba(139,92,246,0.22);
+            border-color: rgba(167,139,250,0.65);
+        }
+
     </style>
 </head>
 <body>
@@ -1914,17 +2228,22 @@
                     <div style="font-size:16px; font-weight:900; color:#fff; display:flex; align-items:center; gap:6px;">
                         <span>✨</span><span>MüzikCepte Stüdyo</span>
                     </div>
-                    <div style="font-size:11.5px; color:#CBD5E1; margin-top:2px;">Kaydır keşfet, tahmin oyunu, Müzik DNA'n & Pro Ses</div>
+                    <div style="font-size:11.5px; color:#CBD5E1; margin-top:2px;">Keşfet, Oyun, DNA, Doğa Sesleri, Alarm &amp; Pro Ses</div>
                 </div>
-                <span id="studioProStatusBadge" style="font-size:10px; font-weight:900; padding:4px 9px; border-radius:12px; background:rgba(255,255,255,0.12); color:#FCD34D; white-space:nowrap;">ÜCRETSİZ</span>
+                <div style="display:flex; flex-direction:column; align-items:flex-end; gap:5px;">
+                    <span id="studioProStatusBadge" style="font-size:10px; font-weight:900; padding:3px 9px; border-radius:12px; background:rgba(255,255,255,0.12); color:#FCD34D; white-space:nowrap;">ÜCRETSİZ</span>
+                    <button class="mood-strip-action" style="background:rgba(56,189,248,0.2); border-color:rgba(56,189,248,0.55); color:#BAE6FD;" onclick="openCarMode()">🚗 Araba Modu</button>
+                </div>
             </div>
 
             <div class="studio-subtabs" id="studioSubtabs">
                 <button class="studio-subtab active" data-sub="swipe" onclick="switchStudioSubtab('swipe', this)">👆 Kaydır Keşfet</button>
-                <button class="studio-subtab" data-sub="game" onclick="switchStudioSubtab('game', this)">🎮 Oyun & Görev</button>
+                <button class="studio-subtab" data-sub="arena" onclick="switchStudioSubtab('arena', this)">⚔️ Arena &amp; Odalar</button>
+                <button class="studio-subtab" data-sub="game" onclick="switchStudioSubtab('game', this)">🎮 Oyun &amp; Görev</button>
                 <button class="studio-subtab" data-sub="dna" onclick="switchStudioSubtab('dna', this)">🧬 Müzik DNA'm</button>
                 <button class="studio-subtab" data-sub="smart" onclick="switchStudioSubtab('smart', this)">🤖 Akıllı Liste</button>
-                <button class="studio-subtab" data-sub="fx" onclick="switchStudioSubtab('fx', this)">🎛️ Ses & Tema</button>
+                <button class="studio-subtab" data-sub="fx" onclick="switchStudioSubtab('fx', this)">🎛️ Ses &amp; Tema</button>
+                <button class="studio-subtab" data-sub="ambient" onclick="switchStudioSubtab('ambient', this)">🌧️ Doğa &amp; Alarm</button>
             </div>
 
             <!-- SUB 1: KAYDIRARAK KEŞFET -->
@@ -1937,6 +2256,116 @@
                 </div>
                 <div style="text-align:center; font-size:11.5px; color:var(--text-sub); margin-bottom:24px;">
                     Sağa kaydır = <b>Favoriye Ekle</b> • Sola kaydır = <b>Geç</b> • Ortadaki tuş = <b>Dinle</b>
+                </div>
+            </div>
+
+            <!-- SUB 1B: SOSYAL ARENA (ŞARKI KAPIŞMASI + YORUMLAR, CANLI ODALAR, HAFTALIK LİDERLİK, ORTAK LİSTE) -->
+            <div id="studio-pane-arena" class="studio-pane">
+                <!-- Kullanıcı Takma Adı & Ortak Liste Hızlı Barı -->
+                <div class="studio-card" style="padding:11px 13px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                    <div style="min-width:0;">
+                        <div style="font-size:10.5px; color:var(--text-sub); font-weight:700;">ARENA PROFİLİN</div>
+                        <div style="font-size:13.5px; font-weight:900; color:#fff; display:flex; align-items:center; gap:5px;">
+                            <span id="arenaNickDisplay">MüzikSever</span>
+                            <span id="arenaCloudBadge" style="font-size:9.5px; padding:2px 6px; border-radius:8px; background:rgba(16,185,129,0.2); color:#6EE7B7; font-weight:800;">CANLI</span>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:6px; flex-shrink:0;">
+                        <button class="mood-strip-action" onclick="promptArenaNickname()">✏️ İsim</button>
+                        <button class="mood-strip-action" style="background:rgba(6,182,212,0.2); border-color:#06B6D4; color:#67E8F9;" onclick="openSharedListsFromArena()">🤝 Ortak Liste</button>
+                    </div>
+                </div>
+
+                <!-- 3 İç Bölüm Seçici -->
+                <div class="arena-switch-bar">
+                    <button class="arena-switch-btn active" data-arena="battle" onclick="switchArenaView('battle', this)">⚔️ Kapışma</button>
+                    <button class="arena-switch-btn" data-arena="rooms" onclick="switchArenaView('rooms', this)">🎧 Müzik Odaları</button>
+                    <button class="arena-switch-btn" data-arena="leaderboard" onclick="switchArenaView('leaderboard', this)">🏆 Haftalık Top</button>
+                </div>
+
+                <!-- A) HAFTALIK ŞARKI KAPIŞMASI + YORUMLAR -->
+                <div id="arena-view-battle">
+                    <div class="studio-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                            <div>
+                                <div style="font-size:14.5px; font-weight:900; color:#fff;">⚔️ Haftanın Şarkı Kapışması</div>
+                                <div id="battleRoundLabel" style="font-size:11px; color:var(--text-sub);">Düello 1/4 • Oyunu ver &amp; yorum yap!</div>
+                            </div>
+                            <button class="mood-strip-action" onclick="nextBattleMatch()">Sonraki VS ➔</button>
+                        </div>
+
+                        <div class="battle-vs-grid" id="battleVsGrid"></div>
+
+                        <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:900;">
+                            <span id="battleLeftPct" style="color:#38BDF8;">%50</span>
+                            <span id="battleTotalVotes" style="color:var(--text-sub); font-size:11px;">0 oy</span>
+                            <span id="battleRightPct" style="color:#EC4899;">%50</span>
+                        </div>
+                        <div class="tug-bar-wrap">
+                            <div class="tug-bar-left" id="battleBarLeft" style="width:50%;"></div>
+                            <div class="tug-bar-right" id="battleBarRight" style="width:50%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Kapışma Yorumları -->
+                    <div class="studio-card" style="margin-bottom:32px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                            <div style="font-size:14px; font-weight:900; color:#fff;">💬 Kapışma Yorumları</div>
+                            <span id="battleCommentCount" style="font-size:11px; color:var(--text-sub); font-weight:700;">0 yorum</span>
+                        </div>
+                        <div class="smart-prompt-row" style="margin-bottom:10px;">
+                            <input id="battleCommentInput" class="smart-prompt-input" type="text" maxlength="140" placeholder="Hangi şarkı kazanır? Yorumunu yaz..." onkeydown="if(event.key==='Enter') postBattleComment()">
+                            <button class="studio-btn" style="padding:10px 13px;" onclick="postBattleComment()">Gönder</button>
+                        </div>
+                        <div id="battleCommentsList"></div>
+                    </div>
+                </div>
+
+                <!-- B) CANLI MÜZİK ODALARI ("BİRLİKTE DİNLE") -->
+                <div id="arena-view-rooms" style="display:none;">
+                    <div id="activeRoomStage" class="room-live-stage" style="display:none;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                            <span style="font-size:11px; font-weight:900; color:#10B981;">🟢 ODADASIN</span>
+                            <button class="mood-strip-action" style="background:rgba(239,68,68,0.2); border-color:#EF4444; color:#FCA5A5;" onclick="leaveMusicRoom()">✕ Odadan Çık</button>
+                        </div>
+                        <div id="activeRoomName" style="font-size:16px; font-weight:900; color:#fff; margin-bottom:3px;"></div>
+                        <div id="activeRoomNowPlaying" style="font-size:12px; color:#38BDF8; font-weight:700; margin-bottom:10px;"></div>
+                        <div style="display:flex; justify-content:center; gap:8px; margin-bottom:8px;">
+                            <button class="mood-strip-action" style="font-size:18px; padding:5px 11px;" onclick="sendRoomReaction('🔥')">🔥</button>
+                            <button class="mood-strip-action" style="font-size:18px; padding:5px 11px;" onclick="sendRoomReaction('❤️')">❤️</button>
+                            <button class="mood-strip-action" style="font-size:18px; padding:5px 11px;" onclick="sendRoomReaction('👏')">👏</button>
+                            <button class="mood-strip-action" style="font-size:18px; padding:5px 11px;" onclick="sendRoomReaction('🎵')">🎵</button>
+                            <button class="mood-strip-action" style="font-size:18px; padding:5px 11px;" onclick="sendRoomReaction('😢')">😢</button>
+                        </div>
+                        <div style="font-size:11px; color:var(--text-sub);">Tepki emojilerine dokun, odadaki herkes görsün!</div>
+                    </div>
+
+                    <div class="studio-card" style="margin-bottom:32px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                            <div>
+                                <div style="font-size:14.5px; font-weight:900; color:#fff;">🎧 Canlı Müzik Odaları</div>
+                                <div style="font-size:11px; color:var(--text-sub);">Aynı şarkıyı hep birlikte dinle!</div>
+                            </div>
+                            <button class="studio-btn" style="padding:8px 12px; font-size:11.5px;" onclick="createNewMusicRoom()">➕ Oda Aç</button>
+                        </div>
+                        <div id="musicRoomsList"></div>
+                    </div>
+                </div>
+
+                <!-- C) HAFTALIK TAHMİN OYUNU LİDERLİK TABLOSU -->
+                <div id="arena-view-leaderboard" style="display:none;">
+                    <div class="studio-card" style="background:linear-gradient(135deg, rgba(245,158,11,0.18), rgba(139,92,246,0.16)); border-color:rgba(245,158,11,0.45); text-align:center;">
+                        <div style="font-size:13.5px; font-weight:900; color:#FDE68A; margin-bottom:3px;">🏆 Haftalık Şarkı Tahmin Şampiyonası</div>
+                        <div style="font-size:11.5px; color:#E2E8F0; margin-bottom:9px;">Tahmin oyununda puan topla, Türkiye sıralamasında <b>İlk 3</b>'e gir!</div>
+                        <button class="studio-btn" style="padding:8px 14px; font-size:12px;" onclick="openStudioDirect('game')">🎮 Tahmin Oyununa Git &amp; Puan Kas</button>
+                    </div>
+                    <div class="studio-card" style="margin-bottom:32px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                            <div style="font-size:14px; font-weight:900; color:#fff;">🥇 Haftalık Sıralama</div>
+                            <span id="lbWeekTag" style="font-size:11px; color:#38BDF8; font-weight:800;">Bu Hafta</span>
+                        </div>
+                        <div id="weeklyLeaderboardList"></div>
+                    </div>
                 </div>
             </div>
 
@@ -2097,6 +2526,28 @@
                     </div>
                 </div>
 
+                <!-- SLOWED + REVERB & HIZ MODU -->
+                <div class="studio-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <div style="font-size:14.5px; font-weight:900; color:#fff;">🎚️ Slowed + Reverb &amp; Hız</div>
+                        <span id="speedActiveLabel" style="font-size:11px; font-weight:800; color:#38BDF8;">Normal (1.00x)</span>
+                    </div>
+                    <div style="font-size:11.5px; color:var(--text-sub); margin-bottom:10px;">Şarkıları Slowed + Yankı (Reverb) veya Nightcore hızında dinle!</div>
+                    <div class="eq-presets-grid" id="speedPresetsGrid" style="margin-bottom:10px;">
+                        <button class="eq-preset-btn active" data-speed-preset="normal" onclick="selectSpeedPreset('normal')">Normal</button>
+                        <button class="eq-preset-btn" data-speed-preset="slowed" onclick="selectSpeedPreset('slowed')">🌙 Slowed+R</button>
+                        <button class="eq-preset-btn" data-speed-preset="deep" onclick="selectSpeedPreset('deep')">🌊 Derin Slow</button>
+                        <button class="eq-preset-btn" data-speed-preset="fast" onclick="selectSpeedPreset('fast')">🎧 Hızlı 1.12x</button>
+                        <button class="eq-preset-btn" data-speed-preset="nightcore" onclick="selectSpeedPreset('nightcore')">⚡ Nightcore</button>
+                        <button class="eq-preset-btn" data-speed-preset="reverb_only" onclick="selectSpeedPreset('reverb_only')">🏛️ Salon Yankı</button>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; margin-bottom:5px;">
+                        <span>⚡ İnce Hız Ayarı</span>
+                        <span id="speedSliderVal" style="color:#38BDF8;">1.00x</span>
+                    </div>
+                    <input type="range" id="speedSlider" min="75" max="130" step="1" value="100" style="width:100%; accent-color:#38BDF8; cursor:pointer;" oninput="onSpeedSliderInput(this.value)">
+                </div>
+
                 <div class="studio-card" style="margin-bottom:32px;">
                     <div style="font-size:14.5px; font-weight:900; color:#fff; margin-bottom:10px;">🎨 Özel Neon Tema Paketleri</div>
                     <div class="theme-grid" id="themeGrid">
@@ -2128,6 +2579,70 @@
                                 <div class="theme-lock-txt" style="font-size:10.5px; color:#FCD34D;">Pro / Video</div>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB 6: DOĞA SESLERİ MİKSERİ & MÜZİKLE UYANMA ALARMI -->
+            <div id="studio-pane-ambient" class="studio-pane">
+                <!-- Doğa & Odak Sesleri Mikseri -->
+                <div class="studio-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                        <div style="font-size:14.5px; font-weight:900; color:#fff;">🌧️ Doğa &amp; Odak Sesleri Mikseri</div>
+                        <button class="mood-strip-action" onclick="stopAllAmbientSounds()">🔇 Kapat</button>
+                    </div>
+                    <div style="font-size:11.5px; color:var(--text-sub); margin-bottom:11px;">Şarkı dinlerken veya ders/uyku sırasında arkaya huzurlu doğa sesi ekle!</div>
+                    <div class="ambient-grid">
+                        <div class="ambient-pad" id="ambPadRain" onclick="toggleAmbientSound('rain')">
+                            <div style="font-size:26px; margin-bottom:4px;">🌧️</div>
+                            <div style="font-size:13px; font-weight:800;">Yağmur Sesi</div>
+                            <div style="font-size:10.5px; color:var(--text-sub); margin-top:2px;">Sakin sağanak</div>
+                        </div>
+                        <div class="ambient-pad" id="ambPadFire" onclick="toggleAmbientSound('fire')">
+                            <div style="font-size:26px; margin-bottom:4px;">🔥</div>
+                            <div style="font-size:13px; font-weight:800;">Şömine Ateşi</div>
+                            <div style="font-size:10.5px; color:var(--text-sub); margin-top:2px;">Sıcak çıtırtı</div>
+                        </div>
+                        <div class="ambient-pad" id="ambPadOcean" onclick="toggleAmbientSound('ocean')">
+                            <div style="font-size:26px; margin-bottom:4px;">🌊</div>
+                            <div style="font-size:13px; font-weight:800;">Deniz Dalgası</div>
+                            <div style="font-size:10.5px; color:var(--text-sub); margin-top:2px;">Ritmik sahil</div>
+                        </div>
+                        <div class="ambient-pad" id="ambPadWind" onclick="toggleAmbientSound('wind')">
+                            <div style="font-size:26px; margin-bottom:4px;">🌬️</div>
+                            <div style="font-size:13px; font-weight:800;">Gece Rüzgârı</div>
+                            <div style="font-size:10.5px; color:var(--text-sub); margin-top:2px;">Derin huzur</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; margin-bottom:5px;">
+                            <span>🔊 Doğa Sesi Seviyesi</span>
+                            <span id="ambientVolVal" style="color:#10B981;">%45</span>
+                        </div>
+                        <input type="range" id="ambientVolSlider" min="5" max="100" step="5" value="45" style="width:100%; accent-color:#10B981; cursor:pointer;" oninput="onAmbientVolumeChange(this.value)">
+                    </div>
+                </div>
+
+                <!-- Müzikle Uyanma Alarmı -->
+                <div class="studio-card" style="margin-bottom:32px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                        <div style="font-size:14.5px; font-weight:900; color:#fff;">⏰ Müzikle Uyanma Alarmı</div>
+                        <span id="alarmStatusPill" style="font-size:10.5px; font-weight:800; padding:3px 9px; border-radius:10px; background:rgba(255,255,255,0.08); color:#94A3B8;">Kapalı</span>
+                    </div>
+                    <div style="font-size:11.5px; color:var(--text-sub); margin-bottom:12px;">Seçtiğin saatte sevdiğin canlı radyo veya favori şarkınla uyan!</div>
+                    <div style="margin-bottom:10px;">
+                        <label style="display:block; font-size:11.5px; font-weight:700; color:#CBD5E1; margin-bottom:5px;">Uyanma Saati</label>
+                        <input type="time" id="alarmTimeInput" class="alarm-time-input" value="07:30">
+                    </div>
+                    <div style="margin-bottom:12px;">
+                        <label style="display:block; font-size:11.5px; font-weight:700; color:#CBD5E1; margin-bottom:5px;">Alarm Kaynağı</label>
+                        <select id="alarmSourceSelect" class="alarm-select">
+                            <option value="radio:0">📻 Canlı Radyo (Yükleniyor...)</option>
+                        </select>
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                        <button class="studio-btn" style="flex:1;" onclick="saveMusicAlarm()">⏰ Alarmı Kur</button>
+                        <button class="studio-btn secondary" onclick="clearMusicAlarm()">✕ İptal Et</button>
                     </div>
                 </div>
             </div>
@@ -2183,6 +2698,9 @@
             <button class="icon-btn" onclick="closeFullPlayer()">▼</button>
             <span id="fullHeaderMode" style="font-size:12px; font-weight:700; color:var(--text-sub); letter-spacing:1px;">MÜZİK OYNATILIYOR</span>
             <div style="display:flex; align-items:center; gap:8px;">
+                <button class="icon-btn" onclick="openCarMode()" title="Araba Modu (Dev Tuşlar)">
+                    <span>🚗</span>
+                </button>
                 <button class="icon-btn" id="fullSleepTimerBtn" onclick="openSleepTimerModal()" title="Uyku Zamanlayıcısı" style="position:relative;">
                     <span>🌙</span>
                     <span id="sleepTimerBadge" style="display:none; position:absolute; top:-4px; right:-4px; background:#38BDF8; color:#0F172A; font-size:9px; font-weight:900; border-radius:10px; padding:1px 5px; box-shadow:0 0 6px rgba(56,189,248,0.8);"></span>
@@ -2274,12 +2792,55 @@
 
     <!-- Lyrics Sheet -->
     <div class="lyrics-sheet" id="lyricsSheet">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-            <span style="font-weight:700; font-size:16px;">🎤 Şarkı Sözleri</span>
-            <button class="icon-btn" onclick="closeLyrics()">✕</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
+            <span style="font-weight:800; font-size:15.5px;">🎤 Şarkı Sözleri</span>
+            <div style="display:flex; align-items:center; gap:8px;">
+                <button id="shareLyricCardBtn" onclick="shareLyricQuoteCard()" style="background:var(--gradient-accent); border:none; color:#fff; font-size:11.5px; font-weight:800; padding:6px 12px; border-radius:16px; cursor:pointer; display:inline-flex; align-items:center; gap:4px; box-shadow:0 3px 10px rgba(139,92,246,0.35);">
+                    <span>📸</span><span>Söz Kartı Paylaş</span>
+                </button>
+                <button class="icon-btn" onclick="closeLyrics()">✕</button>
+            </div>
+        </div>
+        <div style="font-size:11px; color:var(--text-sub); margin-bottom:10px;">
+            💡 İpucu: Paylaşmak istediğin en fazla <b>4 satıra</b> dokunup seçebilir veya doğrudan <b>Söz Kartı Paylaş</b>'a basabilirsin!
         </div>
         <div class="lyrics-content" id="lyricsContent">
             Şarkı sözleri aranıyor...
+        </div>
+    </div>
+
+    <!-- Araba Modu (Car Mode OLED Dev Tuşlar) -->
+    <div class="car-mode-overlay" id="carModeOverlay">
+        <div class="car-top-bar">
+            <div>
+                <div style="font-size:11px; font-weight:800; color:#38BDF8; letter-spacing:1.2px;">🚗 ARABA MODU • OLED</div>
+                <div class="car-clock" id="carModeClock">00:00</div>
+            </div>
+            <button class="car-exit-btn" onclick="closeCarMode()">✕ Çıkış</button>
+        </div>
+        <div class="car-track-block">
+            <div class="car-track-title" id="carTrackTitle">MüzikCepte</div>
+            <div class="car-track-artist" id="carTrackArtist">Sürüşe Hazır</div>
+        </div>
+        <div class="car-controls-row">
+            <button class="car-big-btn" onclick="prevTrack(); syncCarModeUI();" title="Önceki">⏮</button>
+            <button class="car-big-btn main-play" id="carPlayBtn" onclick="togglePlay(); syncCarModeUI();" title="Oynat / Duraklat">▶</button>
+            <button class="car-big-btn" onclick="nextTrack(); syncCarModeUI();" title="Sonraki">⏭</button>
+        </div>
+        <div class="car-bottom-row">
+            <button class="car-wide-btn" id="carLikeBtn" onclick="toggleLike(); syncCarModeUI();">❤️ Favori</button>
+            <button class="car-wide-btn" onclick="playNextMoodForCar()">🎭 Gece Yolu Modu</button>
+        </div>
+    </div>
+
+    <!-- Günaydın Alarm Modal -->
+    <div class="vip-modal" id="alarmRingModal" style="display:none; z-index:99998;">
+        <div class="vip-card" style="max-width:340px; width:88%; padding:24px 18px; text-align:center;">
+            <div style="font-size:44px; margin-bottom:8px;">☀️</div>
+            <h2 style="font-size:20px; font-weight:900; color:#fff; margin-bottom:6px;">Günaydın!</h2>
+            <p id="alarmRingText" style="font-size:13px; color:#CBD5E1; margin-bottom:18px;">Müzikle uyanma alarmın çalıyor.</p>
+            <button class="studio-btn" style="width:100%; margin-bottom:8px; background:linear-gradient(135deg,#EF4444,#DC2626);" onclick="dismissRingingAlarm(true)">🔇 Alarmı Durdur</button>
+            <button class="studio-btn secondary" style="width:100%;" onclick="dismissRingingAlarm(false)">🎵 Müzik Çalmaya Devam Etsin</button>
         </div>
     </div>
 
@@ -2322,7 +2883,7 @@
                 </div>
                 <div style="display:flex; align-items:center; gap:8px; font-size:11.5px; color:#F8FAFC; font-weight:600;">
                     <span style="font-size:14px; flex-shrink:0;">🎛️</span>
-                    <span><b>Pro 5-Bant Ekolayzer &amp; Bass Boost</b> tüm ses modları süresiz açık</span>
+                    <span><b>Pro 5-Bant Ekolayzer, Bass Boost &amp; Slowed+Reverb</b> süresiz açık</span>
                 </div>
                 <div style="display:flex; align-items:center; gap:8px; font-size:11.5px; color:#F8FAFC; font-weight:600;">
                     <span style="font-size:14px; flex-shrink:0;">🎨</span>
@@ -2828,6 +3389,7 @@
                 vinyl.classList.remove('playing');
                 bigVinyl.classList.remove('playing');
             }
+            try { if (window.syncCarModeUI) window.syncCarModeUI(); } catch(e) {}
         }
 
         function nextTrack() {
@@ -3463,16 +4025,45 @@
             }
         }
 
+        window._currentLyricLines = [];
+        window._selectedLyricIdxs = [];
+
+        window.toggleLyricLineSelect = function(idx, el) {
+            const pos = window._selectedLyricIdxs.indexOf(idx);
+            if (pos >= 0) {
+                window._selectedLyricIdxs.splice(pos, 1);
+                if (el) el.classList.remove('selected');
+            } else {
+                if (window._selectedLyricIdxs.length >= 4) {
+                    showToast('✨ En fazla 4 satır seçebilirsin!');
+                    return;
+                }
+                window._selectedLyricIdxs.push(idx);
+                if (el) el.classList.add('selected');
+            }
+        };
+
         window.onLyricsLoaded = function(data) {
             const content = document.getElementById('lyricsContent');
-            if (data.plainLyrics) {
-                content.innerHTML = data.plainLyrics.replace(/\n/g, '<br>');
-            } else if (data.syncedLyrics) {
-                const clean = data.syncedLyrics.replace(/\[\d+:\d+\.\d+\]/g, '').replace(/\n/g, '<br>');
-                content.innerHTML = clean;
+            let rawText = '';
+            if (data && data.plainLyrics) {
+                rawText = data.plainLyrics;
+            } else if (data && data.syncedLyrics) {
+                rawText = data.syncedLyrics.replace(/\[\d+:\d+\.\d+\]/g, '');
             } else {
                 window.onLyricsNotFound();
+                return;
             }
+            const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+            window._currentLyricLines = lines;
+            window._selectedLyricIdxs = [];
+            if (lines.length === 0) {
+                window.onLyricsNotFound();
+                return;
+            }
+            content.innerHTML = lines.map((line, idx) =>
+                `<div class="lyric-line-item" onclick="toggleLyricLineSelect(${idx}, this)">${escapeHtml(line)}</div>`
+            ).join('');
         };
 
         window.onLyricsNotFound = function() {
@@ -3855,11 +4446,16 @@
             if (!container) return;
 
             let headerHtml = `
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; padding:0 4px;">
-                    <span style="font-size:12.5px; color:var(--text-sub);">Oluşturduğunuz müzik listeleri</span>
-                    <button class="action-button-main" onclick="promptCreatePlaylist()" style="padding:7px 14px; font-size:12px; background:linear-gradient(135deg, #8B5CF6, #6366F1);">
-                        <span>➕ Yeni Liste</span>
-                    </button>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:14px; padding:0 4px; flex-wrap:wrap;">
+                    <span style="font-size:12px; color:var(--text-sub);">Oluşturduğunuz müzik listeleri</span>
+                    <div style="display:flex; gap:6px;">
+                        <button class="action-button-main" onclick="importSharedPlaylistPrompt()" style="padding:7px 11px; font-size:11.5px; background:linear-gradient(135deg, #06B6D4, #3B82F6);">
+                            <span>🤝 Ortak Liste Ekle</span>
+                        </button>
+                        <button class="action-button-main" onclick="promptCreatePlaylist()" style="padding:7px 11px; font-size:11.5px; background:linear-gradient(135deg, #8B5CF6, #6366F1);">
+                            <span>➕ Yeni Liste</span>
+                        </button>
+                    </div>
                 </div>
             `;
 
@@ -3884,12 +4480,15 @@
                             <div class="track-artist" style="color:#A78BFA;">${pl.tracks ? pl.tracks.length : 0} Şarkı</div>
                         </div>
                     </div>
-                    <div class="track-right" style="gap:8px;">
+                    <div class="track-right" style="gap:6px;">
                         <button class="offline-badge-btn" style="background:rgba(139,92,246,0.25); border-color:#8B5CF6; color:#A78BFA;" onclick="event.stopPropagation(); playPlaylistAll(${idx})">
                             <span>▶ Çal</span>
                         </button>
+                        <button class="offline-badge-btn" style="background:rgba(6,182,212,0.18); border-color:#06B6D4; color:#67E8F9;" onclick="event.stopPropagation(); shareCustomPlaylistCode(${idx})">
+                            <span>🤝 Paylaş</span>
+                        </button>
                         <button class="offline-badge-btn" style="background:rgba(239,68,68,0.15); border-color:#EF4444; color:#EF4444;" onclick="event.stopPropagation(); deletePlaylist(${idx})">
-                            <span>🗑️ Sil</span>
+                            <span>🗑️</span>
                         </button>
                     </div>
                 </div>
@@ -4417,9 +5016,12 @@
                 if (pane) pane.classList.add('active');
 
                 if (subKey === 'swipe') renderSwipeDeck();
+                if (subKey === 'arena') initArenaUI();
                 if (subKey === 'game') { renderDailyMissions(); ensureGameRoundReady(); }
                 if (subKey === 'dna') renderMusicDna();
-                if (subKey === 'fx') window.mcRefreshProFxUI();
+                if (subKey === 'smart') updateSmartQuotaBadge();
+                if (subKey === 'fx') { window.mcRefreshProFxUI(); updateSpeedVisuals(); }
+                if (subKey === 'ambient') initAlarmUI();
             };
 
             window.mcOnStudioOpened = function() {
@@ -4738,6 +5340,7 @@
                     ms.guesses = (ms.guesses || 0) + 1;
                     saveMissionsState(ms);
                     renderDailyMissions();
+                    try { if (window.mcSubmitWeeklyScore) window.mcSubmitWeeklyScore(gameStats.score); } catch(e) {}
                 } else {
                     gameStats.streak = 0;
                     if (em) em.innerText = '😅';
@@ -5309,6 +5912,1072 @@
                     updateEqVisuals(savedEq, savedBass);
                 }
             } catch(e) {}
+
+            // ==========================================================
+            // v2.2.0 — 1. ARABA MODU (OLED DEV TUŞLAR)
+            // ==========================================================
+            let carClockTimer = null;
+
+            function updateCarClock() {
+                const el = document.getElementById('carModeClock');
+                if (!el) return;
+                const d = new Date();
+                el.innerText = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+            }
+
+            window.syncCarModeUI = function() {
+                const ov = document.getElementById('carModeOverlay');
+                if (!ov || !ov.classList.contains('active')) return;
+                const tEl = document.getElementById('carTrackTitle');
+                const aEl = document.getElementById('carTrackArtist');
+                const pBtn = document.getElementById('carPlayBtn');
+                const lBtn = document.getElementById('carLikeBtn');
+                if (isRadioMode && RADIOS[currentRadioIndex]) {
+                    const r = RADIOS[currentRadioIndex];
+                    if (tEl) tEl.innerText = r.name;
+                    if (aEl) aEl.innerText = '🔴 Canlı Radyo • ' + r.genre;
+                } else if (CURRENT_PLAYLIST[currentIndex]) {
+                    const t = CURRENT_PLAYLIST[currentIndex];
+                    if (tEl) tEl.innerText = t.title;
+                    if (aEl) aEl.innerText = t.artist;
+                    const isFav = FAVORITES.some(f => f.id === t.id);
+                    if (lBtn) lBtn.innerText = isFav ? '❤️ Favorilerde' : '🤍 Favoriye Ekle';
+                }
+                if (pBtn) pBtn.innerText = isPlaying ? '⏸' : '▶';
+            };
+
+            window.openCarMode = function() {
+                const ov = document.getElementById('carModeOverlay');
+                if (!ov) return;
+                ov.classList.add('active');
+                updateCarClock();
+                if (carClockTimer) clearInterval(carClockTimer);
+                carClockTimer = setInterval(updateCarClock, 15000);
+                window.syncCarModeUI();
+                if (window.AndroidBridge && window.AndroidBridge.setKeepScreenOn) {
+                    window.AndroidBridge.setKeepScreenOn(true);
+                }
+                showToast('🚗 Araba Modu aktif — ekran açık tutuluyor!');
+            };
+
+            window.closeCarMode = function() {
+                const ov = document.getElementById('carModeOverlay');
+                if (ov) ov.classList.remove('active');
+                if (carClockTimer) { clearInterval(carClockTimer); carClockTimer = null; }
+                if (window.AndroidBridge && window.AndroidBridge.setKeepScreenOn) {
+                    window.AndroidBridge.setKeepScreenOn(false);
+                }
+            };
+
+            window.playNextMoodForCar = function() {
+                const btn = document.querySelector('.mood-chip[data-mood="gece"]');
+                window.selectMood('gece', btn);
+                window.playCurrentMoodList();
+                closeFullPlayer();
+                window.syncCarModeUI();
+            };
+
+            // ==========================================================
+            // v2.2.0 — 2. DOĞA & ODAK SESLERİ MİKSERİ (WEB AUDIO API)
+            // ==========================================================
+            let ambAudioCtx = null;
+            let ambMasterGain = null;
+            let ambActiveNodes = {};
+            let ambVolume = 0.45;
+
+            function ensureAmbCtx() {
+                if (!ambAudioCtx) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (!AC) return null;
+                    ambAudioCtx = new AC();
+                    ambMasterGain = ambAudioCtx.createGain();
+                    ambMasterGain.gain.value = ambVolume;
+                    ambMasterGain.connect(ambAudioCtx.destination);
+                }
+                if (ambAudioCtx.state === 'suspended') {
+                    ambAudioCtx.resume().catch(() => {});
+                }
+                return ambAudioCtx;
+            }
+
+            function createNoiseBuffer(ctx, kind) {
+                const sr = ctx.sampleRate;
+                const len = sr * 4;
+                const buf = ctx.createBuffer(1, len, sr);
+                const data = buf.getChannelData(0);
+                let lastOut = 0;
+                for (let i = 0; i < len; i++) {
+                    const white = Math.random() * 2 - 1;
+                    if (kind === 'rain') {
+                        lastOut = (lastOut + 0.04 * white) / 1.04;
+                        data[i] = lastOut * 2.2 + white * 0.12;
+                    } else if (kind === 'fire') {
+                        lastOut = (lastOut + 0.02 * white) / 1.02;
+                        const crackle = (Math.random() > 0.9985) ? (Math.random() * 0.85) : 0;
+                        data[i] = lastOut * 2.4 + crackle;
+                    } else {
+                        lastOut = (lastOut + 0.018 * white) / 1.018;
+                        data[i] = lastOut * 3.0;
+                    }
+                }
+                return buf;
+            }
+
+            function startAmbientChannel(kind) {
+                const ctx = ensureAmbCtx();
+                if (!ctx) return;
+                const src = ctx.createBufferSource();
+                src.buffer = createNoiseBuffer(ctx, kind);
+                src.loop = true;
+
+                const filter = ctx.createBiquadFilter();
+                const chGain = ctx.createGain();
+                let lfo = null;
+
+                if (kind === 'rain') {
+                    filter.type = 'bandpass';
+                    filter.frequency.value = 1100;
+                    filter.Q.value = 0.55;
+                    chGain.gain.value = 0.55;
+                } else if (kind === 'fire') {
+                    filter.type = 'lowpass';
+                    filter.frequency.value = 520;
+                    chGain.gain.value = 0.65;
+                } else if (kind === 'ocean') {
+                    filter.type = 'lowpass';
+                    filter.frequency.value = 420;
+                    chGain.gain.value = 0.5;
+                    lfo = ctx.createOscillator();
+                    const lfoGain = ctx.createGain();
+                    lfo.frequency.value = 0.14;
+                    lfoGain.gain.value = 0.25;
+                    lfo.connect(lfoGain);
+                    lfoGain.connect(chGain.gain);
+                    lfo.start();
+                } else {
+                    filter.type = 'bandpass';
+                    filter.frequency.value = 340;
+                    filter.Q.value = 1.4;
+                    chGain.gain.value = 0.5;
+                    lfo = ctx.createOscillator();
+                    const lfoGain = ctx.createGain();
+                    lfo.frequency.value = 0.1;
+                    lfoGain.gain.value = 140;
+                    lfo.connect(lfoGain);
+                    lfoGain.connect(filter.frequency);
+                    lfo.start();
+                }
+
+                src.connect(filter);
+                filter.connect(chGain);
+                chGain.connect(ambMasterGain);
+                src.start();
+                ambActiveNodes[kind] = { src, lfo, chGain };
+            }
+
+            function stopAmbientChannel(kind) {
+                const node = ambActiveNodes[kind];
+                if (!node) return;
+                try { node.src.stop(); } catch(e) {}
+                try { if (node.lfo) node.lfo.stop(); } catch(e) {}
+                try { node.chGain.disconnect(); } catch(e) {}
+                delete ambActiveNodes[kind];
+            }
+
+            const AMB_PAD_IDS = { rain: 'ambPadRain', fire: 'ambPadFire', ocean: 'ambPadOcean', wind: 'ambPadWind' };
+            const AMB_LABELS = { rain: 'Yağmur Sesi', fire: 'Şömine Ateşi', ocean: 'Deniz Dalgası', wind: 'Gece Rüzgârı' };
+
+            window.toggleAmbientSound = function(kind) {
+                const pad = document.getElementById(AMB_PAD_IDS[kind]);
+                if (ambActiveNodes[kind]) {
+                    stopAmbientChannel(kind);
+                    if (pad) pad.classList.remove('active');
+                    showToast('🔇 ' + AMB_LABELS[kind] + ' kapatıldı');
+                } else {
+                    startAmbientChannel(kind);
+                    if (pad) pad.classList.add('active');
+                    showToast('🌿 ' + AMB_LABELS[kind] + ' açıldı!');
+                }
+            };
+
+            window.stopAllAmbientSounds = function() {
+                Object.keys(AMB_PAD_IDS).forEach(k => {
+                    stopAmbientChannel(k);
+                    const pad = document.getElementById(AMB_PAD_IDS[k]);
+                    if (pad) pad.classList.remove('active');
+                });
+                showToast('🔇 Tüm doğa sesleri kapatıldı');
+            };
+
+            window.onAmbientVolumeChange = function(val) {
+                const num = Math.max(5, Math.min(100, parseInt(val, 10) || 45));
+                ambVolume = num / 100;
+                const el = document.getElementById('ambientVolVal');
+                if (el) el.innerText = '%' + num;
+                if (ambMasterGain && ambAudioCtx) {
+                    ambMasterGain.gain.setTargetAtTime(ambVolume, ambAudioCtx.currentTime, 0.05);
+                }
+            };
+
+            // ==========================================================
+            // v2.2.0 — 3. SLOWED + REVERB & ŞARKI HIZI (NATIVE DSP)
+            // ==========================================================
+            const SPEED_PRESETS = {
+                normal:      { label: 'Normal (1.00x)',          speed: 1.00, pitch: 1.00, reverb: false },
+                slowed:      { label: 'Slowed + Reverb (0.85x)', speed: 0.85, pitch: 0.90, reverb: true  },
+                deep:        { label: 'Derin Slow (0.78x)',      speed: 0.78, pitch: 0.84, reverb: true  },
+                fast:        { label: 'Hızlı Tempo (1.12x)',     speed: 1.12, pitch: 1.06, reverb: false },
+                nightcore:   { label: 'Nightcore (1.22x)',       speed: 1.22, pitch: 1.18, reverb: false },
+                reverb_only: { label: 'Salon Yankı (1.00x)',     speed: 1.00, pitch: 1.00, reverb: true  }
+            };
+
+            function updateSpeedVisuals() {
+                const preset = localStorage.getItem('muzikcepte_speed_preset') || 'normal';
+                const speed = parseFloat(localStorage.getItem('muzikcepte_speed_val') || '1.00');
+                const cfg = SPEED_PRESETS[preset] || SPEED_PRESETS.normal;
+                const lbl = document.getElementById('speedActiveLabel');
+                if (lbl) lbl.innerText = preset === 'custom' ? `Özel (${speed.toFixed(2)}x)` : cfg.label;
+                const sl = document.getElementById('speedSlider');
+                const sv = document.getElementById('speedSliderVal');
+                if (sl) sl.value = Math.round(speed * 100);
+                if (sv) sv.innerText = speed.toFixed(2) + 'x';
+                document.querySelectorAll('#speedPresetsGrid .eq-preset-btn').forEach(b => {
+                    b.classList.toggle('active', b.getAttribute('data-speed-preset') === preset);
+                });
+            }
+
+            window.selectSpeedPreset = function(presetKey) {
+                if (presetKey !== 'normal' && !hasProFxAccess()) {
+                    showToast('🔒 Slowed + Reverb ve Hız modları için 1 video izle veya VIP ol!');
+                    window.unlockProFxWithReward();
+                    return;
+                }
+                const cfg = SPEED_PRESETS[presetKey] || SPEED_PRESETS.normal;
+                try {
+                    localStorage.setItem('muzikcepte_speed_preset', presetKey);
+                    localStorage.setItem('muzikcepte_speed_val', String(cfg.speed));
+                } catch(e) {}
+                updateSpeedVisuals();
+                if (window.AndroidBridge && window.AndroidBridge.setPlaybackStyle) {
+                    window.AndroidBridge.setPlaybackStyle(cfg.speed, cfg.pitch, cfg.reverb);
+                }
+                showToast('🎚️ Ses Modu: ' + cfg.label);
+            };
+
+            window.onSpeedSliderInput = function(rawVal) {
+                const spd = Math.max(0.75, Math.min(1.30, (parseInt(rawVal, 10) || 100) / 100));
+                if (Math.abs(spd - 1.0) > 0.01 && !hasProFxAccess()) {
+                    const sl = document.getElementById('speedSlider');
+                    if (sl) sl.value = 100;
+                    showToast('🔒 Hız ayarı için 1 video izle veya VIP ol!');
+                    window.unlockProFxWithReward();
+                    return;
+                }
+                const isSlow = spd < 0.94;
+                try {
+                    localStorage.setItem('muzikcepte_speed_preset', Math.abs(spd - 1.0) < 0.01 ? 'normal' : 'custom');
+                    localStorage.setItem('muzikcepte_speed_val', String(spd));
+                } catch(e) {}
+                updateSpeedVisuals();
+                if (window.AndroidBridge && window.AndroidBridge.setPlaybackStyle) {
+                    window.AndroidBridge.setPlaybackStyle(spd, spd, isSlow);
+                }
+            };
+
+            // ==========================================================
+            // v2.2.0 — 4. MÜZİKLE UYANMA ALARMI (NATIVE ALARMMANAGER)
+            // ==========================================================
+            const ALARM_STORE_KEY = 'muzikcepte_alarm_v1';
+
+            function initAlarmUI() {
+                const sel = document.getElementById('alarmSourceSelect');
+                if (sel && sel.options.length <= 1 && typeof RADIOS !== 'undefined') {
+                    const radioOpts = RADIOS.slice(0, 20).map((r, i) =>
+                        `<option value="radio:${i}">📻 ${escapeHtml(r.name)} (${escapeHtml(r.genre)})</option>`
+                    ).join('');
+                    sel.innerHTML = `<option value="track:0">🎵 Popüler / Favori Şarkım</option>` + radioOpts;
+                }
+                try {
+                    const saved = JSON.parse(localStorage.getItem(ALARM_STORE_KEY) || 'null');
+                    const timeEl = document.getElementById('alarmTimeInput');
+                    const pill = document.getElementById('alarmStatusPill');
+                    if (saved && saved.enabled) {
+                        if (timeEl && saved.time) timeEl.value = saved.time;
+                        if (sel && saved.source) sel.value = saved.source;
+                        if (pill) {
+                            pill.innerText = '⏰ ' + saved.time + ' Aktif';
+                            pill.style.background = 'rgba(16,185,129,0.22)';
+                            pill.style.color = '#6EE7B7';
+                        }
+                    } else if (pill) {
+                        pill.innerText = 'Kapalı';
+                        pill.style.background = 'rgba(255,255,255,0.08)';
+                        pill.style.color = '#94A3B8';
+                    }
+                } catch(e) {}
+            }
+
+            window.saveMusicAlarm = function() {
+                const timeVal = (document.getElementById('alarmTimeInput') || {}).value || '07:30';
+                const sourceVal = (document.getElementById('alarmSourceSelect') || {}).value || 'radio:0';
+                const parts = timeVal.split(':');
+                const hour = parseInt(parts[0], 10) || 7;
+                const minute = parseInt(parts[1], 10) || 30;
+                const [mode, idxStr] = sourceVal.split(':');
+                const idx = parseInt(idxStr, 10) || 0;
+                const rObj = (mode === 'radio' && RADIOS[idx]) ? RADIOS[idx] : null;
+                const label = rObj ? rObj.name : 'Favori Şarkı';
+
+                try {
+                    localStorage.setItem(ALARM_STORE_KEY, JSON.stringify({ enabled: true, time: timeVal, source: sourceVal, label }));
+                } catch(e) {}
+                initAlarmUI();
+
+                if (window.AndroidBridge && window.AndroidBridge.scheduleMusicAlarm) {
+                    window.AndroidBridge.scheduleMusicAlarm(hour, minute, mode, idx, rObj ? rObj.url : '', rObj ? rObj.name : '', label);
+                }
+                showToast(`⏰ Alarm kuruldu: ${timeVal} (${label})`);
+            };
+
+            window.clearMusicAlarm = function() {
+                try {
+                    localStorage.setItem(ALARM_STORE_KEY, JSON.stringify({ enabled: false }));
+                } catch(e) {}
+                initAlarmUI();
+                if (window.AndroidBridge && window.AndroidBridge.cancelMusicAlarm) {
+                    window.AndroidBridge.cancelMusicAlarm();
+                }
+                showToast('❌ Uyanma alarmı iptal edildi.');
+            };
+
+            window.onNativeAlarmTriggered = function(mode, radioIdx, label) {
+                try {
+                    localStorage.setItem(ALARM_STORE_KEY, JSON.stringify({ enabled: false }));
+                    initAlarmUI();
+                } catch(e) {}
+                const modal = document.getElementById('alarmRingModal');
+                const txt = document.getElementById('alarmRingText');
+                if (txt) txt.innerText = `⏰ "${label || 'MüzikCepte Alarm'}" çalıyor! Harika bir gün olsun.`;
+                if (modal) modal.style.display = 'flex';
+
+                if (mode === 'radio' && typeof playRadio === 'function' && RADIOS[radioIdx]) {
+                    playRadio(radioIdx);
+                } else if (FAVORITES && FAVORITES.length > 0) {
+                    CURRENT_PLAYLIST = [...FAVORITES];
+                    loadTrack(0, true);
+                } else if (CURRENT_PLAYLIST && CURRENT_PLAYLIST.length > 0) {
+                    loadTrack(0, true);
+                }
+            };
+
+            window.dismissRingingAlarm = function(stopMusic) {
+                const modal = document.getElementById('alarmRingModal');
+                if (modal) modal.style.display = 'none';
+                if (stopMusic && isPlaying) {
+                    togglePlay();
+                }
+            };
+
+            // ==========================================================
+            // v2.2.0 — 5. ŞARKI SÖZÜ HİKAYE KARTI (1080x1920 PNG)
+            // ==========================================================
+            function wrapCanvasText(ctx, text, maxW) {
+                const words = text.split(' ');
+                const out = [];
+                let cur = '';
+                words.forEach(w => {
+                    const test = cur ? (cur + ' ' + w) : w;
+                    if (ctx.measureText(test).width > maxW && cur) {
+                        out.push(cur);
+                        cur = w;
+                    } else {
+                        cur = test;
+                    }
+                });
+                if (cur) out.push(cur);
+                return out;
+            }
+
+            window.shareLyricQuoteCard = function() {
+                const track = CURRENT_PLAYLIST[currentIndex] || { title: 'MüzikCepte', artist: 'Müzik' };
+                const allLines = window._currentLyricLines || [];
+                let chosen = [];
+                if (window._selectedLyricIdxs && window._selectedLyricIdxs.length > 0) {
+                    chosen = [...window._selectedLyricIdxs].sort((a, b) => a - b).map(i => allLines[i]).filter(Boolean);
+                } else if (allLines.length > 0) {
+                    chosen = allLines.slice(0, 4);
+                } else {
+                    chosen = [track.title || 'Müzik ruhun gıdasıdır.'];
+                }
+
+                const canvas = document.createElement('canvas');
+                canvas.width = 1080;
+                canvas.height = 1920;
+                const ctx = canvas.getContext('2d');
+                const W = 1080, H = 1920;
+
+                // Neon Story Background
+                const bg = ctx.createLinearGradient(0, 0, W, H);
+                bg.addColorStop(0, '#090D1A');
+                bg.addColorStop(0.5, '#221048');
+                bg.addColorStop(1, '#3A0E3A');
+                ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, W, H);
+
+                // Glow circles
+                const g1 = ctx.createRadialGradient(220, 320, 0, 220, 320, 460);
+                g1.addColorStop(0, 'rgba(139,92,246,0.42)');
+                g1.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = g1;
+                ctx.beginPath(); ctx.arc(220, 320, 460, 0, Math.PI * 2); ctx.fill();
+
+                const g2 = ctx.createRadialGradient(860, 1520, 0, 860, 1520, 500);
+                g2.addColorStop(0, 'rgba(236,72,153,0.36)');
+                g2.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = g2;
+                ctx.beginPath(); ctx.arc(860, 1520, 500, 0, Math.PI * 2); ctx.fill();
+
+                // Main Quote Glass Card
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+                roundRect(ctx, 84, 240, W - 168, 1260, 48);
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(196, 181, 253, 0.35)';
+                ctx.lineWidth = 4;
+                ctx.stroke();
+
+                // Big Opening Quote Mark
+                ctx.fillStyle = '#EC4899';
+                ctx.font = '900 180px Georgia, serif';
+                ctx.textAlign = 'left';
+                ctx.fillText('“', 136, 420);
+
+                // Wrapped Lyric Lines
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = '800 54px Arial, sans-serif';
+                ctx.textAlign = 'left';
+                let y = 515;
+                chosen.forEach(line => {
+                    const wrapped = wrapCanvasText(ctx, line, W - 290);
+                    wrapped.forEach(wl => {
+                        if (y < 1180) {
+                            ctx.fillText(wl, 148, y);
+                            y += 74;
+                        }
+                    });
+                    y += 22;
+                });
+
+                // Divider
+                const dg = ctx.createLinearGradient(148, 0, 580, 0);
+                dg.addColorStop(0, '#8B5CF6');
+                dg.addColorStop(1, '#EC4899');
+                ctx.fillStyle = dg;
+                roundRect(ctx, 148, 1270, 320, 10, 5);
+                ctx.fill();
+
+                // Song Title & Artist
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = '900 44px Arial, sans-serif';
+                const tDisp = (track.title || '').length > 32 ? track.title.slice(0, 31) + '...' : (track.title || '');
+                ctx.fillText(tDisp, 148, 1355);
+
+                ctx.fillStyle = '#38BDF8';
+                ctx.font = '700 34px Arial, sans-serif';
+                ctx.fillText(track.artist || 'MüzikCepte', 148, 1412);
+
+                // Footer Brand CTA
+                ctx.textAlign = 'center';
+                ctx.fillStyle = 'rgba(255,255,255,0.1)';
+                roundRect(ctx, 160, 1615, W - 320, 155, 36);
+                ctx.fill();
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = '900 42px Arial, sans-serif';
+                ctx.fillText('MÜZİKCEPTE • SÖZ KARTI', W / 2, 1684);
+
+                ctx.fillStyle = '#FCD34D';
+                ctx.font = '800 30px Arial, sans-serif';
+                ctx.fillText("Google Play'de Ücretsiz Dinle", W / 2, 1740);
+
+                const dataUrl = canvas.toDataURL('image/png');
+                const caption = `“${chosen[0]}” — ${track.title}\n🎵 MüzikCepte ile dinle: https://play.google.com/store/apps/details?id=com.muzikcepte.app`;
+                if (window.AndroidBridge && window.AndroidBridge.shareImageWithText) {
+                    window.AndroidBridge.shareImageWithText(dataUrl, caption);
+                } else {
+                    const a = document.createElement('a');
+                    a.href = dataUrl;
+                    a.download = 'muzikcepte-soz-karti.png';
+                    a.click();
+                    showToast('📸 1080x1920 Şarkı Sözü Kartı oluşturuldu!');
+                }
+            };
+
+            // ==========================================================
+            // v2.2.0 BONUS — SUNUCUSUZ ORTAK LİSTE PAYLAŞIMI (MC-LIST)
+            // ==========================================================
+            window.shareCustomPlaylistCode = function(plIdx) {
+                const pl = CUSTOM_PLAYLISTS[plIdx];
+                if (!pl || !pl.tracks || pl.tracks.length === 0) {
+                    showToast('ℹ️ Boş liste paylaşılamaz, önce şarkı ekle!');
+                    return;
+                }
+                try {
+                    const compact = {
+                        n: pl.name,
+                        t: pl.tracks.slice(0, 25).map(x => [x.id, x.title, x.artist])
+                    };
+                    const jsonStr = JSON.stringify(compact);
+                    const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+                    const code = 'MC-LIST:' + b64;
+                    try { navigator.clipboard.writeText(code); } catch(e) {}
+                    if (window.AndroidBridge && window.AndroidBridge.shareMusic) {
+                        window.AndroidBridge.shareMusic(`Ortak Çalma Listem: ${pl.name}\n\nKitaplığım → Ortak Liste Ekle kısmına yapıştır:\n${code}`, 'MüzikCepte Ortak Liste');
+                    } else {
+                        prompt('Bu ortak liste kodunu kopyalayıp arkadaşına gönder:', code);
+                    }
+                    showToast('🤝 Ortak liste kodu hazırlandı!');
+                } catch(e) {
+                    showToast('Liste paylaşılırken hata oluştu.');
+                }
+            };
+
+            window.importSharedPlaylistPrompt = function() {
+                const raw = prompt('Arkadaşının gönderdiği MC-LIST kodunu buraya yapıştır:');
+                if (!raw || !raw.trim()) return;
+                const match = raw.match(/MC-LIST:([A-Za-z0-9+/=]+)/);
+                if (!match) {
+                    showToast('❌ Geçersiz liste kodu! MC-LIST: ile başlamalı.');
+                    return;
+                }
+                try {
+                    const decoded = decodeURIComponent(escape(atob(match[1])));
+                    const obj = JSON.parse(decoded);
+                    if (!obj || !obj.n || !Array.isArray(obj.t)) throw new Error('bad');
+                    const tracks = obj.t.map(arr => ({
+                        id: arr[0],
+                        title: arr[1] || 'Şarkı',
+                        artist: arr[2] || 'MüzikCepte',
+                        duration: '03:30',
+                        art: 'https://i.ytimg.com/vi/' + arr[0] + '/hqdefault.jpg'
+                    }));
+                    CUSTOM_PLAYLISTS.unshift({
+                        id: 'pl_shared_' + Date.now(),
+                        name: '🤝 ' + obj.n,
+                        tracks
+                    });
+                    saveCustomPlaylistsToStorage();
+                    showCustomPlaylistsList();
+                    showToast(`✅ "${obj.n}" ortak listesi (${tracks.length} şarkı) eklendi!`);
+                } catch(e) {
+                    showToast('❌ Liste kodu okunamadı.');
+                }
+            };
+
+            // Initialize v2.2.0 visual states on boot
+            try {
+                updateSpeedVisuals();
+                initAlarmUI();
+            } catch(e) {}
+
+            // ==========================================================
+            // AŞAMA 2 — SOSYAL ARENA MOTORU (HİBRİT FİREBASE RTDB + LOCAL)
+            // 1. Haftalık Şarkı Kapışması + Canlı Yorumlar
+            // 2. Canlı Müzik Odaları + Uçan Emoji Tepkileri
+            // 3. Haftalık Tahmin Oyunu Liderlik Tablosu
+            // 4. Arkadaşla Ortak Liste Köprüsü
+            // ==========================================================
+            const FIREBASE_CANDIDATE_URLS = [
+                'https://muzikcepte-bab15-default-rtdb.europe-west1.firebasedatabase.app',
+                'https://muzikcepte-bab15-default-rtdb.firebaseio.com'
+            ];
+            let activeCloudBase = null;
+            let cloudProbeDone = false;
+
+            async function probeCloudDb() {
+                if (cloudProbeDone) return activeCloudBase;
+                cloudProbeDone = true;
+                for (const base of FIREBASE_CANDIDATE_URLS) {
+                    try {
+                        const ctrl = new AbortController();
+                        const tm = setTimeout(() => ctrl.abort(), 2200);
+                        const res = await fetch(base + '/ping.json', { signal: ctrl.signal });
+                        clearTimeout(tm);
+                        if (res.ok) {
+                            activeCloudBase = base;
+                            break;
+                        }
+                    } catch(e) {}
+                }
+                const b = document.getElementById('arenaCloudBadge');
+                if (b) {
+                    b.innerText = activeCloudBase ? 'CANLI BULUT' : 'AKTİF';
+                    b.style.color = activeCloudBase ? '#6EE7B7' : '#38BDF8';
+                }
+                return activeCloudBase;
+            }
+
+            async function cloudGet(path) {
+                const base = await probeCloudDb();
+                if (!base) return null;
+                try {
+                    const res = await fetch(base + '/' + path + '.json');
+                    if (res.ok) return await res.json();
+                } catch(e) {}
+                return null;
+            }
+
+            async function cloudPut(path, payload) {
+                const base = await probeCloudDb();
+                if (!base) return false;
+                try {
+                    const res = await fetch(base + '/' + path + '.json', {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    return res.ok;
+                } catch(e) { return false; }
+            }
+
+            async function cloudPost(path, payload) {
+                const base = await probeCloudDb();
+                if (!base) return false;
+                try {
+                    const res = await fetch(base + '/' + path + '.json', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    return res.ok;
+                } catch(e) { return false; }
+            }
+
+            // Arena User Profile
+            const NICK_KEY = 'muzikcepte_arena_nick_v1';
+            const UID_KEY = 'muzikcepte_arena_uid_v1';
+
+            function getArenaUid() {
+                let id = localStorage.getItem(UID_KEY);
+                if (!id) {
+                    id = 'u_' + Math.random().toString(36).slice(2, 10);
+                    try { localStorage.setItem(UID_KEY, id); } catch(e) {}
+                }
+                return id;
+            }
+            function getArenaNick() {
+                let n = localStorage.getItem(NICK_KEY);
+                if (!n) {
+                    n = 'MüzikSever' + (Math.floor(Math.random() * 899) + 100);
+                    try { localStorage.setItem(NICK_KEY, n); } catch(e) {}
+                }
+                return n;
+            }
+            window.promptArenaNickname = function() {
+                const cur = getArenaNick();
+                const val = prompt('Arena ve Liderlik Tablosu takma adın:', cur);
+                if (!val || !val.trim()) return;
+                const clean = val.trim().slice(0, 18);
+                try { localStorage.setItem(NICK_KEY, clean); } catch(e) {}
+                const el = document.getElementById('arenaNickDisplay');
+                if (el) el.innerText = clean;
+                showToast('✅ Arena ismin güncellendi: ' + clean);
+                renderWeeklyLeaderboard();
+            };
+
+            window.openSharedListsFromArena = function() {
+                const libBtn = document.querySelector('.bottom-nav .nav-item:last-child');
+                switchTab('tab-library', libBtn);
+                showCustomPlaylistsList();
+                showToast('🤝 Liste paylaşabilir veya arkadaşının MC-LIST kodunu ekleyebilirsin!');
+            };
+
+            window.switchArenaView = function(viewKey, btnEl) {
+                document.querySelectorAll('.arena-switch-btn').forEach(b => b.classList.remove('active'));
+                if (btnEl) btnEl.classList.add('active');
+                ['battle', 'rooms', 'leaderboard'].forEach(k => {
+                    const el = document.getElementById('arena-view-' + k);
+                    if (el) el.style.display = (k === viewKey) ? 'block' : 'none';
+                });
+                if (viewKey === 'battle') renderBattleMatch();
+                if (viewKey === 'rooms') renderMusicRooms();
+                if (viewKey === 'leaderboard') renderWeeklyLeaderboard();
+            };
+
+            function initArenaUI() {
+                const el = document.getElementById('arenaNickDisplay');
+                if (el) el.innerText = getArenaNick();
+                probeCloudDb();
+                renderBattleMatch();
+                renderMusicRooms();
+                renderWeeklyLeaderboard();
+            }
+
+            // ---------- A) HAFTALIK ŞARKI KAPIŞMASI + YORUMLAR ----------
+            const BATTLE_MATCHUPS = [
+                {
+                    id: 'vs_mert_semicenk',
+                    left:  { id: 'RQmXet6kZ-Y', title: 'Ateşe Düştüm', artist: 'Mert Demir', art: 'https://i.ytimg.com/vi/RQmXet6kZ-Y/hqdefault.jpg' },
+                    right: { id: 'h5l8fIvFRP4', title: 'Mesafe', artist: 'Semicenk', art: 'https://i.ytimg.com/vi/h5l8fIvFRP4/hqdefault.jpg' },
+                    baseL: 142, baseR: 128,
+                    seedComments: [
+                        { nick: 'Kaan_34', text: 'Mert Demir gece araba sürerken efsane gidiyor 🔥', side: 'left', time: '12 dk önce', likes: 9 },
+                        { nick: 'ElifMuzik', text: 'Semicenk Mesafe açık ara kazanır bence ❤️', side: 'right', time: '25 dk önce', likes: 7 }
+                    ]
+                },
+                {
+                    id: 'vs_muslum_ferdi',
+                    left:  { id: '2YYLr6yVruQ', title: 'Affet', artist: 'Müslüm Gürses', art: 'https://i.ytimg.com/vi/2YYLr6yVruQ/hqdefault.jpg' },
+                    right: { id: 'D2xXMSwBZh4', title: 'Huzurum Kalmadı', artist: 'Ferdi Tayfur', art: 'https://i.ytimg.com/vi/D2xXMSwBZh4/hqdefault.jpg' },
+                    baseL: 215, baseR: 198,
+                    seedComments: [
+                        { nick: 'DamarciBaskan', text: 'Müslüm Baba tartışmasız zirve 👑', side: 'left', time: '8 dk önce', likes: 14 },
+                        { nick: 'Adana01', text: 'Ferdi Baba Huzurum Kalmadı efsanedir 🪕', side: 'right', time: '19 dk önce', likes: 11 }
+                    ]
+                },
+                {
+                    id: 'vs_simge_zeynep',
+                    left:  { id: 'VREnTCTeS4k', title: 'Aşkın Olayım', artist: 'Simge', art: 'https://i.ytimg.com/vi/VREnTCTeS4k/hqdefault.jpg' },
+                    right: { id: '-O22D3EV6G0', title: 'Lan', artist: 'Zeynep Bastık', art: 'https://i.ytimg.com/vi/-O22D3EV6G0/hqdefault.jpg' },
+                    baseL: 184, baseR: 161,
+                    seedComments: [
+                        { nick: 'SelinPop', text: 'Aşkın Olayım stadları inletti resmen 🎤', side: 'left', time: '16 dk önce', likes: 8 }
+                    ]
+                },
+                {
+                    id: 'vs_blok3_uzi',
+                    left:  { id: 'fK-lp3C1_-w', title: 'AFFETMEM', artist: 'BLOK3', art: 'https://i.ytimg.com/vi/fK-lp3C1_-w/hqdefault.jpg' },
+                    right: { id: 'ZYYKHXqGgZg', title: 'ARASAN DA', artist: 'UZI', art: 'https://i.ytimg.com/vi/ZYYKHXqGgZg/hqdefault.jpg' },
+                    baseL: 132, baseR: 119,
+                    seedComments: [
+                        { nick: 'TrapLord', text: 'Blok3 beatleri çok fena 🔥🔥', side: 'left', time: '6 dk önce', likes: 6 }
+                    ]
+                }
+            ];
+
+            let currentBattleIdx = 0;
+            const BATTLE_VOTES_KEY = 'muzikcepte_battle_votes_v1';
+            const BATTLE_COMMENTS_KEY = 'muzikcepte_battle_comments_v1';
+
+            function loadBattleVotes() {
+                try { return JSON.parse(localStorage.getItem(BATTLE_VOTES_KEY) || '{}'); } catch(e) { return {}; }
+            }
+            function saveBattleVotes(v) {
+                try { localStorage.setItem(BATTLE_VOTES_KEY, JSON.stringify(v)); } catch(e) {}
+            }
+            function loadLocalComments() {
+                try { return JSON.parse(localStorage.getItem(BATTLE_COMMENTS_KEY) || '{}'); } catch(e) { return {}; }
+            }
+            function saveLocalComments(c) {
+                try { localStorage.setItem(BATTLE_COMMENTS_KEY, JSON.stringify(c)); } catch(e) {}
+            }
+
+            window.nextBattleMatch = function() {
+                currentBattleIdx = (currentBattleIdx + 1) % BATTLE_MATCHUPS.length;
+                renderBattleMatch();
+            };
+
+            window.previewBattleSide = function(side) {
+                const m = BATTLE_MATCHUPS[currentBattleIdx];
+                if (!m) return;
+                const tr = side === 'left' ? m.left : m.right;
+                playStudioPreview(tr, false);
+                showToast('🎵 Dinleniyor: ' + tr.artist + ' - ' + tr.title);
+            };
+
+            window.voteBattleSide = async function(side) {
+                const m = BATTLE_MATCHUPS[currentBattleIdx];
+                if (!m) return;
+                const votes = loadBattleVotes();
+                votes[m.id] = side;
+                saveBattleVotes(votes);
+                showToast('🔥 Oyun kaydedildi: ' + (side === 'left' ? m.left.title : m.right.title));
+                renderBattleMatch();
+                // Sync to Firebase if live
+                cloudPut(`arena/${m.id}/votes/${getArenaUid()}`, side);
+            };
+
+            window.postBattleComment = async function() {
+                const m = BATTLE_MATCHUPS[currentBattleIdx];
+                const inp = document.getElementById('battleCommentInput');
+                const txt = inp ? inp.value.trim() : '';
+                if (!m || !txt) return;
+                const votes = loadBattleVotes();
+                const entry = {
+                    nick: getArenaNick(),
+                    text: txt,
+                    side: votes[m.id] || 'neutral',
+                    time: 'Şimdi',
+                    ts: Date.now(),
+                    likes: 1
+                };
+                const all = loadLocalComments();
+                if (!all[m.id]) all[m.id] = [];
+                all[m.id].unshift(entry);
+                saveLocalComments(all);
+                if (inp) inp.value = '';
+                renderBattleComments(m);
+                showToast('💬 Yorumun kapışmaya eklendi!');
+                cloudPost(`arena/${m.id}/comments`, entry);
+            };
+
+            async function renderBattleMatch() {
+                const m = BATTLE_MATCHUPS[currentBattleIdx];
+                const grid = document.getElementById('battleVsGrid');
+                if (!m || !grid) return;
+
+                const lbl = document.getElementById('battleRoundLabel');
+                if (lbl) lbl.innerText = `Düello ${currentBattleIdx + 1}/${BATTLE_MATCHUPS.length} • Oyunu ver & yorum yap!`;
+
+                const votes = loadBattleVotes();
+                const myVote = votes[m.id] || null;
+                const fallback = 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300';
+
+                grid.innerHTML = `
+                    <div class="battle-vs-badge">VS</div>
+                    <div class="battle-side ${myVote === 'left' ? 'voted' : ''}">
+                        <img class="battle-art" src="${m.left.art}" onload="if(this.naturalWidth<=120)this.src='${fallback}'" onerror="this.src='${fallback}'" alt="left">
+                        <div style="font-size:13px; font-weight:900; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(m.left.title)}</div>
+                        <div style="font-size:11px; color:var(--text-sub); margin-bottom:8px;">${escapeHtml(m.left.artist)}</div>
+                        <div style="display:flex; gap:5px;">
+                            <button class="studio-btn secondary" style="padding:7px 9px; font-size:12px;" onclick="previewBattleSide('left')">▶</button>
+                            <button class="studio-btn" style="flex:1; padding:7px 6px; font-size:11.5px; background:linear-gradient(135deg,#8B5CF6,#38BDF8);" onclick="voteBattleSide('left')">${myVote === 'left' ? '✅ Oylandı' : '🔥 Oy Ver'}</button>
+                        </div>
+                    </div>
+                    <div class="battle-side ${myVote === 'right' ? 'voted' : ''}">
+                        <img class="battle-art" src="${m.right.art}" onload="if(this.naturalWidth<=120)this.src='${fallback}'" onerror="this.src='${fallback}'" alt="right">
+                        <div style="font-size:13px; font-weight:900; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(m.right.title)}</div>
+                        <div style="font-size:11px; color:var(--text-sub); margin-bottom:8px;">${escapeHtml(m.right.artist)}</div>
+                        <div style="display:flex; gap:5px;">
+                            <button class="studio-btn secondary" style="padding:7px 9px; font-size:12px;" onclick="previewBattleSide('right')">▶</button>
+                            <button class="studio-btn" style="flex:1; padding:7px 6px; font-size:11.5px; background:linear-gradient(135deg,#EC4899,#F97316);" onclick="voteBattleSide('right')">${myVote === 'right' ? '✅ Oylandı' : '🔥 Oy Ver'}</button>
+                        </div>
+                    </div>
+                `;
+
+                let countL = m.baseL + (myVote === 'left' ? 1 : 0);
+                let countR = m.baseR + (myVote === 'right' ? 1 : 0);
+
+                // Merge live Firebase votes if available
+                const cloudVotes = await cloudGet(`arena/${m.id}/votes`);
+                if (cloudVotes && typeof cloudVotes === 'object') {
+                    let cL = 0, cR = 0;
+                    Object.values(cloudVotes).forEach(v => { if (v === 'left') cL++; else if (v === 'right') cR++; });
+                    countL = m.baseL + cL;
+                    countR = m.baseR + cR;
+                }
+
+                const total = Math.max(1, countL + countR);
+                const pctL = Math.round((countL / total) * 100);
+                const pctR = 100 - pctL;
+                const elL = document.getElementById('battleLeftPct'); if (elL) elL.innerText = '%' + pctL;
+                const elR = document.getElementById('battleRightPct'); if (elR) elR.innerText = '%' + pctR;
+                const elT = document.getElementById('battleTotalVotes'); if (elT) elT.innerText = total + ' oy';
+                const bL = document.getElementById('battleBarLeft'); if (bL) bL.style.width = pctL + '%';
+                const bR = document.getElementById('battleBarRight'); if (bR) bR.style.width = pctR + '%';
+
+                renderBattleComments(m);
+            }
+
+            async function renderBattleComments(m) {
+                const wrap = document.getElementById('battleCommentsList');
+                const cntEl = document.getElementById('battleCommentCount');
+                if (!wrap) return;
+                const localMap = loadLocalComments();
+                let list = [...(localMap[m.id] || []), ...(m.seedComments || [])];
+
+                const cloudComments = await cloudGet(`arena/${m.id}/comments`);
+                if (cloudComments && typeof cloudComments === 'object') {
+                    const remote = Object.values(cloudComments).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+                    const seenTxt = new Set(remote.map(x => x.nick + '|' + x.text));
+                    list = [...remote, ...list.filter(x => !seenTxt.has(x.nick + '|' + x.text))];
+                }
+
+                if (cntEl) cntEl.innerText = list.length + ' yorum';
+                wrap.innerHTML = list.slice(0, 15).map(c => {
+                    const tag = c.side === 'left'
+                        ? `<span style="font-size:9.5px; padding:1px 6px; border-radius:6px; background:rgba(56,189,248,0.2); color:#38BDF8; font-weight:800;">${escapeHtml(m.left.artist)}</span>`
+                        : (c.side === 'right'
+                            ? `<span style="font-size:9.5px; padding:1px 6px; border-radius:6px; background:rgba(236,72,153,0.2); color:#F472B6; font-weight:800;">${escapeHtml(m.right.artist)}</span>`
+                            : '');
+                    return `
+                        <div class="comment-item">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                                <div style="display:flex; align-items:center; gap:6px;">
+                                    <span style="font-size:12px; font-weight:900; color:#fff;">${escapeHtml(c.nick || 'Kullanıcı')}</span>
+                                    ${tag}
+                                </div>
+                                <span style="font-size:10px; color:var(--text-sub);">${escapeHtml(c.time || 'Yeni')}</span>
+                            </div>
+                            <div style="font-size:12.5px; color:#E2E8F0; line-height:1.4;">${escapeHtml(c.text || '')}</div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // ---------- B) CANLI MÜZİK ODALARI ("BİRLİKTE DİNLE") ----------
+            const DEFAULT_ROOMS = [
+                { id: 'room_arabesk', name: '🔥 Gece Arabesk Odası', host: 'MüzikCepte', listeners: 24, track: { id: '2YYLr6yVruQ', title: 'Müslüm Gürses - Affet', artist: 'Müslüm Gürses' } },
+                { id: 'room_pop', name: '🎤 Türkçe Pop Parti', host: 'DJ Mert', listeners: 19, track: { id: 'VREnTCTeS4k', title: 'Simge - Aşkın Olayım', artist: 'Simge' } },
+                { id: 'room_90s', name: "🚗 90'lar Uzun Yol", host: 'NostaljiFM', listeners: 15, track: { id: '7w9IDP_OR9M', title: 'Mirkelam - Her Gece', artist: 'Mirkelam' } },
+                { id: 'room_rap', name: '🎧 Rap & Trap Club', host: 'BlokBeat', listeners: 12, track: { id: '2AOOIHLg6zI', title: 'BLOK3 - VUR', artist: 'Blok3' } }
+            ];
+            let customRooms = [];
+            try { customRooms = JSON.parse(localStorage.getItem('muzikcepte_rooms_v1') || '[]'); } catch(e) {}
+            let activeRoomObj = null;
+
+            async function renderMusicRooms() {
+                const wrap = document.getElementById('musicRoomsList');
+                if (!wrap) return;
+                let rooms = [...customRooms, ...DEFAULT_ROOMS];
+                const cloudRooms = await cloudGet('rooms');
+                if (cloudRooms && typeof cloudRooms === 'object') {
+                    const remote = Object.values(cloudRooms).filter(r => r && r.id && r.track);
+                    const ids = new Set(remote.map(r => r.id));
+                    rooms = [...remote, ...rooms.filter(r => !ids.has(r.id))];
+                }
+                wrap.innerHTML = rooms.map(r => {
+                    const isHere = activeRoomObj && activeRoomObj.id === r.id;
+                    return `
+                        <div class="room-card" style="${isHere ? 'border-color:#10B981;' : ''}">
+                            <div style="min-width:0;">
+                                <div style="font-size:13.5px; font-weight:900; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(r.name)}</div>
+                                <div style="font-size:11.5px; color:#38BDF8; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🎵 ${escapeHtml(r.track.title)}</div>
+                                <div style="font-size:10.5px; color:var(--text-sub); margin-top:2px;">👥 ${(r.listeners || 1) + (isHere ? 1 : 0)} dinleyici • Kurucu: ${escapeHtml(r.host || 'Kullanıcı')}</div>
+                            </div>
+                            <button class="studio-btn" style="padding:8px 13px; font-size:11.5px; flex-shrink:0; ${isHere ? 'background:#10B981;' : ''}" onclick="joinMusicRoom('${r.id}')">
+                                ${isHere ? '🟢 Dinleniyor' : '▶ Katıl'}
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+                window._cachedArenaRooms = rooms;
+            }
+
+            window.joinMusicRoom = function(roomId) {
+                const rooms = window._cachedArenaRooms || DEFAULT_ROOMS;
+                const found = rooms.find(r => r.id === roomId);
+                if (!found) return;
+                activeRoomObj = found;
+                const stage = document.getElementById('activeRoomStage');
+                const rName = document.getElementById('activeRoomName');
+                const rNow = document.getElementById('activeRoomNowPlaying');
+                if (stage) stage.style.display = 'block';
+                if (rName) rName.innerText = found.name;
+                if (rNow) rNow.innerText = '🎵 Şu an çalıyor: ' + found.track.title;
+                playStudioPreview(found.track, false);
+                renderMusicRooms();
+                showToast('🎧 Odaya katıldın: ' + found.name);
+            };
+
+            window.leaveMusicRoom = function() {
+                activeRoomObj = null;
+                const stage = document.getElementById('activeRoomStage');
+                if (stage) stage.style.display = 'none';
+                renderMusicRooms();
+                showToast('Odadan çıkış yapıldı.');
+            };
+
+            window.createNewMusicRoom = async function() {
+                const rName = prompt('Yeni Canlı Müzik Odası Adı:\n(Örn: Gece Efkar Odası, Ders Çalışma)');
+                if (!rName || !rName.trim()) return;
+                const curTrack = (CURRENT_PLAYLIST && CURRENT_PLAYLIST[currentIndex]) || { id: 'RQmXet6kZ-Y', title: 'Mert Demir - Ateşe Düştüm', artist: 'Mert Demir' };
+                const newRoom = {
+                    id: 'room_' + Date.now(),
+                    name: '🎧 ' + rName.trim().slice(0, 28),
+                    host: getArenaNick(),
+                    listeners: 1,
+                    track: { id: curTrack.id, title: curTrack.title, artist: curTrack.artist }
+                };
+                customRooms.unshift(newRoom);
+                try { localStorage.setItem('muzikcepte_rooms_v1', JSON.stringify(customRooms.slice(0, 8))); } catch(e) {}
+                await cloudPut('rooms/' + newRoom.id, newRoom);
+                await renderMusicRooms();
+                window.joinMusicRoom(newRoom.id);
+            };
+
+            window.sendRoomReaction = function(emoji) {
+                const stage = document.getElementById('activeRoomStage');
+                if (!stage) return;
+                const span = document.createElement('span');
+                span.className = 'floating-emoji';
+                span.innerText = emoji;
+                span.style.left = (15 + Math.random() * 70) + '%';
+                stage.appendChild(span);
+                setTimeout(() => { try { span.remove(); } catch(e) {} }, 1650);
+                if (activeRoomObj) {
+                    cloudPost(`room_reactions/${activeRoomObj.id}`, { emoji, nick: getArenaNick(), ts: Date.now() });
+                }
+            };
+
+            // ---------- C) HAFTALIK TAHMİN OYUNU LİDERLİK TABLOSU ----------
+            function getWeekKey() {
+                const d = new Date();
+                const oneJan = new Date(d.getFullYear(), 0, 1);
+                const wk = Math.ceil((((d - oneJan) / 86400000) + oneJan.getDay() + 1) / 7);
+                return `${d.getFullYear()}_W${wk}`;
+            }
+
+            window.mcSubmitWeeklyScore = function(score) {
+                if (!score || score <= 0) return;
+                cloudPut(`leaderboard/${getWeekKey()}/${getArenaUid()}`, {
+                    nick: getArenaNick(),
+                    score: score,
+                    ts: Date.now()
+                });
+            };
+
+            async function renderWeeklyLeaderboard() {
+                const wrap = document.getElementById('weeklyLeaderboardList');
+                if (!wrap) return;
+                const myScore = (gameStats && gameStats.score) ? gameStats.score : 0;
+                const myNick = getArenaNick();
+
+                let entries = [
+                    { uid: 's1', nick: 'MelodiAvcısı', score: 185 },
+                    { uid: 's2', nick: 'RitimKralı34', score: 140 },
+                    { uid: 's3', nick: 'GeceDinleyicisi', score: 115 },
+                    { uid: 's4', nick: 'PopYıldızı', score: 80 },
+                    { uid: 's5', nick: 'Nostalji90', score: 55 }
+                ];
+
+                const remote = await cloudGet(`leaderboard/${getWeekKey()}`);
+                if (remote && typeof remote === 'object') {
+                    const cloudList = Object.entries(remote).map(([uid, v]) => ({
+                        uid,
+                        nick: (v && v.nick) || 'Oyuncu',
+                        score: (v && v.score) || 0
+                    }));
+                    entries = [...cloudList, ...entries.filter(s => !cloudList.some(c => c.uid === s.uid))];
+                }
+
+                // Ensure current user is displayed cleanly
+                const myUid = getArenaUid();
+                const idxMe = entries.findIndex(e => e.uid === myUid);
+                if (idxMe >= 0) {
+                    entries[idxMe].nick = myNick;
+                    entries[idxMe].score = Math.max(entries[idxMe].score, myScore);
+                } else {
+                    entries.push({ uid: myUid, nick: myNick, score: myScore, isMe: true });
+                }
+
+                entries.sort((a, b) => b.score - a.score);
+                const medals = ['🥇', '🥈', '🥉'];
+                wrap.innerHTML = entries.slice(0, 10).map((e, i) => {
+                    const isMe = e.uid === myUid;
+                    return `
+                        <div class="lb-row ${isMe ? 'me' : ''}">
+                            <div style="display:flex; align-items:center; gap:9px;">
+                                <span style="font-size:16px; font-weight:900; width:26px; text-align:center;">${medals[i] || (i + 1 + '.')}</span>
+                                <div>
+                                    <div style="font-size:13px; font-weight:900; color:#fff;">${escapeHtml(e.nick)} ${isMe ? '(Sen)' : ''}</div>
+                                    <div style="font-size:10px; color:var(--text-sub);">${i < 3 ? '👑 İlk 3 VIP Adayı' : 'Haftalık Yarışmacı'}</div>
+                                </div>
+                            </div>
+                            <span style="font-size:14px; font-weight:900; color:#FCD34D;">${e.score} Puan</span>
+                        </div>
+                    `;
+                }).join('');
+            }
         })();
 </script>
 </body>
