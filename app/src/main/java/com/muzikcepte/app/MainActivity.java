@@ -28,6 +28,8 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.activity.SystemBarStyle;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import android.util.Base64;
+import androidx.core.content.FileProvider;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -1452,6 +1454,93 @@ public class MainActivity extends AppCompatActivity {
             @JavascriptInterface
             public void openIndirimTrendimPlayStore() {
                 openIndirimTrendim();
+            }
+
+            @JavascriptInterface
+            public void setAudioFx(String preset, int bassPercent) {
+                try {
+                    String safePreset = (preset != null && !preset.trim().isEmpty()) ? preset.trim() : "normal";
+                    int safeBass = Math.max(0, Math.min(100, bassPercent));
+                    if (prefs != null) {
+                        prefs.edit()
+                                .putString("eq_preset", safePreset)
+                                .putInt("bass_level", safeBass)
+                                .apply();
+                    }
+                    MusicPlaybackService.savedEqPreset = safePreset;
+                    MusicPlaybackService.savedBassPercent = safeBass;
+                    MusicPlaybackService.applyLiveFxIfRunning();
+                } catch (Throwable ignored) {}
+            }
+
+            @JavascriptInterface
+            public void shareImageWithText(String base64DataUrl, String shareText) {
+                executor.execute(() -> {
+                    try {
+                        if (base64DataUrl == null || base64DataUrl.isEmpty()) return;
+                        String pureBase64 = base64DataUrl;
+                        int commaIdx = pureBase64.indexOf(',');
+                        if (commaIdx >= 0) {
+                            pureBase64 = pureBase64.substring(commaIdx + 1);
+                        }
+                        byte[] imgBytes = Base64.decode(pureBase64, Base64.DEFAULT);
+                        File shareDir = new File(getCacheDir(), "share");
+                        if (!shareDir.exists()) {
+                            shareDir.mkdirs();
+                        }
+                        File outFile = new File(shareDir, "muzikcepte_dna_card.png");
+                        try (FileOutputStream fos = new FileOutputStream(outFile)) {
+                            fos.write(imgBytes);
+                            fos.flush();
+                        }
+                        Uri contentUri = FileProvider.getUriForFile(
+                                MainActivity.this,
+                                getPackageName() + ".fileprovider",
+                                outFile
+                        );
+                        String caption = (shareText != null && !shareText.trim().isEmpty())
+                                ? shareText
+                                : "Benim Müzik DNA'm! MüzikCepte ile keşfet: https://play.google.com/store/apps/details?id=com.muzikcepte.app";
+
+                        runOnUiThread(() -> {
+                            try {
+                                Intent sendIntent = new Intent(Intent.ACTION_SEND);
+                                sendIntent.setType("image/png");
+                                sendIntent.putExtra(Intent.EXTRA_STREAM, contentUri);
+                                sendIntent.putExtra(Intent.EXTRA_TEXT, caption);
+                                sendIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                                Intent chooser = Intent.createChooser(sendIntent, "Müzik DNA Kartını Paylaş");
+                                chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                                startActivity(chooser);
+                            } catch (Exception e) {
+                                Toast.makeText(MainActivity.this, "Paylaşım ekranı açılamadı.", Toast.LENGTH_SHORT).show();
+                            }
+                        });
+                    } catch (Throwable e) {
+                        e.printStackTrace();
+                        runOnUiThread(() -> Toast.makeText(MainActivity.this, "Kart paylaşılırken hata oluştu.", Toast.LENGTH_SHORT).show());
+                    }
+                });
+            }
+
+            @JavascriptInterface
+            public void grantDailyMissionAdFree(int minutes) {
+                runOnUiThread(() -> {
+                    try {
+                        int safeMin = Math.max(5, Math.min(60, minutes));
+                        long targetUntil = System.currentTimeMillis() + (safeMin * 60L * 1000L);
+                        if (targetUntil > rewardedAdFreeUntil) {
+                            rewardedAdFreeUntil = targetUntil;
+                            if (prefs != null) {
+                                prefs.edit().putLong("rewarded_until", rewardedAdFreeUntil).apply();
+                            }
+                        }
+                        if (adViewContainer != null) {
+                            adViewContainer.setVisibility(View.GONE);
+                        }
+                        Toast.makeText(MainActivity.this, "🎉 Günlük görevler tamamlandı! " + safeMin + " dakika reklamsız müzik açıldı!", Toast.LENGTH_LONG).show();
+                    } catch (Throwable ignored) {}
+                });
             }
 
         }, "AndroidBridge");

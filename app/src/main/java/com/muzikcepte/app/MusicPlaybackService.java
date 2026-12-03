@@ -8,10 +8,13 @@ import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ServiceInfo;
+import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.media.AudioAttributes;
 import android.media.MediaPlayer;
+import android.media.audiofx.BassBoost;
+import android.media.audiofx.Equalizer;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
@@ -65,6 +68,25 @@ public class MusicPlaybackService extends Service {
 
     // Pure Native C++ Android MediaPlayer for 100% stutter-free audio & radio streams
     private MediaPlayer nativePlayer;
+    private Equalizer equalizer;
+    private BassBoost bassBoost;
+
+    public static volatile MusicPlaybackService activeInstance = null;
+    public static volatile String savedEqPreset = "normal";
+    public static volatile int savedBassPercent = 0;
+
+    public static void applyLiveFxIfRunning() {
+        MusicPlaybackService svc = activeInstance;
+        if (svc != null) {
+            svc.progressHandler.post(() -> {
+                try {
+                    if (svc.nativePlayer != null) {
+                        svc.applyAudioFx(svc.nativePlayer.getAudioSessionId());
+                    }
+                } catch (Throwable ignored) {}
+            });
+        }
+    }
 
     private final Handler progressHandler = new Handler(Looper.getMainLooper());
     private final Runnable progressRunnable = new Runnable() {
@@ -90,6 +112,12 @@ public class MusicPlaybackService extends Service {
     @Override
     public void onCreate() {
         super.onCreate();
+        activeInstance = this;
+        try {
+            SharedPreferences p = getSharedPreferences("MuzikCeptePrefs", MODE_PRIVATE);
+            savedEqPreset = p.getString("eq_preset", "normal");
+            savedBassPercent = p.getInt("bass_level", 0);
+        } catch (Throwable ignored) {}
         createNotificationChannel();
 
         PowerManager powerManager = (PowerManager) getSystemService(Context.POWER_SERVICE);
@@ -368,6 +396,7 @@ public class MusicPlaybackService extends Service {
             nativePlayer.setWakeMode(this, PowerManager.PARTIAL_WAKE_LOCK);
             nativePlayer.setOnPreparedListener(mp -> {
                 try {
+                    applyAudioFx(mp.getAudioSessionId());
                     mp.start();
                     isPlaying = true;
                     if (!isRadio) {
@@ -418,8 +447,97 @@ public class MusicPlaybackService extends Service {
         }
     }
 
+    private void applyAudioFx(int sessionId) {
+        releaseAudioFx();
+        if (sessionId <= 0) return;
+        String preset = savedEqPreset != null ? savedEqPreset : "normal";
+        int bassPct = Math.max(0, Math.min(100, savedBassPercent));
+        if ("normal".equals(preset) && bassPct <= 0) {
+            return;
+        }
+
+        if (!"normal".equals(preset)) {
+            try {
+                equalizer = new Equalizer(0, sessionId);
+                short bands = equalizer.getNumberOfBands();
+                short[] range = equalizer.getBandLevelRange();
+                if (bands > 0 && range != null && range.length >= 2) {
+                    short minLvl = range[0];
+                    short maxLvl = range[1];
+                    float[] curve;
+                    switch (preset) {
+                        case "bass":
+                            curve = new float[]{0.85f, 0.55f, 0.05f, 0.15f, 0.25f};
+                            break;
+                        case "pop":
+                            curve = new float[]{0.20f, 0.45f, 0.50f, 0.30f, 0.20f};
+                            break;
+                        case "rock":
+                            curve = new float[]{0.55f, 0.25f, -0.15f, 0.35f, 0.60f};
+                            break;
+                        case "acoustic":
+                            curve = new float[]{0.30f, 0.10f, 0.25f, 0.45f, 0.35f};
+                            break;
+                        case "night":
+                            curve = new float[]{-0.35f, -0.10f, 0.20f, 0.10f, -0.30f};
+                            break;
+                        default:
+                            curve = new float[]{0f, 0f, 0f, 0f, 0f};
+                            break;
+                    }
+                    for (short b = 0; b < bands; b++) {
+                        int idx = Math.min(curve.length - 1, (b * curve.length) / bands);
+                        float factor = curve[idx];
+                        short target = factor >= 0
+                                ? (short) Math.round(maxLvl * factor)
+                                : (short) Math.round(Math.abs(minLvl) * factor);
+                        if (target < minLvl) target = minLvl;
+                        if (target > maxLvl) target = maxLvl;
+                        equalizer.setBandLevel(b, target);
+                    }
+                    equalizer.setEnabled(true);
+                }
+            } catch (Throwable ignored) {
+                try { if (equalizer != null) equalizer.release(); } catch (Throwable ignored2) {}
+                equalizer = null;
+            }
+        }
+
+        if (bassPct > 0) {
+            try {
+                bassBoost = new BassBoost(0, sessionId);
+                if (bassBoost.getStrengthSupported()) {
+                    short strength = (short) Math.max(0, Math.min(1000, bassPct * 10));
+                    bassBoost.setStrength(strength);
+                }
+                bassBoost.setEnabled(true);
+            } catch (Throwable ignored) {
+                try { if (bassBoost != null) bassBoost.release(); } catch (Throwable ignored2) {}
+                bassBoost = null;
+            }
+        }
+    }
+
+    private void releaseAudioFx() {
+        if (equalizer != null) {
+            try {
+                equalizer.setEnabled(false);
+                equalizer.release();
+            } catch (Throwable ignored) {}
+            equalizer = null;
+        }
+        if (bassBoost != null) {
+            try {
+                bassBoost.setEnabled(false);
+                bassBoost.release();
+            } catch (Throwable ignored) {}
+            bassBoost = null;
+        }
+    }
+
     private void stopNativePlayer() {
         stopProgressReporting();
+        releaseAudioFx();
         if (nativePlayer != null) {
             try {
                 if (nativePlayer.isPlaying()) {
@@ -611,6 +729,7 @@ public class MusicPlaybackService extends Service {
 
     @Override
     public void onDestroy() {
+        activeInstance = null;
         stopPlayback();
         if (mediaSession != null) {
             mediaSession.release();

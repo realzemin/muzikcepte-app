@@ -1093,6 +1093,586 @@
             transform: scale(0.92);
         }
 
+        /* ==========================================
+           MÜZİKCEPTE v2.1.0 — TEMALAR & STÜDYO MODU
+           ========================================== */
+        body[data-theme="ocean"] {
+            --bg-base: #06131F;
+            --bg-card: #0D2235;
+            --bg-card-hover: #14324D;
+            --accent-purple: #06B6D4;
+            --accent-pink: #3B82F6;
+            --gradient-accent: linear-gradient(135deg, #06B6D4 0%, #3B82F6 100%);
+        }
+        body[data-theme="fire"] {
+            --bg-base: #16090B;
+            --bg-card: #261114;
+            --bg-card-hover: #36181C;
+            --accent-purple: #F97316;
+            --accent-pink: #EF4444;
+            --gradient-accent: linear-gradient(135deg, #F97316 0%, #EF4444 100%);
+        }
+        body[data-theme="emerald"] {
+            --bg-base: #061510;
+            --bg-card: #0E261E;
+            --bg-card-hover: #15382C;
+            --accent-purple: #10B981;
+            --accent-pink: #14B8A6;
+            --gradient-accent: linear-gradient(135deg, #10B981 0%, #14B8A6 100%);
+        }
+
+        /* 5-Tab Compact Bottom Nav */
+        .bottom-nav .nav-item {
+            padding: 4px 2px;
+            font-size: 10px;
+            min-width: 0;
+        }
+        .bottom-nav .nav-item.nav-studio-btn {
+            position: relative;
+        }
+        .bottom-nav .nav-item.nav-studio-btn .nav-icon {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.55));
+        }
+        .bottom-nav .nav-item.nav-studio-btn.active {
+            color: #fff;
+        }
+
+        /* Mood Strip on Home */
+        .mood-strip-box {
+            margin-bottom: 14px;
+            background: linear-gradient(135deg, rgba(139,92,246,0.12), rgba(236,72,153,0.08));
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 16px;
+            padding: 10px 12px 11px;
+        }
+        .mood-strip-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        .mood-strip-title {
+            font-size: 12px;
+            font-weight: 800;
+            color: #F8FAFC;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .mood-strip-action {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #C4B5FD;
+            background: rgba(139,92,246,0.18);
+            border: 1px solid rgba(139,92,246,0.4);
+            border-radius: 12px;
+            padding: 3px 9px;
+            cursor: pointer;
+        }
+        .mood-chips-scroll {
+            display: flex;
+            gap: 7px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-bottom: 2px;
+        }
+        .mood-chips-scroll::-webkit-scrollbar { display: none; }
+        .mood-chip {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: #E2E8F0;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+        .mood-chip:active { transform: scale(0.95); }
+        .mood-chip.active {
+            background: var(--gradient-accent);
+            border-color: rgba(255,255,255,0.45);
+            color: #FFFFFF;
+            box-shadow: 0 4px 14px rgba(139,92,246,0.4);
+        }
+        .mood-active-bar {
+            display: none;
+            margin-top: 9px;
+            padding: 8px 10px;
+            border-radius: 12px;
+            background: rgba(15,23,42,0.75);
+            border: 1px solid rgba(139,92,246,0.4);
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .mood-active-bar.visible { display: flex; }
+
+        /* Studio Header & Sub-Tabs */
+        .studio-hero {
+            background: linear-gradient(135deg, rgba(139,92,246,0.22), rgba(236,72,153,0.16));
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 18px;
+            padding: 13px 15px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .studio-subtabs {
+            display: flex;
+            gap: 7px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            margin-bottom: 14px;
+            padding-bottom: 2px;
+        }
+        .studio-subtabs::-webkit-scrollbar { display: none; }
+        .studio-subtab {
+            flex-shrink: 0;
+            padding: 8px 13px;
+            border-radius: 14px;
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.09);
+            color: var(--text-sub);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s ease;
+        }
+        .studio-subtab.active {
+            background: var(--gradient-accent);
+            border-color: rgba(255,255,255,0.35);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(139,92,246,0.35);
+        }
+        .studio-pane { display: none; }
+        .studio-pane.active { display: block; animation: fadeIn 0.22s ease; padding-bottom: 110px; }
+
+        /* Studio Generic Card */
+        .studio-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 18px;
+            padding: 15px;
+            margin-bottom: 14px;
+        }
+        .studio-btn {
+            border: none;
+            border-radius: 14px;
+            padding: 11px 16px;
+            font-size: 13px;
+            font-weight: 800;
+            color: #fff;
+            background: var(--gradient-accent);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: 0 4px 14px rgba(139,92,246,0.32);
+            transition: transform 0.15s ease, opacity 0.2s ease;
+        }
+        .studio-btn:active { transform: scale(0.96); }
+        .studio-btn.secondary {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            box-shadow: none;
+        }
+
+        /* 1. Swipe Discovery Deck */
+        .swipe-stage {
+            position: relative;
+            width: 100%;
+            max-width: 340px;
+            height: 350px;
+            margin: 6px auto 14px;
+            perspective: 900px;
+        }
+        .swipe-card {
+            position: absolute;
+            inset: 0;
+            border-radius: 22px;
+            overflow: hidden;
+            background: #111827;
+            border: 1.5px solid rgba(255,255,255,0.16);
+            box-shadow: 0 14px 36px rgba(0,0,0,0.55);
+            touch-action: pan-y;
+            cursor: grab;
+            transition: transform 0.28s cubic-bezier(.22,.61,.36,1), opacity 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+        .swipe-card.dragging {
+            transition: none;
+            cursor: grabbing;
+        }
+        .swipe-card-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .swipe-card-grad {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(11,15,25,0.15) 0%, rgba(11,15,25,0.55) 55%, rgba(11,15,25,0.96) 100%);
+        }
+        .swipe-stamp {
+            position: absolute;
+            top: 22px;
+            padding: 6px 14px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 4;
+        }
+        .swipe-stamp.like {
+            left: 18px;
+            color: #10B981;
+            border: 3px solid #10B981;
+            background: rgba(16,185,129,0.18);
+            transform: rotate(-12deg);
+        }
+        .swipe-stamp.nope {
+            right: 18px;
+            color: #F43F5E;
+            border: 3px solid #F43F5E;
+            background: rgba(244,63,94,0.18);
+            transform: rotate(12deg);
+        }
+        .swipe-card-content {
+            position: relative;
+            z-index: 3;
+            padding: 18px;
+        }
+        .swipe-genre-tag {
+            display: inline-block;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 12px;
+            background: rgba(139,92,246,0.32);
+            border: 1px solid rgba(167,139,250,0.6);
+            color: #EDE9FE;
+            margin-bottom: 8px;
+        }
+        .swipe-title {
+            font-size: 18px;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.25;
+            margin-bottom: 4px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .swipe-artist {
+            font-size: 13px;
+            color: #CBD5E1;
+            font-weight: 600;
+        }
+        .swipe-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            margin-bottom: 10px;
+        }
+        .swipe-circle-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255,255,255,0.16);
+            background: var(--bg-card);
+            color: #fff;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+            transition: transform 0.15s ease;
+        }
+        .swipe-circle-btn:active { transform: scale(0.9); }
+        .swipe-circle-btn.play {
+            width: 64px;
+            height: 64px;
+            background: var(--gradient-accent);
+            border-color: rgba(255,255,255,0.35);
+            font-size: 24px;
+        }
+        .swipe-circle-btn.like { border-color: rgba(16,185,129,0.55); color: #10B981; }
+        .swipe-circle-btn.nope { border-color: rgba(244,63,94,0.55); color: #F43F5E; }
+
+        /* 2. Game & Missions */
+        .mission-row {
+            margin-bottom: 10px;
+        }
+        .mission-row-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 700;
+            color: #E2E8F0;
+            margin-bottom: 4px;
+        }
+        .mission-bar-bg {
+            height: 8px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.09);
+            overflow: hidden;
+        }
+        .mission-bar-fill {
+            height: 100%;
+            border-radius: 8px;
+            background: var(--gradient-accent);
+            transition: width 0.35s ease;
+        }
+        .game-stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .game-stat-box {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 8px 6px;
+            text-align: center;
+        }
+        .game-stat-val {
+            font-size: 17px;
+            font-weight: 900;
+            color: #fff;
+        }
+        .game-stat-lbl {
+            font-size: 10px;
+            color: var(--text-sub);
+            font-weight: 700;
+            margin-top: 2px;
+        }
+        .game-mystery-box {
+            text-align: center;
+            padding: 18px 12px;
+            border-radius: 16px;
+            background: radial-gradient(circle at top, rgba(139,92,246,0.28), rgba(15,23,42,0.85));
+            border: 1px solid rgba(139,92,246,0.35);
+            margin-bottom: 12px;
+        }
+        .game-choices {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+        .game-choice-btn {
+            width: 100%;
+            text-align: left;
+            padding: 12px 14px;
+            border-radius: 13px;
+            background: rgba(255,255,255,0.06);
+            border: 1.5px solid rgba(255,255,255,0.12);
+            color: #F8FAFC;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .game-choice-btn:active { transform: scale(0.98); }
+        .game-choice-btn.correct {
+            background: rgba(16,185,129,0.24);
+            border-color: #10B981;
+            color: #A7F3D0;
+        }
+        .game-choice-btn.wrong {
+            background: rgba(244,63,94,0.24);
+            border-color: #F43F5E;
+            color: #FECDD3;
+        }
+
+        /* 3. Music DNA */
+        .dna-char-card {
+            background: linear-gradient(135deg, rgba(139,92,246,0.26), rgba(236,72,153,0.18));
+            border: 1.5px solid rgba(167,139,250,0.45);
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .dna-genre-row {
+            margin-bottom: 10px;
+        }
+        .dna-genre-head {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12.5px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .dna-bar-track {
+            height: 10px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.08);
+            overflow: hidden;
+        }
+        .dna-bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: var(--gradient-accent);
+        }
+        .dna-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 9px;
+            margin-bottom: 12px;
+        }
+        .dna-stat-tile {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 13px;
+            padding: 10px 12px;
+        }
+
+        /* 4. Smart Playlist */
+        .smart-prompt-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .smart-prompt-input {
+            flex: 1;
+            background: rgba(15,23,42,0.8);
+            border: 1.5px solid rgba(255,255,255,0.14);
+            border-radius: 13px;
+            padding: 11px 13px;
+            color: #fff;
+            font-size: 13px;
+            outline: none;
+        }
+        .smart-prompt-input:focus {
+            border-color: var(--accent-purple);
+        }
+        .smart-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .smart-chip {
+            padding: 6px 11px;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: #CBD5E1;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .smart-chip:active { background: var(--gradient-accent); color: #fff; }
+
+        /* 5. EQ & Themes */
+        .eq-visualizer {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 76px;
+            padding: 10px 14px 6px;
+            background: rgba(15,23,42,0.7);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            margin-bottom: 12px;
+        }
+        .eq-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            width: 16%;
+            height: 100%;
+            justify-content: flex-end;
+        }
+        .eq-col-bar {
+            width: 100%;
+            max-width: 24px;
+            border-radius: 8px 8px 3px 3px;
+            background: var(--gradient-accent);
+            transition: height 0.25s ease;
+            box-shadow: 0 0 10px rgba(139,92,246,0.35);
+        }
+        .eq-col-lbl {
+            font-size: 9.5px;
+            color: var(--text-sub);
+            font-weight: 700;
+        }
+        .eq-presets-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .eq-preset-btn {
+            padding: 10px 6px;
+            border-radius: 13px;
+            background: rgba(255,255,255,0.05);
+            border: 1.5px solid rgba(255,255,255,0.1);
+            color: #E2E8F0;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: center;
+            position: relative;
+        }
+        .eq-preset-btn.active {
+            background: var(--gradient-accent);
+            border-color: rgba(255,255,255,0.45);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(139,92,246,0.35);
+        }
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        .theme-card {
+            padding: 12px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.05);
+            border: 1.5px solid rgba(255,255,255,0.1);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .theme-card.active {
+            border-color: #fff;
+            background: rgba(255,255,255,0.12);
+        }
+        .theme-swatch {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            flex-shrink: 0;
+            border: 1.5px solid rgba(255,255,255,0.3);
+        }
+
     </style>
 </head>
 <body>
@@ -1177,6 +1757,29 @@
                 <div style="background:linear-gradient(135deg, #FF6B00, #EA580C); color:#FFF; font-size:12px; font-weight:800; padding:7px 13px; border-radius:20px; white-space:nowrap; display:flex; align-items:center; gap:4px; box-shadow:0 2px 10px rgba(255,107,0,0.4); z-index: 1;">
                     <span>Fırsatlar</span>
                     <span style="font-size:10px;">➜</span>
+                </div>
+            </div>
+
+            <!-- Ruh Haline Göre Müzik (Mood Modu) -->
+            <div class="mood-strip-box" id="homeMoodStrip">
+                <div class="mood-strip-head">
+                    <span class="mood-strip-title"><span>🎭</span><span>Ruh Haline Göre Müzik</span></span>
+                    <button class="mood-strip-action" onclick="openStudioDirect('dna')">✨ Stüdyo</button>
+                </div>
+                <div class="mood-chips-scroll" id="moodChipsRow">
+                    <button class="mood-chip" data-mood="mutlu" onclick="selectMood('mutlu', this)">😊 Mutluyum</button>
+                    <button class="mood-chip" data-mood="uzgun" onclick="selectMood('uzgun', this)">🌧️ Üzgünüm</button>
+                    <button class="mood-chip" data-mood="asik" onclick="selectMood('asik', this)">💘 Aşık Oldum</button>
+                    <button class="mood-chip" data-mood="spor" onclick="selectMood('spor', this)">💪 Spor</button>
+                    <button class="mood-chip" data-mood="gece" onclick="selectMood('gece', this)">🚗 Gece Yolu</button>
+                    <button class="mood-chip" data-mood="yorgun" onclick="selectMood('yorgun', this)">🌙 Yorgunum</button>
+                </div>
+                <div class="mood-active-bar" id="moodActiveBar">
+                    <span id="moodActiveText" style="font-size:12px; font-weight:700; color:#F8FAFC;"></span>
+                    <div style="display:flex; gap:6px; flex-shrink:0;">
+                        <button class="mood-strip-action" style="background:var(--gradient-accent); color:#fff; border:none;" onclick="playCurrentMoodList()">▶ Çal</button>
+                        <button class="mood-strip-action" onclick="clearMoodFilter()">✕</button>
+                    </div>
                 </div>
             </div>
 
@@ -1304,6 +1907,229 @@
             </div>
         </section>
 
+        <!-- 5. TAB: STÜDYO (KEŞFET SWIPE, OYUN, MÜZİK DNA, AKILLI LİSTE, SES & TEMA) -->
+        <section id="tab-studio" class="tab-panel">
+            <div class="studio-hero">
+                <div>
+                    <div style="font-size:16px; font-weight:900; color:#fff; display:flex; align-items:center; gap:6px;">
+                        <span>✨</span><span>MüzikCepte Stüdyo</span>
+                    </div>
+                    <div style="font-size:11.5px; color:#CBD5E1; margin-top:2px;">Kaydır keşfet, tahmin oyunu, Müzik DNA'n & Pro Ses</div>
+                </div>
+                <span id="studioProStatusBadge" style="font-size:10px; font-weight:900; padding:4px 9px; border-radius:12px; background:rgba(255,255,255,0.12); color:#FCD34D; white-space:nowrap;">ÜCRETSİZ</span>
+            </div>
+
+            <div class="studio-subtabs" id="studioSubtabs">
+                <button class="studio-subtab active" data-sub="swipe" onclick="switchStudioSubtab('swipe', this)">👆 Kaydır Keşfet</button>
+                <button class="studio-subtab" data-sub="game" onclick="switchStudioSubtab('game', this)">🎮 Oyun & Görev</button>
+                <button class="studio-subtab" data-sub="dna" onclick="switchStudioSubtab('dna', this)">🧬 Müzik DNA'm</button>
+                <button class="studio-subtab" data-sub="smart" onclick="switchStudioSubtab('smart', this)">🤖 Akıllı Liste</button>
+                <button class="studio-subtab" data-sub="fx" onclick="switchStudioSubtab('fx', this)">🎛️ Ses & Tema</button>
+            </div>
+
+            <!-- SUB 1: KAYDIRARAK KEŞFET -->
+            <div id="studio-pane-swipe" class="studio-pane active">
+                <div class="swipe-stage" id="swipeStage"></div>
+                <div class="swipe-actions">
+                    <button class="swipe-circle-btn nope" onclick="swipeAction('left')" title="Geç">✕</button>
+                    <button class="swipe-circle-btn play" id="swipePreviewPlayBtn" onclick="previewCurrentSwipeCard()" title="Önizle">▶</button>
+                    <button class="swipe-circle-btn like" onclick="swipeAction('right')" title="Beğen & Favoriye Ekle">❤️</button>
+                </div>
+                <div style="text-align:center; font-size:11.5px; color:var(--text-sub); margin-bottom:24px;">
+                    Sağa kaydır = <b>Favoriye Ekle</b> • Sola kaydır = <b>Geç</b> • Ortadaki tuş = <b>Dinle</b>
+                </div>
+            </div>
+
+            <!-- SUB 2: OYUN & GÜNLÜK GÖREVLER -->
+            <div id="studio-pane-game" class="studio-pane">
+                <!-- Günlük Görevler -->
+                <div class="studio-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <div style="font-size:14px; font-weight:900; color:#fff;">🎯 Günlük Müzik Görevleri</div>
+                        <span id="missionSummaryBadge" style="font-size:11px; font-weight:800; color:#38BDF8;">0/3 Tamam</span>
+                    </div>
+                    <div id="dailyMissionsList"></div>
+                    <button id="claimMissionRewardBtn" class="studio-btn" style="width:100%; margin-top:8px; display:none;" onclick="claimDailyMissionReward()">
+                        🎁 30 Dk Reklamsız Müzik Ödülünü Al!
+                    </button>
+                </div>
+
+                <!-- Şarkıyı Tahmin Et -->
+                <div class="studio-card" style="margin-bottom:30px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <div style="font-size:14.5px; font-weight:900; color:#fff;">🎮 Şarkıyı Tahmin Et</div>
+                        <button class="mood-strip-action" onclick="startGuessRound()">🔄 Yeni Şarkı</button>
+                    </div>
+                    <div class="game-stats-row">
+                        <div class="game-stat-box">
+                            <div class="game-stat-val" id="gameScoreVal">0</div>
+                            <div class="game-stat-lbl">PUAN</div>
+                        </div>
+                        <div class="game-stat-box">
+                            <div class="game-stat-val" id="gameStreakVal">0 🔥</div>
+                            <div class="game-stat-lbl">SERİ</div>
+                        </div>
+                        <div class="game-stat-box">
+                            <div class="game-stat-val" id="gameBestVal">0 🏆</div>
+                            <div class="game-stat-lbl">REKOR</div>
+                        </div>
+                    </div>
+                    <div class="game-mystery-box">
+                        <div id="gameMysteryEmoji" style="font-size:34px; margin-bottom:6px;">🎧</div>
+                        <div id="gameMysteryStatus" style="font-size:13.5px; font-weight:800; color:#F8FAFC; margin-bottom:10px;">
+                            Gizemli şarkıyı çal ve 4 şıktan doğru olanı bil!
+                        </div>
+                        <button class="studio-btn" id="gamePlayBtn" onclick="playCurrentGuessAudio()">▶ Gizemli Şarkıyı Çal</button>
+                    </div>
+                    <div class="game-choices" id="gameChoicesWrap"></div>
+                    <div id="gameFeedbackBox" style="display:none; margin-top:10px; padding:10px 12px; border-radius:12px; font-size:12.5px; font-weight:700; text-align:center;"></div>
+                </div>
+            </div>
+
+            <!-- SUB 3: MÜZİK DNA'M & HİKAYE KARTI -->
+            <div id="studio-pane-dna" class="studio-pane">
+                <div class="dna-char-card">
+                    <div style="font-size:11px; font-weight:800; letter-spacing:1.2px; color:#DDD6FE; text-transform:uppercase;">SENİN MÜZİK KARAKTERİN</div>
+                    <div id="dnaCharTitle" style="font-size:21px; font-weight:900; color:#fff; margin:6px 0 4px;">Pop Enerji Yıldızı</div>
+                    <div id="dnaCharSub" style="font-size:12px; color:#E2E8F0;">Dinledikçe Müzik DNA'n canlı olarak güncellenir!</div>
+                </div>
+
+                <div class="dna-stats-grid">
+                    <div class="dna-stat-tile">
+                        <div style="font-size:10.5px; color:var(--text-sub); font-weight:700;">EN ÇOK DİNLENEN SANATÇI</div>
+                        <div id="dnaTopArtist" style="font-size:13.5px; font-weight:900; color:#fff; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Mert Demir</div>
+                    </div>
+                    <div class="dna-stat-tile">
+                        <div style="font-size:10.5px; color:var(--text-sub); font-weight:700;">TOPLAM DİNLEME</div>
+                        <div id="dnaTotalMins" style="font-size:13.5px; font-weight:900; color:#38BDF8; margin-top:3px;">0 dk • 0 parça</div>
+                    </div>
+                </div>
+
+                <div class="studio-card">
+                    <div style="font-size:13.5px; font-weight:900; color:#fff; margin-bottom:10px;">📊 Tür Dağılımın</div>
+                    <div id="dnaGenreBars"></div>
+                </div>
+
+                <div class="studio-card" style="text-align:center; margin-bottom:30px;">
+                    <div style="font-size:13.5px; font-weight:900; color:#fff; margin-bottom:4px;">📸 Hikaye Kartını Paylaş</div>
+                    <div style="font-size:11.5px; color:var(--text-sub); margin-bottom:12px;">Instagram / WhatsApp Hikaye boyutunda (1080×1920) kişisel müzik kartın hazır!</div>
+                    <canvas id="dnaCardPreviewCanvas" width="360" height="640" style="width:170px; height:302px; border-radius:16px; border:1.5px solid rgba(255,255,255,0.18); box-shadow:0 10px 28px rgba(0,0,0,0.45); margin:0 auto 12px; display:block;"></canvas>
+                    <button class="studio-btn" style="width:100%;" onclick="shareMusicDnaCard()">📤 Hikaye Kartı Olarak Paylaş</button>
+                </div>
+            </div>
+
+            <!-- SUB 4: AKILLI LİSTE OLUŞTURUCU -->
+            <div id="studio-pane-smart" class="studio-pane">
+                <div class="studio-card">
+                    <div style="font-size:14.5px; font-weight:900; color:#fff; margin-bottom:4px;">🤖 İsteğine Göre Akıllı Liste</div>
+                    <div style="font-size:11.5px; color:var(--text-sub); margin-bottom:11px;">Ne dinlemek istediğini yaz, anında sana özel çalma listesi hazırlayalım!</div>
+                    <div class="smart-prompt-row">
+                        <input id="smartPromptInput" class="smart-prompt-input" type="text" placeholder="Örn: Yağmurlu gecede araba şarkıları..." onkeydown="if(event.key==='Enter') generateSmartPlaylist()">
+                        <button class="studio-btn" style="padding:10px 14px;" onclick="generateSmartPlaylist()">✨ Oluştur</button>
+                    </div>
+                    <div class="smart-chips">
+                        <span class="smart-chip" onclick="useSmartPrompt('2000\'ler Türkçe Pop Hitleri')">🎤 2000'ler Pop</span>
+                        <span class="smart-chip" onclick="useSmartPrompt('Yağmurlu havada gece araba yolculuğu')">🚗 Gece Arabada</span>
+                        <span class="smart-chip" onclick="useSmartPrompt('Spor salonu yüksek enerji rap tempo')">💪 Spor Tempo</span>
+                        <span class="smart-chip" onclick="useSmartPrompt('Gece damar arabesk efkar')">🪕 Damar Gecesi</span>
+                        <span class="smart-chip" onclick="useSmartPrompt('90\'lar nostalji unutulmazlar')">📻 90'lar Nostalji</span>
+                        <span class="smart-chip" onclick="useSmartPrompt('Kahve eşliğinde sakin akustik chill')">☕ Akustik Chill</span>
+                    </div>
+                </div>
+
+                <div id="smartPlaylistResultWrap" style="display:none; margin-bottom:30px;">
+                    <div class="studio-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+                            <div>
+                                <div id="smartResultTitle" style="font-size:14.5px; font-weight:900; color:#fff;"></div>
+                                <div id="smartResultSub" style="font-size:11px; color:var(--text-sub); margin-top:2px;"></div>
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:8px; margin-bottom:12px;">
+                            <button class="studio-btn" style="flex:1; padding:9px 10px; font-size:12px;" onclick="playSmartPlaylistAll()">▶ Hepsini Çal</button>
+                            <button class="studio-btn secondary" style="flex:1; padding:9px 10px; font-size:12px;" onclick="saveSmartPlaylistToLibrary()">💾 Kitaplığıma Kaydet</button>
+                        </div>
+                        <div id="smartResultTracks"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB 5: GERÇEK EKOLAYZER, BASS BOOST & TEMALAR -->
+            <div id="studio-pane-fx" class="studio-pane">
+                <div id="proFxUnlockBanner" class="studio-card" style="background:linear-gradient(135deg, rgba(245,158,11,0.16), rgba(139,92,246,0.16)); border-color:rgba(245,158,11,0.45);">
+                    <div style="font-size:13.5px; font-weight:900; color:#FDE68A; margin-bottom:4px;">🔓 24 Saat Ücretsiz Pro Ses & Temalar</div>
+                    <div style="font-size:11.5px; color:#E2E8F0; margin-bottom:10px;">VIP üyeler sınırsız kullanır. Ücretsiz kullanıcılar 1 kısa ödüllü video izleyerek tüm Ekolayzer modlarını ve Neon Temaları 24 saat açabilir!</div>
+                    <div style="display:flex; gap:8px;">
+                        <button class="studio-btn" style="flex:1; padding:9px 10px; font-size:12px; background:linear-gradient(135deg,#F59E0B,#EA580C);" onclick="unlockProFxWithReward()">🎬 Video İzle (24 Saat Aç)</button>
+                        <button class="studio-btn secondary" style="padding:9px 12px; font-size:12px;" onclick="openVipModal()">👑 VIP</button>
+                    </div>
+                </div>
+
+                <div class="studio-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <div style="font-size:14.5px; font-weight:900; color:#fff;">🎛️ 5-Bant Gerçek Ekolayzer</div>
+                        <span id="eqActiveLabel" style="font-size:11px; font-weight:800; color:#A78BFA;">Normal</span>
+                    </div>
+                    <div class="eq-visualizer" id="eqVisualizer">
+                        <div class="eq-col"><div class="eq-col-bar" id="eqBar0" style="height:46%;"></div><span class="eq-col-lbl">60Hz</span></div>
+                        <div class="eq-col"><div class="eq-col-bar" id="eqBar1" style="height:46%;"></div><span class="eq-col-lbl">230Hz</span></div>
+                        <div class="eq-col"><div class="eq-col-bar" id="eqBar2" style="height:46%;"></div><span class="eq-col-lbl">910Hz</span></div>
+                        <div class="eq-col"><div class="eq-col-bar" id="eqBar3" style="height:46%;"></div><span class="eq-col-lbl">3.6kHz</span></div>
+                        <div class="eq-col"><div class="eq-col-bar" id="eqBar4" style="height:46%;"></div><span class="eq-col-lbl">14kHz</span></div>
+                    </div>
+                    <div class="eq-presets-grid" id="eqPresetsGrid">
+                        <button class="eq-preset-btn active" data-eq="normal" onclick="selectEqPreset('normal')">Normal</button>
+                        <button class="eq-preset-btn" data-eq="bass" onclick="selectEqPreset('bass')">🔊 Bass</button>
+                        <button class="eq-preset-btn" data-eq="pop" onclick="selectEqPreset('pop')">🎤 Pop</button>
+                        <button class="eq-preset-btn" data-eq="rock" onclick="selectEqPreset('rock')">🎸 Rock</button>
+                        <button class="eq-preset-btn" data-eq="acoustic" onclick="selectEqPreset('acoustic')">☕ Akustik</button>
+                        <button class="eq-preset-btn" data-eq="night" onclick="selectEqPreset('night')">🌙 Gece</button>
+                    </div>
+                    <div style="margin-top:6px;">
+                        <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:800; margin-bottom:6px;">
+                            <span>🔊 Bass Boost Gücü</span>
+                            <span id="bassSliderVal" style="color:var(--accent-purple);">%0</span>
+                        </div>
+                        <input type="range" id="bassBoostSlider" min="0" max="100" step="5" value="0" style="width:100%; accent-color:var(--accent-purple); cursor:pointer;" oninput="onBassSliderInput(this.value)">
+                    </div>
+                </div>
+
+                <div class="studio-card" style="margin-bottom:32px;">
+                    <div style="font-size:14.5px; font-weight:900; color:#fff; margin-bottom:10px;">🎨 Özel Neon Tema Paketleri</div>
+                    <div class="theme-grid" id="themeGrid">
+                        <div class="theme-card active" data-theme-id="purple" onclick="selectAppTheme('purple')">
+                            <div class="theme-swatch" style="background:linear-gradient(135deg,#8B5CF6,#EC4899);"></div>
+                            <div>
+                                <div style="font-size:12.5px; font-weight:800; color:#fff;">Mor Neon</div>
+                                <div style="font-size:10.5px; color:#A7F3D0;">Ücretsiz</div>
+                            </div>
+                        </div>
+                        <div class="theme-card" data-theme-id="ocean" onclick="selectAppTheme('ocean')">
+                            <div class="theme-swatch" style="background:linear-gradient(135deg,#06B6D4,#3B82F6);"></div>
+                            <div>
+                                <div style="font-size:12.5px; font-weight:800; color:#fff;">Turkuaz Okyanus</div>
+                                <div class="theme-lock-txt" style="font-size:10.5px; color:#FCD34D;">Pro / Video</div>
+                            </div>
+                        </div>
+                        <div class="theme-card" data-theme-id="fire" onclick="selectAppTheme('fire')">
+                            <div class="theme-swatch" style="background:linear-gradient(135deg,#F97316,#EF4444);"></div>
+                            <div>
+                                <div style="font-size:12.5px; font-weight:800; color:#fff;">Kızıl Ateş</div>
+                                <div class="theme-lock-txt" style="font-size:10.5px; color:#FCD34D;">Pro / Video</div>
+                            </div>
+                        </div>
+                        <div class="theme-card" data-theme-id="emerald" onclick="selectAppTheme('emerald')">
+                            <div class="theme-swatch" style="background:linear-gradient(135deg,#10B981,#14B8A6);"></div>
+                            <div>
+                                <div style="font-size:12.5px; font-weight:800; color:#fff;">Zümrüt Gece</div>
+                                <div class="theme-lock-txt" style="font-size:10.5px; color:#FCD34D;">Pro / Video</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <!-- Sticky Mini Player (Hidden on launch until user starts a track or radio) -->
@@ -1324,7 +2150,7 @@
         </div>
     </div>
 
-    <!-- Bottom Navigation Bar (4 TABS with Radyolar!) -->
+    <!-- Bottom Navigation Bar (5 TABS with Stüdyo & Radyolar!) -->
     <nav class="bottom-nav">
         <button class="nav-item active" onclick="switchTab('tab-home', this)">
             <span class="nav-icon">🏠</span>
@@ -1333,6 +2159,10 @@
         <button class="nav-item" onclick="switchTab('tab-search', this)">
             <span class="nav-icon">🔍</span>
             <span>Ara</span>
+        </button>
+        <button class="nav-item nav-studio-btn" id="navStudioBtn" onclick="switchTab('tab-studio', this)">
+            <span class="nav-icon">✨</span>
+            <span>Stüdyo</span>
         </button>
         <button class="nav-item" onclick="switchTab('tab-radios', this)">
             <span class="nav-icon">📻</span>
@@ -1829,6 +2659,7 @@
 
             updatePlayButtons();
             renderRadios();
+            try { if (window.mcTrackListen) window.mcTrackListen('radio', r); } catch(e) {}
         }
 
         // Play Song
@@ -1905,6 +2736,7 @@
             updateFavBadges();
             updateOfflineBadges();
             renderRadios();
+            try { if (window.mcTrackListen) window.mcTrackListen('track', t); } catch(e) {}
         }
 
         function playTrack(index) {
@@ -2438,6 +3270,9 @@
             document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
             if (el) el.classList.add('active');
             window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (tabId === 'tab-studio') {
+                try { if (window.mcOnStudioOpened) window.mcOnStudioOpened(); } catch(e) {}
+            }
         }
 
         // Full Player Modal
@@ -2671,8 +3506,12 @@
                 window._pendingDownloadAfterReward = null;
                 triggerDirectDownload(dlTrack);
                 showToast("🎉 Video izlendi! İndirme başladı: " + (dlTrack.title || 'Şarkı'));
+            } else if (window._pendingProFxAfterReward) {
+                window._pendingProFxAfterReward = false;
+                try { if (window.mcGrantProFx24h) window.mcGrantProFx24h(); } catch(e) {}
             } else {
-                showToast("🎉 15 Dakika Kesintisiz Reklamsız Müzik Aktif Edildi!");
+                try { if (window.mcGrantProFx24h) window.mcGrantProFx24h(true); } catch(e) {}
+                showToast("🎉 15 Dk Reklamsız Müzik + 24 Saat Pro Ses & Temalar Açıldı!");
             }
         };
 
@@ -2680,6 +3519,7 @@
             showToast("👑 VIP Üyeliğiniz Aktif! Reklamsız Müzik Keyfi Başladı!");
             closeVipModal();
             closeDownloadModal();
+            try { if (window.mcRefreshProFxUI) window.mcRefreshProFxUI(); } catch(e) {}
         };
 
         window.seekToSeconds = function(sec) {
@@ -3336,6 +4176,1074 @@
         } catch (e) {
             console.error("Init render error:", e);
         }
+
+        // ==========================================================
+        // MÜZİKCEPTE v2.1.0 — STÜDYO MOTORU (100% SUNUCUSUZ / ÜCRETSİZ)
+        // 1. Ruh Haline Göre Müzik   2. Kaydır Keşfet (Swipe)
+        // 3. Şarkıyı Tahmin Et + Günlük Görevler   4. Müzik DNA + 1080x1920 Kart
+        // 5. Akıllı Liste Oluşturucu  6. Gerçek 5-Bant EQ + Bass + 4 Tema
+        // ==========================================================
+        (function initMuzikCepteStudio() {
+            const GENRE_LABELS = {
+                'turkce-pop': 'Türkçe Pop',
+                'arabesk': 'Arabesk & Damar',
+                'rap': 'Rap & Hip-Hop',
+                'nostalji': "90'lar Nostalji",
+                'rock': 'Türkçe Rock',
+                'akustik': 'Akustik & Chill'
+            };
+
+            // Build deduplicated master catalog with inferred genre
+            let STUDIO_CATALOG = [];
+            function buildStudioCatalog() {
+                if (STUDIO_CATALOG.length > 0) return STUDIO_CATALOG;
+                const seen = new Set();
+                const genreKeys = ['turkce-pop', 'arabesk', 'rap', 'nostalji', 'rock', 'akustik', 'haftanin-hitleri', 'ayin-sarkilari', 'all'];
+                const out = [];
+                genreKeys.forEach(catKey => {
+                    const list = (typeof CATEGORIES !== 'undefined' && CATEGORIES[catKey]) ? CATEGORIES[catKey] : [];
+                    list.forEach(item => {
+                        if (!item || !item.id || seen.has(item.id)) return;
+                        seen.add(item.id);
+                        const gKey = GENRE_LABELS[catKey] ? catKey : inferGenreFromTrack(item);
+                        out.push({
+                            id: item.id,
+                            title: item.title || 'Bilinmeyen Şarkı',
+                            artist: item.artist || 'MüzikCepte',
+                            duration: item.duration || '03:30',
+                            art: item.art || item.thumb || ('https://i.ytimg.com/vi/' + item.id + '/hqdefault.jpg'),
+                            genre: gKey
+                        });
+                    });
+                });
+                STUDIO_CATALOG = out;
+                return STUDIO_CATALOG;
+            }
+
+            function inferGenreFromTrack(t) {
+                const hay = ((t.title || '') + ' ' + (t.artist || '')).toLowerCase();
+                if (/müslüm|ferdi|azer|ibrahim|bergen|güllü|arabesk|damar|cengiz|ebru|orhan|hakan altun|serkan kaya/.test(hay)) return 'arabesk';
+                if (/blok3|uzi|motive|reynmen|lvbel|çakal|cakal|sefo|rap|hip-hop|ezhel|sagopa|ceza/.test(hay)) return 'rap';
+                if (/90'lar|90lar|80'ler|barış manço|sezen|tarkan|mirkelam|mustafa sandal|levent yüksel|çelik|sertab|nostalji|2000/.test(hay)) return 'nostalji';
+                if (/duman|mor ve ötesi|teoman|manga|athena|hayko|şebnem|pinhani|rock|yüksek sadakat|adamlar/.test(hay)) return 'rock';
+                if (/akustik|dedublüman|emircan|emir can|yüzyüzeyken|madrigal|kahve|chill|slow|sakin|cem adrian|tuğkan/.test(hay)) return 'akustik';
+                return 'turkce-pop';
+            }
+
+            function isCleanSingleSong(t) {
+                const title = (t.title || '').toLowerCase();
+                if (title.length < 4) return false;
+                if (/top 10|top 50|top 100|en çok dinlenen|playlist|full albüm|albüm|mix|30 dk|her yılın|analiz|yeni çıkan|spotify|ibo show|vol \.|şarkıları 202|şarkılar 202|tüm zamanlar/.test(title)) {
+                    return false;
+                }
+                return true;
+            }
+
+            // Silent Preview Player (NEVER opens fullPlayer over Swipe or Game!)
+            function playStudioPreview(track, hideMetadata) {
+                if (!track || !track.id) return;
+                try {
+                    isRadioMode = false;
+                    if (radioAudio && !radioAudio.paused) {
+                        radioAudio.pause();
+                        radioAudio.removeAttribute('src');
+                        radioAudio.load();
+                    }
+                    const dispTitle = hideMetadata ? '🎵 Gizemli Şarkı (?)' : track.title;
+                    const dispArtist = hideMetadata ? 'Şarkıyı Tahmin Et Oyunu' : track.artist;
+                    const dispArt = hideMetadata ? 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300' : (track.art || ('https://i.ytimg.com/vi/' + track.id + '/hqdefault.jpg'));
+
+                    const miniPl = document.getElementById('miniPlayer');
+                    if (miniPl) miniPl.style.display = 'flex';
+                    const mt = document.getElementById('miniTitle'); if (mt) mt.innerText = dispTitle;
+                    const ma = document.getElementById('miniArtist'); if (ma) ma.innerText = dispArtist;
+                    const mth = document.getElementById('miniThumb'); if (mth) mth.src = dispArt;
+
+                    isPlaying = true;
+                    isUserPaused = false;
+                    updatePlayButtons();
+
+                    if (window.AndroidBridge && window.AndroidBridge.playTrackNative) {
+                        if (ytPlayer && ytReady && ytPlayer.pauseVideo) {
+                            try { ytPlayer.pauseVideo(); } catch(e) {}
+                        }
+                        window.AndroidBridge.playTrackNative(track.id, dispTitle, dispArtist, dispArt);
+                    } else if (ytPlayer && ytReady && ytPlayer.loadVideoById) {
+                        ytPlayer.loadVideoById({ videoId: track.id });
+                    }
+                } catch(e) {
+                    console.warn('Studio preview error:', e);
+                }
+            }
+
+            // ==========================================
+            // 1. RUH HALİNE GÖRE MÜZİK (MOOD MODU)
+            // ==========================================
+            const MOOD_CONFIG = {
+                mutlu: {
+                    label: '😊 Mutlu & Enerjik Liste',
+                    cats: ['turkce-pop', 'haftanin-hitleri'],
+                    keywords: ['yaz', 'aşk', 'şeker', 'janti', 'dudu', 'bangır', 'şıkıdım', 'kuzu', 'martılar', 'okyanus', 'heyecan', 'hareketli', 'enerjik']
+                },
+                uzgun: {
+                    label: '🌧️ Efkar & Duygusal Liste',
+                    cats: ['arabesk', 'akustik'],
+                    keywords: ['affet', 'sigara', 'huzurum', 'belki', 'mesafe', 'gamzedeyim', 'kalakaldım', 'ayrılmam', 'üzülmedim', 'yoksun', 'ağlıyorsam', 'damar', 'gece']
+                },
+                asik: {
+                    label: '💘 Aşk & Romantik Liste',
+                    cats: ['turkce-pop', 'ayin-sarkilari', 'akustik'],
+                    keywords: ['aşk', 'sevda', 'kalbimin', 'seni', 'öpu', 'öpücem', 'sevdam', 'ateşe', 'yar', 'gülpembe', 'aşkın olayım']
+                },
+                spor: {
+                    label: '💪 Spor & Yüksek Tempo',
+                    cats: ['rap', 'haftanin-hitleri', 'rock'],
+                    keywords: ['vur', 'affetmem', 'baybay', '10 mg', 'cindy', 'bangır', 'kırmızı', 'dan dan', 'hareketli', 'mix', 'enerjik', 'rock']
+                },
+                gece: {
+                    label: '🚗 Gece Yolculuğu',
+                    cats: ['nostalji', 'akustik', 'turkce-pop'],
+                    keywords: ['gece', 'araba', 'uzunyol', 'yol', 'dönence', 'medcezir', 'her gece', 'belki', 'antidepresan', 'mesafe', 'okyanus']
+                },
+                yorgun: {
+                    label: '🌙 Sakin & Dinlendirici',
+                    cats: ['akustik', 'nostalji'],
+                    keywords: ['akustik', 'chill', 'gülümse', 'gülpembe', 'belki', 'nefes', 'sakin', 'kahve', 'müphem', 'gel']
+                }
+            };
+            let activeMoodList = [];
+
+            window.selectMood = function(moodKey, btnEl) {
+                const cfg = MOOD_CONFIG[moodKey];
+                if (!cfg) return;
+                document.querySelectorAll('.mood-chip').forEach(b => b.classList.remove('active'));
+                if (btnEl) btnEl.classList.add('active');
+                document.querySelectorAll('#categoryPills .pill-item').forEach(p => p.classList.remove('active'));
+
+                const catalog = buildStudioCatalog();
+                const scored = catalog.map(t => {
+                    let score = 0;
+                    if (cfg.cats.includes(t.genre)) score += 4;
+                    const txt = (t.title + ' ' + t.artist).toLowerCase();
+                    cfg.keywords.forEach(kw => { if (txt.includes(kw)) score += 3; });
+                    if (isCleanSingleSong(t)) score += 2;
+                    return { track: t, score };
+                }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
+
+                activeMoodList = scored.slice(0, 18).map(x => x.track);
+                if (activeMoodList.length === 0) activeMoodList = catalog.slice(0, 15);
+
+                CURRENT_PLAYLIST = [...activeMoodList];
+                const titleEl = document.getElementById('sectionHeaderTitle');
+                if (titleEl) titleEl.innerText = cfg.label;
+                renderTracks(CURRENT_PLAYLIST);
+
+                const bar = document.getElementById('moodActiveBar');
+                const barTxt = document.getElementById('moodActiveText');
+                if (bar && barTxt) {
+                    barTxt.innerText = `${cfg.label} • ${CURRENT_PLAYLIST.length} şarkı hazır`;
+                    bar.classList.add('visible');
+                }
+                showToast(`🎭 ${cfg.label} hazırlandı!`);
+            };
+
+            window.playCurrentMoodList = function() {
+                if (activeMoodList && activeMoodList.length > 0) {
+                    CURRENT_PLAYLIST = [...activeMoodList];
+                    loadTrack(0, true);
+                }
+            };
+
+            window.clearMoodFilter = function() {
+                activeMoodList = [];
+                document.querySelectorAll('.mood-chip').forEach(b => b.classList.remove('active'));
+                const bar = document.getElementById('moodActiveBar');
+                if (bar) bar.classList.remove('visible');
+                const firstPill = document.querySelector('#categoryPills .pill-item[data-cat="all"]');
+                if (firstPill) {
+                    document.querySelectorAll('#categoryPills .pill-item').forEach(p => p.classList.remove('active'));
+                    firstPill.classList.add('active');
+                }
+                CURRENT_PLAYLIST = (CATEGORIES && CATEGORIES['all']) ? [...CATEGORIES['all']] : [];
+                const titleEl = document.getElementById('sectionHeaderTitle');
+                if (titleEl) titleEl.innerText = 'Popüler Şarkılar';
+                renderTracks(CURRENT_PLAYLIST);
+            };
+
+            window.openStudioDirect = function(subTab) {
+                const navBtn = document.getElementById('navStudioBtn');
+                switchTab('tab-studio', navBtn);
+                if (subTab) {
+                    const subBtn = document.querySelector(`.studio-subtab[data-sub="${subTab}"]`);
+                    window.switchStudioSubtab(subTab, subBtn);
+                }
+            };
+
+            // ==========================================
+            // STÜDYO ALT SEKME YÖNETİMİ
+            // ==========================================
+            window.switchStudioSubtab = function(subKey, btnEl) {
+                document.querySelectorAll('.studio-subtab').forEach(b => b.classList.remove('active'));
+                if (btnEl) btnEl.classList.add('active');
+                document.querySelectorAll('.studio-pane').forEach(p => p.classList.remove('active'));
+                const pane = document.getElementById('studio-pane-' + subKey);
+                if (pane) pane.classList.add('active');
+
+                if (subKey === 'swipe') renderSwipeDeck();
+                if (subKey === 'game') { renderDailyMissions(); ensureGameRoundReady(); }
+                if (subKey === 'dna') renderMusicDna();
+                if (subKey === 'fx') window.mcRefreshProFxUI();
+            };
+
+            window.mcOnStudioOpened = function() {
+                buildStudioCatalog();
+                renderSwipeDeck();
+                renderDailyMissions();
+                renderMusicDna();
+                window.mcRefreshProFxUI();
+            };
+
+            // ==========================================
+            // 2. KAYDIRARAK ŞARKI KEŞFET (SWIPE DECK)
+            // ==========================================
+            let swipeDeck = [];
+            let swipeIdx = 0;
+
+            function ensureSwipeDeck() {
+                if (swipeDeck.length === 0) {
+                    const singles = buildStudioCatalog().filter(isCleanSingleSong);
+                    swipeDeck = [...singles].sort(() => Math.random() - 0.5);
+                    if (swipeDeck.length === 0) swipeDeck = [...buildStudioCatalog()];
+                    swipeIdx = 0;
+                }
+            }
+
+            function renderSwipeDeck() {
+                ensureSwipeDeck();
+                const stage = document.getElementById('swipeStage');
+                if (!stage) return;
+                if (swipeIdx >= swipeDeck.length) {
+                    swipeDeck = [...swipeDeck].sort(() => Math.random() - 0.5);
+                    swipeIdx = 0;
+                }
+                const cur = swipeDeck[swipeIdx];
+                const next = swipeDeck[(swipeIdx + 1) % swipeDeck.length];
+                const fallbackImg = 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400';
+
+                stage.innerHTML = `
+                    ${next ? `
+                    <div class="swipe-card" style="transform:scale(0.94) translateY(14px); opacity:0.55; pointer-events:none;">
+                        <img class="swipe-card-bg" src="${next.art}" onerror="this.src='${fallbackImg}'" alt="next">
+                        <div class="swipe-card-grad"></div>
+                    </div>` : ''}
+                    <div class="swipe-card" id="activeSwipeCard">
+                        <img class="swipe-card-bg" src="${cur.art}" onload="if(this.naturalWidth<=120)this.src='${fallbackImg}'" onerror="this.src='${fallbackImg}'" alt="art">
+                        <div class="swipe-card-grad"></div>
+                        <div class="swipe-stamp like" id="swipeStampLike">❤️ BEĞENDİM</div>
+                        <div class="swipe-stamp nope" id="swipeStampNope">⏭️ GEÇ</div>
+                        <div class="swipe-card-content">
+                            <span class="swipe-genre-tag">${GENRE_LABELS[cur.genre] || 'Türkçe Müzik'} • ${cur.duration || '03:30'}</span>
+                            <div class="swipe-title">${escapeHtml(cur.title)}</div>
+                            <div class="swipe-artist">${escapeHtml(cur.artist)}</div>
+                        </div>
+                    </div>
+                `;
+                attachSwipeTouchHandlers(document.getElementById('activeSwipeCard'));
+            }
+
+            function attachSwipeTouchHandlers(card) {
+                if (!card) return;
+                let startX = 0, curX = 0, dragging = false;
+                const likeStamp = document.getElementById('swipeStampLike');
+                const nopeStamp = document.getElementById('swipeStampNope');
+
+                function onStart(clientX) {
+                    dragging = true;
+                    startX = clientX;
+                    curX = 0;
+                    card.classList.add('dragging');
+                }
+                function onMove(clientX) {
+                    if (!dragging) return;
+                    curX = clientX - startX;
+                    const rot = curX * 0.05;
+                    card.style.transform = `translateX(${curX}px) rotate(${rot}deg)`;
+                    if (likeStamp) likeStamp.style.opacity = curX > 25 ? Math.min(1, (curX - 25) / 70) : 0;
+                    if (nopeStamp) nopeStamp.style.opacity = curX < -25 ? Math.min(1, (-curX - 25) / 70) : 0;
+                }
+                function onEnd() {
+                    if (!dragging) return;
+                    dragging = false;
+                    card.classList.remove('dragging');
+                    if (curX > 85) {
+                        window.swipeAction('right');
+                    } else if (curX < -85) {
+                        window.swipeAction('left');
+                    } else {
+                        card.style.transform = 'translateX(0) rotate(0deg)';
+                        if (likeStamp) likeStamp.style.opacity = 0;
+                        if (nopeStamp) nopeStamp.style.opacity = 0;
+                    }
+                }
+
+                card.addEventListener('touchstart', e => { if (e.touches[0]) onStart(e.touches[0].clientX); }, { passive: true });
+                card.addEventListener('touchmove', e => { if (e.touches[0]) onMove(e.touches[0].clientX); }, { passive: true });
+                card.addEventListener('touchend', onEnd);
+                card.addEventListener('mousedown', e => { onStart(e.clientX); });
+                window.addEventListener('mousemove', e => { if (dragging) onMove(e.clientX); });
+                window.addEventListener('mouseup', () => { if (dragging) onEnd(); });
+            }
+
+            window.previewCurrentSwipeCard = function() {
+                ensureSwipeDeck();
+                const cur = swipeDeck[swipeIdx];
+                if (!cur) return;
+                playStudioPreview(cur, false);
+                window.mcTrackListen('track', cur);
+                showToast('🎵 Önizleme çalıyor: ' + cur.title);
+            };
+
+            window.swipeAction = function(dir) {
+                ensureSwipeDeck();
+                const cur = swipeDeck[swipeIdx];
+                const card = document.getElementById('activeSwipeCard');
+                if (card) {
+                    const tx = dir === 'right' ? 380 : -380;
+                    const rot = dir === 'right' ? 18 : -18;
+                    card.style.transform = `translateX(${tx}px) rotate(${rot}deg)`;
+                    card.style.opacity = '0';
+                }
+                if (dir === 'right' && cur) {
+                    try {
+                        if (!FAVORITES.some(f => f.id === cur.id)) {
+                            FAVORITES.unshift({
+                                id: cur.id,
+                                title: cur.title,
+                                artist: cur.artist,
+                                duration: cur.duration || '03:30',
+                                art: cur.art
+                            });
+                            if (typeof saveFavoritesToStorage === 'function') saveFavoritesToStorage();
+                            else localStorage.setItem('muzikcepte_favorites', JSON.stringify(FAVORITES));
+                            updateFavBadges();
+                        }
+                        showToast('❤️ Favorilere eklendi: ' + cur.title);
+                    } catch(e) {}
+                }
+                swipeIdx++;
+                setTimeout(() => {
+                    renderSwipeDeck();
+                    const nextCard = swipeDeck[swipeIdx];
+                    if (nextCard && isPlaying) {
+                        playStudioPreview(nextCard, false);
+                    }
+                }, 230);
+            };
+
+            // ==========================================
+            // 3. GÜNLÜK GÖREVLER & ŞARKIYI TAHMİN ET OYUNU
+            // ==========================================
+            const MISSIONS_KEY = 'muzikcepte_missions_v1';
+            const GAME_KEY = 'muzikcepte_game_v1';
+
+            function getTodayStr() {
+                const d = new Date();
+                return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+            }
+
+            function loadMissionsState() {
+                const today = getTodayStr();
+                try {
+                    const raw = JSON.parse(localStorage.getItem(MISSIONS_KEY) || 'null');
+                    if (raw && raw.date === today) return raw;
+                } catch(e) {}
+                return { date: today, songs: 0, radios: 0, guesses: 0, claimed: false };
+            }
+
+            function saveMissionsState(st) {
+                try { localStorage.setItem(MISSIONS_KEY, JSON.stringify(st)); } catch(e) {}
+            }
+
+            function renderDailyMissions() {
+                const st = loadMissionsState();
+                const listEl = document.getElementById('dailyMissionsList');
+                const badgeEl = document.getElementById('missionSummaryBadge');
+                const claimBtn = document.getElementById('claimMissionRewardBtn');
+                if (!listEl) return;
+
+                const items = [
+                    { label: '🎵 3 Şarkı Dinle', cur: Math.min(3, st.songs), max: 3 },
+                    { label: '📻 1 Canlı Radyo Aç', cur: Math.min(1, st.radios), max: 1 },
+                    { label: '🎮 1 Şarkı Tahmini Bil', cur: Math.min(1, st.guesses), max: 1 }
+                ];
+                let doneCount = 0;
+                listEl.innerHTML = items.map(m => {
+                    const pct = Math.round((m.cur / m.max) * 100);
+                    if (m.cur >= m.max) doneCount++;
+                    return `
+                        <div class="mission-row">
+                            <div class="mission-row-top">
+                                <span>${m.label}</span>
+                                <span style="color:${m.cur >= m.max ? '#10B981' : '#94A3B8'};">${m.cur}/${m.max} ${m.cur >= m.max ? '✅' : ''}</span>
+                            </div>
+                            <div class="mission-bar-bg">
+                                <div class="mission-bar-fill" style="width:${pct}%;"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                if (badgeEl) badgeEl.innerText = `${doneCount}/3 Tamam`;
+                if (claimBtn) {
+                    if (doneCount === 3 && !st.claimed) {
+                        claimBtn.style.display = 'inline-flex';
+                        claimBtn.disabled = false;
+                        claimBtn.innerText = '🎁 30 Dk Reklamsız Müzik Ödülünü Al!';
+                    } else if (st.claimed) {
+                        claimBtn.style.display = 'inline-flex';
+                        claimBtn.disabled = true;
+                        claimBtn.style.opacity = '0.6';
+                        claimBtn.innerText = '✅ Bugünkü Ödül Alındı';
+                    } else {
+                        claimBtn.style.display = 'none';
+                    }
+                }
+            }
+
+            window.claimDailyMissionReward = function() {
+                const st = loadMissionsState();
+                if (st.claimed) return;
+                st.claimed = true;
+                saveMissionsState(st);
+                renderDailyMissions();
+                if (window.AndroidBridge && window.AndroidBridge.grantDailyMissionAdFree) {
+                    window.AndroidBridge.grantDailyMissionAdFree(30);
+                } else {
+                    showToast('🎉 Tebrikler! 30 Dakika Reklamsız Müzik ödülü aktif edildi!');
+                }
+            };
+
+            let gameStats = { score: 0, streak: 0, best: 0 };
+            try {
+                const saved = JSON.parse(localStorage.getItem(GAME_KEY) || 'null');
+                if (saved) gameStats = { score: saved.score || 0, streak: saved.streak || 0, best: saved.best || 0 };
+            } catch(e) {}
+
+            let currentGameRound = null;
+
+            function updateGameStatsUI() {
+                const s = document.getElementById('gameScoreVal'); if (s) s.innerText = gameStats.score;
+                const st = document.getElementById('gameStreakVal'); if (st) st.innerText = gameStats.streak + ' 🔥';
+                const b = document.getElementById('gameBestVal'); if (b) b.innerText = gameStats.best + ' 🏆';
+                try { localStorage.setItem(GAME_KEY, JSON.stringify(gameStats)); } catch(e) {}
+            }
+
+            function ensureGameRoundReady() {
+                updateGameStatsUI();
+                if (!currentGameRound) window.startGuessRound(false);
+            }
+
+            window.startGuessRound = function(autoPlayAudio = true) {
+                const pool = buildStudioCatalog().filter(isCleanSingleSong);
+                if (pool.length < 4) return;
+                const shuffled = [...pool].sort(() => Math.random() - 0.5);
+                const answer = shuffled[0];
+                const distractors = shuffled.slice(1, 4);
+                const options = [answer, ...distractors].sort(() => Math.random() - 0.5);
+                currentGameRound = { answer, options, answered: false };
+
+                const fb = document.getElementById('gameFeedbackBox');
+                if (fb) fb.style.display = 'none';
+                const em = document.getElementById('gameMysteryEmoji');
+                if (em) em.innerText = '🎧';
+                const st = document.getElementById('gameMysteryStatus');
+                if (st) st.innerText = autoPlayAudio ? 'Gizemli şarkı çalıyor! Hangi parça?' : 'Gizemli şarkıyı çal ve 4 şıktan doğru olanı bil!';
+
+                const wrap = document.getElementById('gameChoicesWrap');
+                if (wrap) {
+                    wrap.innerHTML = options.map((opt, idx) => `
+                        <button class="game-choice-btn" id="gameOpt${idx}" onclick="submitGuessChoice(${idx})">
+                            ${String.fromCharCode(65 + idx)}) ${escapeHtml(opt.title)}
+                        </button>
+                    `).join('');
+                }
+                if (autoPlayAudio) {
+                    playStudioPreview(answer, true);
+                }
+            };
+
+            window.playCurrentGuessAudio = function() {
+                if (!currentGameRound) window.startGuessRound(false);
+                if (!currentGameRound) return;
+                playStudioPreview(currentGameRound.answer, true);
+                const st = document.getElementById('gameMysteryStatus');
+                if (st) st.innerText = '🔊 Gizemli şarkı çalıyor! Dinle ve tahmin et...';
+            };
+
+            window.submitGuessChoice = function(idx) {
+                if (!currentGameRound || currentGameRound.answered) return;
+                currentGameRound.answered = true;
+                const picked = currentGameRound.options[idx];
+                const isRight = picked && picked.id === currentGameRound.answer.id;
+
+                currentGameRound.options.forEach((opt, i) => {
+                    const btn = document.getElementById('gameOpt' + i);
+                    if (!btn) return;
+                    if (opt.id === currentGameRound.answer.id) btn.classList.add('correct');
+                    else if (i === idx && !isRight) btn.classList.add('wrong');
+                });
+
+                const fb = document.getElementById('gameFeedbackBox');
+                const em = document.getElementById('gameMysteryEmoji');
+                if (isRight) {
+                    gameStats.streak += 1;
+                    const pts = 10 + (gameStats.streak - 1) * 5;
+                    gameStats.score += pts;
+                    if (gameStats.score > gameStats.best) gameStats.best = gameStats.score;
+                    if (em) em.innerText = '🎉';
+                    if (fb) {
+                        fb.style.display = 'block';
+                        fb.style.background = 'rgba(16,185,129,0.2)';
+                        fb.style.color = '#A7F3D0';
+                        fb.innerText = `✅ Doğru bildin! +${pts} Puan • "${currentGameRound.answer.title}"`;
+                    }
+                    const ms = loadMissionsState();
+                    ms.guesses = (ms.guesses || 0) + 1;
+                    saveMissionsState(ms);
+                    renderDailyMissions();
+                } else {
+                    gameStats.streak = 0;
+                    if (em) em.innerText = '😅';
+                    if (fb) {
+                        fb.style.display = 'block';
+                        fb.style.background = 'rgba(244,63,94,0.2)';
+                        fb.style.color = '#FECDD3';
+                        fb.innerText = `❌ Yanlış! Doğru cevap: "${currentGameRound.answer.title}"`;
+                    }
+                }
+                updateGameStatsUI();
+            };
+
+            // ==========================================
+            // 4. MÜZİK DNA'M & 1080x1920 HİKAYE KARTI
+            // ==========================================
+            const DNA_KEY = 'muzikcepte_dna_v1';
+
+            function loadDnaData() {
+                try {
+                    const raw = JSON.parse(localStorage.getItem(DNA_KEY) || 'null');
+                    if (raw && typeof raw === 'object') return raw;
+                } catch(e) {}
+                return { totalPlays: 0, totalMinutes: 0, genres: {}, artists: {}, tracks: {} };
+            }
+
+            function saveDnaData(d) {
+                try { localStorage.setItem(DNA_KEY, JSON.stringify(d)); } catch(e) {}
+            }
+
+            window.mcTrackListen = function(kind, item) {
+                if (!item) return;
+                // Update daily missions
+                const ms = loadMissionsState();
+                if (kind === 'radio') {
+                    ms.radios = (ms.radios || 0) + 1;
+                } else {
+                    ms.songs = (ms.songs || 0) + 1;
+                }
+                saveMissionsState(ms);
+
+                // Update Music DNA
+                if (kind === 'track') {
+                    const dna = loadDnaData();
+                    dna.totalPlays = (dna.totalPlays || 0) + 1;
+                    dna.totalMinutes = (dna.totalMinutes || 0) + 3.5;
+                    const g = item.genre || inferGenreFromTrack(item);
+                    dna.genres[g] = (dna.genres[g] || 0) + 1;
+                    const artName = (item.artist && item.artist !== 'MüzikCepte' && item.artist !== 'netd müzik')
+                        ? item.artist
+                        : ((item.title || '').includes(' - ') ? item.title.split(' - ')[0].trim() : (item.artist || 'MüzikCepte'));
+                    dna.artists[artName] = (dna.artists[artName] || 0) + 1;
+                    const tName = item.title || 'Şarkı';
+                    dna.tracks[tName] = (dna.tracks[tName] || 0) + 1;
+                    saveDnaData(dna);
+                }
+            };
+
+            function computeDnaSummary() {
+                const dna = loadDnaData();
+                const hasRealData = dna.totalPlays > 0;
+                const genreCounts = hasRealData ? dna.genres : { 'turkce-pop': 45, 'arabesk': 25, 'rap': 18, 'nostalji': 12 };
+                const totalG = Object.values(genreCounts).reduce((a, b) => a + b, 0) || 1;
+                const breakdown = Object.entries(genreCounts)
+                    .map(([k, v]) => ({ key: k, label: GENRE_LABELS[k] || 'Türkçe Pop', pct: Math.round((v / totalG) * 100) }))
+                    .sort((a, b) => b.pct - a.pct)
+                    .slice(0, 4);
+
+                const topGenre = breakdown[0] ? breakdown[0].key : 'turkce-pop';
+                const charMap = {
+                    'turkce-pop': 'Pop Enerji Yıldızı',
+                    'arabesk': 'Gece Melankoliği',
+                    'rap': 'Sokak Ritmi Ustası',
+                    'nostalji': "90'lar Nostalji Aşığı",
+                    'rock': 'Özgür Rock Ruhu',
+                    'akustik': 'Sakin Akustik Gezgin'
+                };
+                const topArtist = hasRealData
+                    ? (Object.entries(dna.artists).sort((a, b) => b[1] - a[1])[0]?.[0] || 'Mert Demir')
+                    : 'Henüz Dinlenmedi';
+                const topTrack = hasRealData
+                    ? (Object.entries(dna.tracks).sort((a, b) => b[1] - a[1])[0]?.[0] || 'Ateşe Düştüm')
+                    : 'İlk şarkını çal!';
+
+                return {
+                    hasRealData,
+                    character: charMap[topGenre] || 'Müzik Kaşifi',
+                    topArtist,
+                    topTrack,
+                    totalPlays: dna.totalPlays || 0,
+                    totalMinutes: Math.round(dna.totalMinutes || 0),
+                    breakdown
+                };
+            }
+
+            function drawDnaPoster(canvas, summary) {
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                const W = canvas.width;
+                const H = canvas.height;
+                const s = W / 1080; // scale factor relative to 1080x1920
+
+                // Deep neon gradient background
+                const bg = ctx.createLinearGradient(0, 0, W, H);
+                bg.addColorStop(0, '#0B0F1F');
+                bg.addColorStop(0.5, '#1E1145');
+                bg.addColorStop(1, '#2D0F38');
+                ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, W, H);
+
+                // Decorative glowing orbs
+                function glowOrb(cx, cy, r, col) {
+                    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+                    g.addColorStop(0, col);
+                    g.addColorStop(1, 'rgba(0,0,0,0)');
+                    ctx.fillStyle = g;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                glowOrb(W * 0.18, H * 0.16, 420 * s, 'rgba(139,92,246,0.38)');
+                glowOrb(W * 0.85, H * 0.78, 460 * s, 'rgba(236,72,153,0.32)');
+                glowOrb(W * 0.5, H * 0.45, 360 * s, 'rgba(56,189,248,0.16)');
+
+                // Outer neon frame
+                ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+                ctx.lineWidth = Math.max(2, 4 * s);
+                roundRect(ctx, 56 * s, 56 * s, W - 112 * s, H - 112 * s, 44 * s);
+                ctx.stroke();
+
+                // Top Brand Pill
+                ctx.fillStyle = 'rgba(139,92,246,0.28)';
+                roundRect(ctx, 290 * s, 120 * s, 500 * s, 74 * s, 37 * s);
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(196,181,253,0.6)';
+                ctx.lineWidth = Math.max(1.5, 3 * s);
+                ctx.stroke();
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.textAlign = 'center';
+                ctx.font = `900 ${Math.round(36 * s)}px Arial, sans-serif`;
+                ctx.fillText('MÜZİKCEPTE • DNA', W / 2, 169 * s);
+
+                // Subtitle & Character Title
+                ctx.fillStyle = '#C4B5FD';
+                ctx.font = `700 ${Math.round(32 * s)}px Arial, sans-serif`;
+                ctx.fillText('BENİM MÜZİK KARAKTERİM', W / 2, 300 * s);
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = `900 ${Math.round(68 * s)}px Arial, sans-serif`;
+                ctx.fillText(summary.character, W / 2, 392 * s);
+
+                // Accent Divider Line
+                const divG = ctx.createLinearGradient(240 * s, 0, 840 * s, 0);
+                divG.addColorStop(0, '#8B5CF6');
+                divG.addColorStop(1, '#EC4899');
+                ctx.fillStyle = divG;
+                roundRect(ctx, 320 * s, 435 * s, 440 * s, 10 * s, 5 * s);
+                ctx.fill();
+
+                // Genre Breakdown Bars Card
+                ctx.fillStyle = 'rgba(15,23,42,0.72)';
+                roundRect(ctx, 96 * s, 510 * s, W - 192 * s, 680 * s, 36 * s);
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+                ctx.lineWidth = Math.max(1, 2.5 * s);
+                ctx.stroke();
+
+                ctx.textAlign = 'left';
+                ctx.fillStyle = '#94A3B8';
+                ctx.font = `800 ${Math.round(30 * s)}px Arial, sans-serif`;
+                ctx.fillText('TÜR DAĞILIMIM', 148 * s, 585 * s);
+
+                const barColors = ['#8B5CF6', '#EC4899', '#38BDF8', '#10B981'];
+                summary.breakdown.forEach((b, idx) => {
+                    const y = 665 * s + idx * 125 * s;
+                    ctx.textAlign = 'left';
+                    ctx.fillStyle = '#F8FAFC';
+                    ctx.font = `800 ${Math.round(34 * s)}px Arial, sans-serif`;
+                    ctx.fillText(b.label, 148 * s, y);
+
+                    ctx.textAlign = 'right';
+                    ctx.fillStyle = barColors[idx % barColors.length];
+                    ctx.font = `900 ${Math.round(36 * s)}px Arial, sans-serif`;
+                    ctx.fillText('%' + b.pct, W - 148 * s, y);
+
+                    // Track
+                    ctx.fillStyle = 'rgba(255,255,255,0.1)';
+                    roundRect(ctx, 148 * s, y + 22 * s, W - 296 * s, 28 * s, 14 * s);
+                    ctx.fill();
+
+                    // Fill
+                    const fillW = Math.max(28 * s, ((W - 296 * s) * Math.min(100, b.pct)) / 100);
+                    ctx.fillStyle = barColors[idx % barColors.length];
+                    roundRect(ctx, 148 * s, y + 22 * s, fillW, 28 * s, 14 * s);
+                    ctx.fill();
+                });
+
+                // Bottom Stats Tiles
+                ctx.fillStyle = 'rgba(15,23,42,0.78)';
+                roundRect(ctx, 96 * s, 1245 * s, 424 * s, 210 * s, 32 * s);
+                ctx.fill();
+                roundRect(ctx, 560 * s, 1245 * s, 424 * s, 210 * s, 32 * s);
+                ctx.fill();
+
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#94A3B8';
+                ctx.font = `800 ${Math.round(24 * s)}px Arial, sans-serif`;
+                ctx.fillText('FAVORİ SANATÇI', 308 * s, 1315 * s);
+                ctx.fillText('DİNLEME SÜRESİ', 772 * s, 1315 * s);
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = `900 ${Math.round(38 * s)}px Arial, sans-serif`;
+                const artistShort = summary.topArtist.length > 16 ? summary.topArtist.slice(0, 15) + '...' : summary.topArtist;
+                ctx.fillText(artistShort, 308 * s, 1390 * s);
+
+                ctx.fillStyle = '#38BDF8';
+                ctx.fillText(summary.totalMinutes + ' dk / ' + summary.totalPlays + ' parça', 772 * s, 1390 * s);
+
+                // Footer CTA
+                ctx.fillStyle = 'rgba(255,255,255,0.08)';
+                roundRect(ctx, 150 * s, 1580 * s, W - 300 * s, 165 * s, 34 * s);
+                ctx.fill();
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = `900 ${Math.round(40 * s)}px Arial, sans-serif`;
+                ctx.fillText("Senin Müzik DNA'n ne?", W / 2, 1650 * s);
+
+                ctx.fillStyle = '#FCD34D';
+                ctx.font = `800 ${Math.round(30 * s)}px Arial, sans-serif`;
+                ctx.fillText("MüzikCepte • Google Play'de Ücretsiz", W / 2, 1712 * s);
+            }
+
+            function roundRect(ctx, x, y, w, h, r) {
+                ctx.beginPath();
+                ctx.moveTo(x + r, y);
+                ctx.arcTo(x + w, y, x + w, y + h, r);
+                ctx.arcTo(x + w, y + h, x, y + h, r);
+                ctx.arcTo(x, y + h, x, y, r);
+                ctx.arcTo(x, y, x + w, y, r);
+                ctx.closePath();
+            }
+
+            function renderMusicDna() {
+                const summary = computeDnaSummary();
+                const tEl = document.getElementById('dnaCharTitle'); if (tEl) tEl.innerText = summary.character;
+                const sEl = document.getElementById('dnaCharSub');
+                if (sEl) sEl.innerText = summary.hasRealData
+                    ? `En çok dinlenen parça: ${summary.topTrack}`
+                    : 'Örnek DNA gösteriliyor — şarkı dinledikçe tamamen sana özel güncellenir!';
+                const aEl = document.getElementById('dnaTopArtist'); if (aEl) aEl.innerText = summary.topArtist;
+                const mEl = document.getElementById('dnaTotalMins'); if (mEl) mEl.innerText = `${summary.totalMinutes} dk • ${summary.totalPlays} parça`;
+
+                const barsEl = document.getElementById('dnaGenreBars');
+                if (barsEl) {
+                    barsEl.innerHTML = summary.breakdown.map(b => `
+                        <div class="dna-genre-row">
+                            <div class="dna-genre-head">
+                                <span>${b.label}</span>
+                                <span style="color:var(--accent-purple);">%${b.pct}</span>
+                            </div>
+                            <div class="dna-bar-track">
+                                <div class="dna-bar-fill" style="width:${b.pct}%;"></div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+                const previewCanvas = document.getElementById('dnaCardPreviewCanvas');
+                if (previewCanvas) drawDnaPoster(previewCanvas, summary);
+            }
+
+            window.shareMusicDnaCard = function() {
+                const summary = computeDnaSummary();
+                const hdCanvas = document.createElement('canvas');
+                hdCanvas.width = 1080;
+                hdCanvas.height = 1920;
+                drawDnaPoster(hdCanvas, summary);
+                const dataUrl = hdCanvas.toDataURL('image/png');
+                const caption = `Benim Müzik Karakterim: ${summary.character}! 🎵\nSenin Müzik DNA'n ne? MüzikCepte ile ücretsiz keşfet:\nhttps://play.google.com/store/apps/details?id=com.muzikcepte.app`;
+
+                if (window.AndroidBridge && window.AndroidBridge.shareImageWithText) {
+                    window.AndroidBridge.shareImageWithText(dataUrl, caption);
+                } else {
+                    const a = document.createElement('a');
+                    a.href = dataUrl;
+                    a.download = 'muzikcepte-dna-karti.png';
+                    a.click();
+                    showToast('📸 1080x1920 Müzik DNA kartı oluşturuldu!');
+                }
+            };
+
+            // ==========================================
+            // 5. İSTEĞİNE GÖRE AKILLI LİSTE OLUŞTURUCU
+            // ==========================================
+            let generatedSmartTracks = [];
+            let generatedSmartTitle = '';
+
+            window.useSmartPrompt = function(text) {
+                const inp = document.getElementById('smartPromptInput');
+                if (inp) inp.value = text;
+                window.generateSmartPlaylist();
+            };
+
+            window.generateSmartPlaylist = function() {
+                const inp = document.getElementById('smartPromptInput');
+                const promptText = inp ? inp.value.trim() : '';
+                if (!promptText) {
+                    showToast('✨ Önce ne dinlemek istediğini yaz veya alttan seç!');
+                    return;
+                }
+                const low = promptText.toLowerCase();
+                const tokens = low.split(/[\s,.;:!?'"-]+/).filter(w => w.length >= 2);
+                const catalog = buildStudioCatalog();
+
+                const genreBoost = [];
+                if (/pop|2000|yaz|eğlen|dans|mutlu|parti|hit/.test(low)) genreBoost.push('turkce-pop');
+                if (/arabesk|damar|efkar|üzgün|dert|ağla|müslüm|ferdi|gece/.test(low)) genreBoost.push('arabesk');
+                if (/rap|spor|gym|tempo|enerji|koşu|hip|blok|uzi|sert/.test(low)) genreBoost.push('rap');
+                if (/90|80|nostalji|eski|unutulmaz|tarkan|sezen|barış|yol/.test(low)) genreBoost.push('nostalji');
+                if (/rock|gitar|duman|teoman|manga/.test(low)) genreBoost.push('rock');
+                if (/akustik|yağmur|kahve|chill|sakin|uyku|yorgun|slow|araba/.test(low)) genreBoost.push('akustik');
+
+                const scored = catalog.map(t => {
+                    let score = Math.random() * 0.8;
+                    const hay = (t.title + ' ' + t.artist).toLowerCase();
+                    if (genreBoost.includes(t.genre)) score += 5;
+                    tokens.forEach(tok => { if (hay.includes(tok)) score += 4; });
+                    if (isCleanSingleSong(t)) score += 1.5;
+                    return { track: t, score };
+                }).sort((a, b) => b.score - a.score);
+
+                generatedSmartTracks = scored.slice(0, 12).map(x => x.track);
+                generatedSmartTitle = promptText.length > 32 ? promptText.slice(0, 32) + '...' : promptText;
+
+                const wrap = document.getElementById('smartPlaylistResultWrap');
+                const titleEl = document.getElementById('smartResultTitle');
+                const subEl = document.getElementById('smartResultSub');
+                const listEl = document.getElementById('smartResultTracks');
+                if (wrap) wrap.style.display = 'block';
+                if (titleEl) titleEl.innerText = '✨ ' + generatedSmartTitle;
+                if (subEl) subEl.innerText = `${generatedSmartTracks.length} şarkı özenle seçildi`;
+                if (listEl) {
+                    listEl.innerHTML = generatedSmartTracks.map((t, i) => `
+                        <div class="track-card" style="margin-bottom:8px;" onclick="playSmartTrackAt(${i})">
+                            <div class="track-left">
+                                <img src="${t.art}" class="track-thumb" alt="art" onerror="this.src='https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=200'">
+                                <div class="track-info">
+                                    <div class="track-name">${escapeHtml(t.title)}</div>
+                                    <div class="track-artist">${escapeHtml(t.artist)}</div>
+                                </div>
+                            </div>
+                            <div class="play-btn-circle">▶</div>
+                        </div>
+                    `).join('');
+                }
+                showToast(`🤖 "${generatedSmartTitle}" listesi hazır!`);
+            };
+
+            window.playSmartTrackAt = function(idx) {
+                if (!generatedSmartTracks.length) return;
+                CURRENT_PLAYLIST = [...generatedSmartTracks];
+                loadTrack(idx, true);
+            };
+
+            window.playSmartPlaylistAll = function() {
+                window.playSmartTrackAt(0);
+            };
+
+            window.saveSmartPlaylistToLibrary = function() {
+                if (!generatedSmartTracks.length) return;
+                const name = '✨ ' + (generatedSmartTitle || 'Akıllı Liste');
+                const existing = CUSTOM_PLAYLISTS.find(p => p.name.toLowerCase() === name.toLowerCase());
+                if (existing) {
+                    existing.tracks = [...generatedSmartTracks];
+                } else {
+                    CUSTOM_PLAYLISTS.unshift({
+                        id: 'pl_smart_' + Date.now(),
+                        name: name,
+                        tracks: [...generatedSmartTracks]
+                    });
+                }
+                saveCustomPlaylistsToStorage();
+                showToast(`💾 "${name}" Kitaplığıma kaydedildi!`);
+            };
+
+            // ==========================================
+            // 6. GERÇEK 5-BANT EKOLAYZER + BASS + 4 NEON TEMA
+            // ==========================================
+            const EQ_CURVES_UI = {
+                normal:   { label: 'Normal',      bars: [46, 46, 46, 46, 46] },
+                bass:     { label: 'Bass Boost',  bars: [92, 74, 48, 56, 62] },
+                pop:      { label: 'Pop',         bars: [58, 74, 78, 66, 58] },
+                rock:     { label: 'Rock',        bars: [80, 62, 36, 70, 86] },
+                acoustic: { label: 'Akustik',     bars: [64, 52, 62, 74, 68] },
+                night:    { label: 'Gece Modu',   bars: [28, 40, 60, 52, 30] }
+            };
+
+            function hasProFxAccess() {
+                try {
+                    if (window.AndroidBridge && window.AndroidBridge.isVipUser && window.AndroidBridge.isVipUser()) return true;
+                } catch(e) {}
+                const until = parseInt(localStorage.getItem('muzikcepte_pro_fx_until') || '0', 10);
+                return until > Date.now();
+            }
+
+            window.mcGrantProFx24h = function(silent) {
+                const until = Date.now() + (24 * 60 * 60 * 1000);
+                try { localStorage.setItem('muzikcepte_pro_fx_until', String(until)); } catch(e) {}
+                window.mcRefreshProFxUI();
+                if (!silent) showToast('🎉 24 Saat Tüm Pro Ekolayzer & Neon Temalar Açıldı!');
+            };
+
+            window.unlockProFxWithReward = function() {
+                window._pendingProFxAfterReward = true;
+                if (window.AndroidBridge && window.AndroidBridge.showRewardedAd) {
+                    window.AndroidBridge.showRewardedAd();
+                } else {
+                    window._pendingProFxAfterReward = false;
+                    window.mcGrantProFx24h(false);
+                }
+            };
+
+            window.mcRefreshProFxUI = function() {
+                const unlocked = hasProFxAccess();
+                const banner = document.getElementById('proFxUnlockBanner');
+                if (banner) banner.style.display = unlocked ? 'none' : 'block';
+                const badge = document.getElementById('studioProStatusBadge');
+                if (badge) {
+                    badge.innerText = unlocked ? 'PRO AKTİF ✨' : 'ÜCRETSİZ';
+                    badge.style.color = unlocked ? '#10B981' : '#FCD34D';
+                }
+                document.querySelectorAll('.theme-lock-txt').forEach(el => {
+                    el.innerText = unlocked ? 'Açık ✓' : 'Pro / Video';
+                    el.style.color = unlocked ? '#A7F3D0' : '#FCD34D';
+                });
+
+                // Sync active EQ & Theme UI
+                const curEq = localStorage.getItem('muzikcepte_eq_preset') || 'normal';
+                const curBass = parseInt(localStorage.getItem('muzikcepte_bass_level') || '0', 10);
+                const curTheme = localStorage.getItem('muzikcepte_theme') || 'purple';
+                updateEqVisuals(curEq, curBass);
+                applyThemeVisualOnly(curTheme);
+            };
+
+            function updateEqVisuals(preset, bassPct) {
+                const cfg = EQ_CURVES_UI[preset] || EQ_CURVES_UI.normal;
+                const lbl = document.getElementById('eqActiveLabel');
+                if (lbl) lbl.innerText = cfg.label;
+                cfg.bars.forEach((h, i) => {
+                    const bar = document.getElementById('eqBar' + i);
+                    const extra = (i === 0) ? Math.round(bassPct * 0.14) : (i === 1 ? Math.round(bassPct * 0.08) : 0);
+                    if (bar) bar.style.height = Math.min(98, h + extra) + '%';
+                });
+                document.querySelectorAll('.eq-preset-btn').forEach(b => {
+                    b.classList.toggle('active', b.getAttribute('data-eq') === preset);
+                });
+                const sl = document.getElementById('bassBoostSlider');
+                const sv = document.getElementById('bassSliderVal');
+                if (sl) sl.value = bassPct;
+                if (sv) sv.innerText = '%' + bassPct;
+            }
+
+            function pushNativeAudioFx(preset, bassPct) {
+                try {
+                    localStorage.setItem('muzikcepte_eq_preset', preset);
+                    localStorage.setItem('muzikcepte_bass_level', String(bassPct));
+                } catch(e) {}
+                if (window.AndroidBridge && window.AndroidBridge.setAudioFx) {
+                    window.AndroidBridge.setAudioFx(preset, bassPct);
+                }
+            }
+
+            window.selectEqPreset = function(preset) {
+                if (preset !== 'normal' && !hasProFxAccess()) {
+                    showToast('🔒 Pro Ekolayzer için 1 kısa video izle veya VIP ol!');
+                    window.unlockProFxWithReward();
+                    return;
+                }
+                const bassPct = parseInt(localStorage.getItem('muzikcepte_bass_level') || '0', 10);
+                updateEqVisuals(preset, bassPct);
+                pushNativeAudioFx(preset, bassPct);
+                showToast('🎛️ Ekolayzer: ' + ((EQ_CURVES_UI[preset] && EQ_CURVES_UI[preset].label) || preset));
+            };
+
+            window.onBassSliderInput = function(val) {
+                const num = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
+                if (num > 0 && !hasProFxAccess()) {
+                    const sl = document.getElementById('bassBoostSlider');
+                    if (sl) sl.value = 0;
+                    showToast('🔒 Bass Boost için 1 kısa video izle veya VIP ol!');
+                    window.unlockProFxWithReward();
+                    return;
+                }
+                const curEq = localStorage.getItem('muzikcepte_eq_preset') || 'normal';
+                updateEqVisuals(curEq, num);
+                pushNativeAudioFx(curEq, num);
+            };
+
+            function applyThemeVisualOnly(themeId) {
+                if (themeId && themeId !== 'purple') {
+                    document.body.setAttribute('data-theme', themeId);
+                } else {
+                    document.body.removeAttribute('data-theme');
+                }
+                document.querySelectorAll('.theme-card').forEach(c => {
+                    c.classList.toggle('active', c.getAttribute('data-theme-id') === (themeId || 'purple'));
+                });
+            }
+
+            window.selectAppTheme = function(themeId) {
+                if (themeId !== 'purple' && !hasProFxAccess()) {
+                    showToast('🔒 Özel Neon Tema için 1 kısa video izle veya VIP ol!');
+                    window.unlockProFxWithReward();
+                    return;
+                }
+                try { localStorage.setItem('muzikcepte_theme', themeId); } catch(e) {}
+                applyThemeVisualOnly(themeId);
+                showToast('🎨 Tema güncellendi!');
+            };
+
+            // Restore saved theme & EQ cleanly on app boot
+            try {
+                const savedTheme = localStorage.getItem('muzikcepte_theme') || 'purple';
+                if (savedTheme === 'purple' || hasProFxAccess()) {
+                    applyThemeVisualOnly(savedTheme);
+                }
+                const savedEq = localStorage.getItem('muzikcepte_eq_preset') || 'normal';
+                const savedBass = parseInt(localStorage.getItem('muzikcepte_bass_level') || '0', 10);
+                if (hasProFxAccess() || (savedEq === 'normal' && savedBass === 0)) {
+                    updateEqVisuals(savedEq, savedBass);
+                }
+            } catch(e) {}
+        })();
 </script>
 </body>
 </html>
