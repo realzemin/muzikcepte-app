@@ -26,9 +26,12 @@ import android.widget.FrameLayout;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
+import android.speech.RecognizerIntent;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
 import androidx.activity.SystemBarStyle;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import android.util.Base64;
@@ -124,6 +127,7 @@ public class MainActivity extends AppCompatActivity {
     private long rewardedAdFreeUntil = 0;
     private SharedPreferences prefs;
     private final ExecutorService executor = Executors.newCachedThreadPool();
+    private ActivityResultLauncher<Intent> voiceSearchLauncher;
 
     @Override
     protected void onPause() {
@@ -165,6 +169,21 @@ public class MainActivity extends AppCompatActivity {
         );
         super.onCreate(savedInstanceState);
         instance = this;
+
+        voiceSearchLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                try {
+                    if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                        ArrayList<String> matches = result.getData().getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+                        if (matches != null && !matches.isEmpty() && webView != null) {
+                            String spoken = matches.get(0).replace("\\", "\\\\").replace("'", "\\'").replace("\n", " ");
+                            webView.evaluateJavascript("if(window.onVoiceSongRecognized) window.onVoiceSongRecognized('" + spoken + "');", null);
+                        }
+                    }
+                } catch (Throwable ignored) {}
+            }
+        );
 
         prefs = getSharedPreferences("MuzikCeptePrefs", MODE_PRIVATE);
         isVip = prefs.getBoolean("is_vip", false);
@@ -214,7 +233,7 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void handleOnBackPressed() {
                 webView.evaluateJavascript(
-                    "if(document.getElementById('carModeOverlay') && document.getElementById('carModeOverlay').classList.contains('active')){ closeCarMode(); } else if(document.getElementById('fullPlayer') && document.getElementById('fullPlayer').classList.contains('active')){ closeFullPlayer(); } else if(window.canGoBackApp && window.canGoBackApp()){ window.goBackApp(); } else { window.AndroidBridge.closeApp(); }",
+                    "if(document.getElementById('timeTravelModal') && document.getElementById('timeTravelModal').classList.contains('active')){ closeTimeTravelModal(); } else if(document.getElementById('carModeOverlay') && document.getElementById('carModeOverlay').classList.contains('active')){ closeCarMode(); } else if(document.getElementById('fullPlayer') && document.getElementById('fullPlayer').classList.contains('active')){ closeFullPlayer(); } else if(window.canGoBackApp && window.canGoBackApp()){ window.goBackApp(); } else { window.AndroidBridge.closeApp(); }",
                     null
                 );
             }
@@ -1684,6 +1703,23 @@ public class MainActivity extends AppCompatActivity {
                             am.cancel(pi);
                         }
                     } catch (Throwable ignored) {}
+                });
+            }
+
+            @JavascriptInterface
+            public void startVoiceSongFinder() {
+                runOnUiThread(() -> {
+                    try {
+                        Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+                        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+                        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "tr-TR");
+                        intent.putExtra(RecognizerIntent.EXTRA_PROMPT, "🎤 Şarkı adını veya sözlerini söyle...");
+                        if (voiceSearchLauncher != null) {
+                            voiceSearchLauncher.launch(intent);
+                        }
+                    } catch (Throwable e) {
+                        Toast.makeText(MainActivity.this, "Bu cihazda sesli arama desteklenmiyor.", Toast.LENGTH_SHORT).show();
+                    }
                 });
             }
 

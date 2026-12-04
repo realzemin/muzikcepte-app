@@ -1987,6 +1987,312 @@
             border-color: rgba(167,139,250,0.65);
         }
 
+        /* ==========================================
+           v2.3.0 — MUUD TARZI VİTRİN, SON DİNLEDİKLERİN,
+           CANLI KARAOKE, ZAMANDA YOLCULUK, SESLİ RADAR
+           ========================================== */
+        .home-greeting-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 0 2px;
+        }
+        .home-greeting-title {
+            font-size: 20px;
+            font-weight: 900;
+            color: #FFFFFF;
+            letter-spacing: -0.3px;
+        }
+        .stories-bar {
+            display: flex;
+            gap: 11px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding: 2px 2px 12px;
+            margin-bottom: 6px;
+        }
+        .stories-bar::-webkit-scrollbar { display: none; }
+        .story-bubble {
+            flex-shrink: 0;
+            width: 68px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .story-ring {
+            width: 62px;
+            height: 62px;
+            margin: 0 auto 5px;
+            border-radius: 50%;
+            padding: 2.5px;
+            background: var(--gradient-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 4px 14px rgba(139,92,246,0.35);
+            transition: transform 0.15s ease;
+        }
+        .story-bubble:active .story-ring { transform: scale(0.92); }
+        .story-ring-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #131B2E;
+            border: 2px solid var(--bg-base);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .story-pill-tag {
+            position: absolute;
+            bottom: -4px;
+            background: linear-gradient(135deg, #EC4899, #8B5CF6);
+            color: #fff;
+            font-size: 8px;
+            font-weight: 900;
+            padding: 1.5px 6px;
+            border-radius: 8px;
+            border: 1.5px solid var(--bg-base);
+            letter-spacing: 0.3px;
+        }
+        .story-label {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #CBD5E1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Son Dinlediklerin Horizontal Cover Strip */
+        .recent-strip-wrap {
+            margin-bottom: 14px;
+        }
+        .recent-scroll {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-bottom: 4px;
+        }
+        .recent-scroll::-webkit-scrollbar { display: none; }
+        .recent-tile {
+            flex-shrink: 0;
+            width: 96px;
+            cursor: pointer;
+        }
+        .recent-cover {
+            width: 96px;
+            height: 96px;
+            border-radius: 14px;
+            object-fit: cover;
+            border: 1px solid rgba(255,255,255,0.12);
+            margin-bottom: 5px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+        }
+        .recent-title {
+            font-size: 11px;
+            font-weight: 800;
+            color: #F8FAFC;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .recent-artist {
+            font-size: 10px;
+            color: var(--text-sub);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Hızlı Erişim 2x2 Grid */
+        .quick-access-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .quick-tile {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 11px;
+            border-radius: 14px;
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.09);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        .quick-tile:active { transform: scale(0.96); }
+        .quick-tile-ico {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+        .quick-tile-txt {
+            font-size: 12px;
+            font-weight: 800;
+            color: #F8FAFC;
+            line-height: 1.2;
+        }
+
+        /* Canlı Karaoke (Eşlik Et) */
+        .lyric-line-item.live-active {
+            background: linear-gradient(135deg, rgba(56,189,248,0.28), rgba(139,92,246,0.34));
+            border-color: #38BDF8;
+            color: #FFFFFF;
+            font-size: 16.5px;
+            font-weight: 900;
+            transform: scale(1.02);
+            box-shadow: 0 4px 16px rgba(56,189,248,0.28);
+        }
+
+        /* Zamanda Yolculuk Full-Screen Modal */
+        .time-travel-modal {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(180deg, #0D0920 0%, #0B0F19 100%);
+            z-index: 99992;
+            display: none;
+            flex-direction: column;
+            overflow-y: auto;
+            padding: 18px 16px 90px;
+        }
+        .time-travel-modal.active {
+            display: block;
+            animation: fadeIn 0.2s ease;
+        }
+        .tt-years-scroll {
+            display: flex;
+            gap: 11px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-bottom: 6px;
+            margin-bottom: 18px;
+        }
+        .tt-years-scroll::-webkit-scrollbar { display: none; }
+        .tt-year-card {
+            flex-shrink: 0;
+            width: 146px;
+            height: 146px;
+            border-radius: 20px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: 1.5px solid rgba(255,255,255,0.22);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.4);
+        }
+        .tt-year-big {
+            font-size: 36px;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: -1px;
+            text-shadow: 0 3px 12px rgba(0,0,0,0.35);
+        }
+        .tt-seasons-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .tt-season-card {
+            height: 118px;
+            border-radius: 18px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            border: 1.5px solid rgba(255,255,255,0.18);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+        }
+
+        /* Ara Ekranı Radar & Renkli Kategori Kartları */
+        .radar-promo-card {
+            background: linear-gradient(135deg, rgba(30,41,59,0.95), rgba(15,23,42,0.98));
+            border: 1.5px solid rgba(56,189,248,0.45);
+            border-radius: 18px;
+            padding: 14px 15px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(56,189,248,0.18);
+        }
+        .radar-wave-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #3B82F6, #06B6D4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            flex-shrink: 0;
+            box-shadow: 0 0 16px rgba(56,189,248,0.45);
+        }
+        .search-cat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .search-cat-card {
+            border-radius: 16px;
+            padding: 15px 13px;
+            min-height: 78px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.16);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+        }
+        .search-cat-card:active { transform: scale(0.96); }
+
+        /* Library Top Filter Pills */
+        .lib-filter-pills {
+            display: flex;
+            gap: 7px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            margin-bottom: 13px;
+            padding-bottom: 2px;
+        }
+        .lib-filter-pills::-webkit-scrollbar { display: none; }
+        .lib-filter-pill {
+            flex-shrink: 0;
+            padding: 7px 13px;
+            border-radius: 18px;
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: #CBD5E1;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .lib-filter-pill.active {
+            background: var(--gradient-accent);
+            border-color: rgba(255,255,255,0.35);
+            color: #fff;
+        }
+
     </style>
 </head>
 <body>
@@ -2023,6 +2329,82 @@
 
         <!-- 1. TAB: KEŞFET (HOME) -->
         <section id="tab-home" class="tab-panel active">
+            <!-- Saat Bazlı Karşılama & Stories Vitrin Balonları -->
+            <div class="home-greeting-row">
+                <div class="home-greeting-title" id="homeGreetingTitle">İyi Günler 🎵</div>
+                <button class="mood-strip-action" onclick="openTimeTravelModal()">⏳ Zamanda Yolculuk</button>
+            </div>
+            <div class="stories-bar">
+                <div class="story-bubble" onclick="selectHomeStoryCategory('haftanin-hitleri')">
+                    <div class="story-ring" style="background:linear-gradient(135deg,#F97316,#EC4899);">
+                        <div class="story-ring-inner">🔥</div>
+                        <span class="story-pill-tag">YENİ</span>
+                    </div>
+                    <div class="story-label">En Yeniler</div>
+                </div>
+                <div class="story-bubble" onclick="openLiveKaraokeStory()">
+                    <div class="story-ring" style="background:linear-gradient(135deg,#06B6D4,#8B5CF6);">
+                        <div class="story-ring-inner">🎤</div>
+                        <span class="story-pill-tag">CANLI</span>
+                    </div>
+                    <div class="story-label">Eşlik Et</div>
+                </div>
+                <div class="story-bubble" onclick="openTimeTravelModal()">
+                    <div class="story-ring" style="background:linear-gradient(135deg,#EC4899,#F59E0B);">
+                        <div class="story-ring-inner">⏳</div>
+                    </div>
+                    <div class="story-label">2026 Yılın</div>
+                </div>
+                <div class="story-bubble" onclick="triggerVoiceRadarSearch()">
+                    <div class="story-ring" style="background:linear-gradient(135deg,#3B82F6,#06B6D4);">
+                        <div class="story-ring-inner">📡</div>
+                        <span class="story-pill-tag">RADAR</span>
+                    </div>
+                    <div class="story-label">Sesli Bul</div>
+                </div>
+                <div class="story-bubble" onclick="openStudioDirect('arena')">
+                    <div class="story-ring" style="background:linear-gradient(135deg,#EF4444,#F97316);">
+                        <div class="story-ring-inner">⚔️</div>
+                    </div>
+                    <div class="story-label">Kapışma</div>
+                </div>
+                <div class="story-bubble" onclick="openStudioDirect('dna')">
+                    <div class="story-ring" style="background:linear-gradient(135deg,#10B981,#06B6D4);">
+                        <div class="story-ring-inner">🧬</div>
+                    </div>
+                    <div class="story-label">Müzik DNA</div>
+                </div>
+            </div>
+
+            <!-- Son Dinlediklerin Yatay Kapak Şeridi -->
+            <div class="recent-strip-wrap" id="homeRecentWrap" style="display:none;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <span style="font-size:14.5px; font-weight:900; color:#fff;">🕒 Son Dinlediklerin</span>
+                    <span style="font-size:11px; color:#A78BFA; font-weight:700; cursor:pointer;" onclick="openLibraryRecentDirect()">Tümünü Gör ➔</span>
+                </div>
+                <div class="recent-scroll" id="homeRecentScroll"></div>
+            </div>
+
+            <!-- Hızlı Erişim 2x2 Kartları -->
+            <div class="quick-access-grid">
+                <div class="quick-tile" onclick="openTimeTravelModal()">
+                    <div class="quick-tile-ico" style="background:linear-gradient(135deg,#8B5CF6,#3B82F6);">⏳</div>
+                    <div class="quick-tile-txt">Zamanda<br>Yolculuk</div>
+                </div>
+                <div class="quick-tile" onclick="triggerVoiceRadarSearch()">
+                    <div class="quick-tile-ico" style="background:linear-gradient(135deg,#06B6D4,#3B82F6);">📡</div>
+                    <div class="quick-tile-txt">Sesli Şarkı<br>Bul (Radar)</div>
+                </div>
+                <div class="quick-tile" onclick="openLibraryTopPlayedDirect()">
+                    <div class="quick-tile-ico" style="background:linear-gradient(135deg,#F59E0B,#EF4444);">🏆</div>
+                    <div class="quick-tile-txt">2026 En Çok<br>Dinlediklerin</div>
+                </div>
+                <div class="quick-tile" onclick="openLibraryFavsDirect()">
+                    <div class="quick-tile-ico" style="background:linear-gradient(135deg,#EC4899,#8B5CF6);">❤️</div>
+                    <div class="quick-tile-txt">Beğendiğim<br>Şarkılar</div>
+                </div>
+            </div>
+
             <!-- Spotlight / Popüler & Trend Şarkılar (Kompakt Kart) -->
             <div class="spotlight-card" style="cursor:default; pointer-events:none; padding:12px 15px; border-radius:16px; display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; background:linear-gradient(135deg, #4C1D95 0%, #831843 60%, #1E1B4B 100%); border:1px solid rgba(255, 255, 255, 0.15); box-shadow:0 4px 16px rgba(0,0,0,0.3);">
                 <div style="display:flex; align-items:center; gap:12px;">
@@ -2149,6 +2531,43 @@
                 </div>
             </div>
 
+            <!-- Radar Şimdi Cebinde! (Sesli Şarkı Bul) -->
+            <div class="radar-promo-card" onclick="triggerVoiceRadarSearch()">
+                <div>
+                    <div style="font-size:14px; font-weight:900; color:#fff; margin-bottom:3px;">📡 Radar Şimdi Cebinde!</div>
+                    <div style="font-size:11.5px; color:#CBD5E1; line-height:1.35;">Aklındaki şarkının adını veya sözlerini söyle, anında bulup çalalım!</div>
+                </div>
+                <div class="radar-wave-icon">🎤</div>
+            </div>
+
+            <!-- Renkli Kategori Keşif Kartları (2x3) -->
+            <div class="search-cat-grid" id="searchDiscoveryGrid">
+                <div class="search-cat-card" style="background:linear-gradient(135deg,#E11D48,#BE185D);" onclick="openSearchPresetCategory('turkce-pop','En Popüler Yerli Şarkılar')">
+                    <span style="font-size:10px; font-weight:800; color:rgba(255,255,255,0.85);">En Popüler</span>
+                    <span style="font-size:14.5px; font-weight:900; color:#fff;">🎤 Yerli Şarkılar</span>
+                </div>
+                <div class="search-cat-card" style="background:linear-gradient(135deg,#7C3AED,#4F46E5);" onclick="applySearchTag('Top Global Hits 2026')">
+                    <span style="font-size:10px; font-weight:800; color:rgba(255,255,255,0.85);">En Popüler</span>
+                    <span style="font-size:14.5px; font-weight:900; color:#fff;">🌍 Yabancı Hit'ler</span>
+                </div>
+                <div class="search-cat-card" style="background:linear-gradient(135deg,#059669,#0D9488);" onclick="openSearchPresetCategory('nostalji','90\'lar & Nostalji')">
+                    <span style="font-size:10px; font-weight:800; color:rgba(255,255,255,0.85);">Unutulmazlar</span>
+                    <span style="font-size:14.5px; font-weight:900; color:#fff;">📻 90'lar Nostalji</span>
+                </div>
+                <div class="search-cat-card" style="background:linear-gradient(135deg,#D97706,#EA580C);" onclick="openSearchPresetCategory('arabesk','Arabesk Klasikleri')">
+                    <span style="font-size:10px; font-weight:800; color:rgba(255,255,255,0.85);">Efsaneler</span>
+                    <span style="font-size:14.5px; font-weight:900; color:#fff;">🪕 Arabesk &amp; Damar</span>
+                </div>
+                <div class="search-cat-card" style="background:linear-gradient(135deg,#2563EB,#0284C7);" onclick="openSearchPresetCategory('rap','Türkçe Rap & Trap')">
+                    <span style="font-size:10px; font-weight:800; color:rgba(255,255,255,0.85);">Yüksek Tempo</span>
+                    <span style="font-size:14.5px; font-weight:900; color:#fff;">🎧 Rap &amp; Hip-Hop</span>
+                </div>
+                <div class="search-cat-card" style="background:linear-gradient(135deg,#9333EA,#DB2777);" onclick="openSearchPresetCategory('akustik','Akustik & Chill')">
+                    <span style="font-size:10px; font-weight:800; color:rgba(255,255,255,0.85);">Sakin Atmosfer</span>
+                    <span style="font-size:14.5px; font-weight:900; color:#fff;">☕ Akustik &amp; Chill</span>
+                </div>
+            </div>
+
             <div class="section-header">
                 <span class="section-title" id="search-header-title">Arama Sonuçları</span>
             </div>
@@ -2184,6 +2603,16 @@
 
         <!-- 4. TAB: KÜTÜPHANEM (LIBRARY) -->
         <section id="tab-library" class="tab-panel">
+            <!-- Muud Tarzı Kütüphane Filtre Çubuğu -->
+            <div class="lib-filter-pills" id="libFilterPills">
+                <button class="lib-filter-pill active" onclick="setLibPill(this); showCustomPlaylistsList()">📁 Listelerim</button>
+                <button class="lib-filter-pill" onclick="setLibPill(this); showRecentTracksList()">🕒 Son Çalınanlar</button>
+                <button class="lib-filter-pill" onclick="setLibPill(this); showTopPlayedList()">🏆 2026 Top</button>
+                <button class="lib-filter-pill" onclick="setLibPill(this); showLibraryArtistsList()">🎤 Sanatçılar</button>
+                <button class="lib-filter-pill" onclick="setLibPill(this); showRadarHistoryList()">📡 Radarım</button>
+                <button class="lib-filter-pill" onclick="setLibPill(this); showOfflineList()">📶 Çevrimdışı</button>
+            </div>
+
             <div class="lib-grid">
                 <div class="lib-card" onclick="showFavoritesList()">
                     <div class="lib-icon">❤️</div>
@@ -2793,7 +3222,10 @@
     <!-- Lyrics Sheet -->
     <div class="lyrics-sheet" id="lyricsSheet">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
-            <span style="font-weight:800; font-size:15.5px;">🎤 Şarkı Sözleri</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+                <span style="font-weight:800; font-size:15.5px;">🎤 Şarkı Sözleri</span>
+                <span id="liveKaraokeBadge" style="display:none; font-size:9.5px; font-weight:900; padding:2px 7px; border-radius:10px; background:rgba(56,189,248,0.22); border:1px solid #38BDF8; color:#38BDF8;">EŞLİK ET</span>
+            </div>
             <div style="display:flex; align-items:center; gap:8px;">
                 <button id="shareLyricCardBtn" onclick="shareLyricQuoteCard()" style="background:var(--gradient-accent); border:none; color:#fff; font-size:11.5px; font-weight:800; padding:6px 12px; border-radius:16px; cursor:pointer; display:inline-flex; align-items:center; gap:4px; box-shadow:0 3px 10px rgba(139,92,246,0.35);">
                     <span>📸</span><span>Söz Kartı Paylaş</span>
@@ -2806,6 +3238,87 @@
         </div>
         <div class="lyrics-content" id="lyricsContent">
             Şarkı sözleri aranıyor...
+        </div>
+    </div>
+
+    <!-- Zamanda Yolculuk Full-Screen Modal -->
+    <div class="time-travel-modal" id="timeTravelModal">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
+            <button class="icon-btn" onclick="closeTimeTravelModal()" style="background:rgba(255,255,255,0.1);">←</button>
+            <span style="font-size:17px; font-weight:900; color:#fff;">⏳ Zamanda Yolculuk</span>
+            <span style="width:36px;"></span>
+        </div>
+
+        <div style="font-size:15px; font-weight:900; color:#fff; margin-bottom:10px;">Yıllara Göre Sen</div>
+        <div class="tt-years-scroll">
+            <div class="tt-year-card" style="background:linear-gradient(135deg,#EC4899,#F97316);" onclick="openTimeCapsule('2026')">
+                <div class="tt-year-big">2026</div>
+                <div>
+                    <div style="font-size:12.5px; font-weight:900; color:#fff;">2026 Yolculuğun</div>
+                    <div style="font-size:10px; color:rgba(255,255,255,0.85);">Güncel hit &amp; favorilerin</div>
+                </div>
+            </div>
+            <div class="tt-year-card" style="background:linear-gradient(135deg,#6366F1,#EC4899);" onclick="openTimeCapsule('2025')">
+                <div class="tt-year-big">2025</div>
+                <div>
+                    <div style="font-size:12.5px; font-weight:900; color:#fff;">2025 Hitleri</div>
+                    <div style="font-size:10px; color:rgba(255,255,255,0.85);">Geçen yılın damgaları</div>
+                </div>
+            </div>
+            <div class="tt-year-card" style="background:linear-gradient(135deg,#0EA5E9,#8B5CF6);" onclick="openTimeCapsule('2000s')">
+                <div class="tt-year-big">2000'ler</div>
+                <div>
+                    <div style="font-size:12.5px; font-weight:900; color:#fff;">2000'ler Pop</div>
+                    <div style="font-size:10px; color:rgba(255,255,255,0.85);">Efsane Türkçe Pop</div>
+                </div>
+            </div>
+            <div class="tt-year-card" style="background:linear-gradient(135deg,#10B981,#06B6D4);" onclick="openTimeCapsule('90s')">
+                <div class="tt-year-big">90'lar</div>
+                <div>
+                    <div style="font-size:12.5px; font-weight:900; color:#fff;">90'lar Nostalji</div>
+                    <div style="font-size:10px; color:rgba(255,255,255,0.85);">Altın çağ klasikleri</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="font-size:15px; font-weight:900; color:#fff; margin-bottom:10px;">Mevsimlerin Yolculuğu</div>
+        <div class="tt-seasons-grid">
+            <div class="tt-season-card" style="background:linear-gradient(135deg,#0D9488,#F472B6);" onclick="openTimeCapsule('spring')">
+                <span style="font-size:26px;">🌸</span>
+                <div>
+                    <div style="font-size:14px; font-weight:900; color:#fff;">İlkbahar</div>
+                    <div style="font-size:10.5px; color:rgba(255,255,255,0.88);">Taze &amp; umutlu seçki</div>
+                </div>
+            </div>
+            <div class="tt-season-card" style="background:linear-gradient(135deg,#F59E0B,#EF4444);" onclick="openTimeCapsule('summer')">
+                <span style="font-size:26px;">☀️</span>
+                <div>
+                    <div style="font-size:14px; font-weight:900; color:#fff;">Yaz</div>
+                    <div style="font-size:10.5px; color:rgba(255,255,255,0.88);">Yüksek enerji &amp; tatil</div>
+                </div>
+            </div>
+            <div class="tt-season-card" style="background:linear-gradient(135deg,#B45309,#7C2D12);" onclick="openTimeCapsule('autumn')">
+                <span style="font-size:26px;">🍂</span>
+                <div>
+                    <div style="font-size:14px; font-weight:900; color:#fff;">Sonbahar</div>
+                    <div style="font-size:10.5px; color:rgba(255,255,255,0.88);">Akustik &amp; yağmur</div>
+                </div>
+            </div>
+            <div class="tt-season-card" style="background:linear-gradient(135deg,#1D4ED8,#312E81);" onclick="openTimeCapsule('winter')">
+                <span style="font-size:26px;">❄️</span>
+                <div>
+                    <div style="font-size:14px; font-weight:900; color:#fff;">Kış</div>
+                    <div style="font-size:10.5px; color:rgba(255,255,255,0.88);">Gece &amp; derin slow</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="ttCapsuleResultBox" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <span id="ttCapsuleTitle" style="font-size:15px; font-weight:900; color:#fff;"></span>
+                <button class="studio-btn" style="padding:7px 13px; font-size:12px;" onclick="playTimeCapsuleAll()">▶ Hepsini Çal</button>
+            </div>
+            <div id="ttCapsuleTracks"></div>
         </div>
     </div>
 
@@ -4027,6 +4540,8 @@
 
         window._currentLyricLines = [];
         window._selectedLyricIdxs = [];
+        window._syncedLyricTimed = [];
+        window._lastKaraokeActiveIdx = -1;
 
         window.toggleLyricLineSelect = function(idx, el) {
             const pos = window._selectedLyricIdxs.indexOf(idx);
@@ -4043,24 +4558,58 @@
             }
         };
 
+        window.mcUpdateLiveKaraoke = function(currentSec) {
+            const sheet = document.getElementById('lyricsSheet');
+            if (!sheet || !sheet.classList.contains('active')) return;
+            const timed = window._syncedLyricTimed;
+            if (!timed || timed.length === 0) return;
+            let activeIdx = -1;
+            for (let i = 0; i < timed.length; i++) {
+                if (currentSec + 0.35 >= timed[i].time) activeIdx = i;
+                else break;
+            }
+            if (activeIdx === window._lastKaraokeActiveIdx || activeIdx < 0) return;
+            window._lastKaraokeActiveIdx = activeIdx;
+            const nodes = document.querySelectorAll('#lyricsContent .lyric-line-item');
+            nodes.forEach((n, idx) => n.classList.toggle('live-active', idx === activeIdx));
+            const curNode = nodes[activeIdx];
+            if (curNode && curNode.scrollIntoView) {
+                try { curNode.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch(e) {}
+            }
+        };
+
         window.onLyricsLoaded = function(data) {
             const content = document.getElementById('lyricsContent');
-            let rawText = '';
-            if (data && data.plainLyrics) {
-                rawText = data.plainLyrics;
-            } else if (data && data.syncedLyrics) {
-                rawText = data.syncedLyrics.replace(/\[\d+:\d+\.\d+\]/g, '');
-            } else {
-                window.onLyricsNotFound();
-                return;
-            }
-            const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
-            window._currentLyricLines = lines;
+            const badge = document.getElementById('liveKaraokeBadge');
+            window._syncedLyricTimed = [];
+            window._lastKaraokeActiveIdx = -1;
             window._selectedLyricIdxs = [];
+
+            let lines = [];
+            if (data && data.syncedLyrics) {
+                const rawLines = data.syncedLyrics.split(/\r?\n/);
+                rawLines.forEach(rl => {
+                    const m = rl.match(/\[(\d+):(\d+(?:\.\d+)?)\]\s*(.*)/);
+                    if (m) {
+                        const sec = parseInt(m[1], 10) * 60 + parseFloat(m[2]);
+                        const txt = (m[3] || '').trim();
+                        if (txt) {
+                            window._syncedLyricTimed.push({ time: sec, text: txt });
+                            lines.push(txt);
+                        }
+                    }
+                });
+            }
+            if (lines.length === 0 && data && data.plainLyrics) {
+                lines = data.plainLyrics.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+            }
             if (lines.length === 0) {
+                if (badge) badge.style.display = 'none';
                 window.onLyricsNotFound();
                 return;
             }
+            if (badge) badge.style.display = window._syncedLyricTimed.length > 0 ? 'inline-block' : 'none';
+            window._currentLyricLines = lines;
             content.innerHTML = lines.map((line, idx) =>
                 `<div class="lyric-line-item" onclick="toggleLyricLineSelect(${idx}, this)">${escapeHtml(line)}</div>`
             ).join('');
@@ -5396,6 +5945,7 @@
                     const tName = item.title || 'Şarkı';
                     dna.tracks[tName] = (dna.tracks[tName] || 0) + 1;
                     saveDnaData(dna);
+                    try { if (window.mcRecordRecentAndTop) window.mcRecordRecentAndTop(item); } catch(e) {}
                 }
             };
 
@@ -6978,6 +7528,365 @@
                     `;
                 }).join('');
             }
+
+            // ==========================================================
+            // v2.3.0 — MUUD TARZI YENİLİKLER (%100 ÜCRETSİZ & SUNUCUSUZ)
+            // 1. Saatlik Karşılama & Stories   2. Son Dinlediklerin + 2026 Top
+            // 3. Canlı Karaoke Sync            4. Zamanda Yolculuk (Yıl & Mevsim)
+            // 5. Sesli Şarkı Bul (Radar)       6. Kütüphane Sanatçılar / Arşiv
+            // ==========================================================
+            const RECENT_KEY = 'muzikcepte_recent_v1';
+            const TOP_MAP_KEY = 'muzikcepte_top_counts_v1';
+            const RADAR_KEY = 'muzikcepte_radar_v1';
+
+            // Wrap native progress safely for Live Karaoke (Eşlik Et)
+            const _prevOnNativeProgress = window.onNativeProgress;
+            window.onNativeProgress = function(curSec, durSec) {
+                if (typeof _prevOnNativeProgress === 'function') _prevOnNativeProgress(curSec, durSec);
+                try { if (window.mcUpdateLiveKaraoke) window.mcUpdateLiveKaraoke(curSec); } catch(e) {}
+            };
+
+            function loadRecentTracks() {
+                try { return JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); } catch(e) { return []; }
+            }
+            function loadTopMap() {
+                try { return JSON.parse(localStorage.getItem(TOP_MAP_KEY) || '{}'); } catch(e) { return {}; }
+            }
+            function loadRadarHistory() {
+                try { return JSON.parse(localStorage.getItem(RADAR_KEY) || '[]'); } catch(e) { return []; }
+            }
+
+            window.mcRecordRecentAndTop = function(track) {
+                if (!track || !track.id) return;
+                const clean = {
+                    id: track.id,
+                    title: track.title || 'Şarkı',
+                    artist: track.artist || 'MüzikCepte',
+                    duration: track.duration || '03:30',
+                    art: track.art || track.thumb || ('https://i.ytimg.com/vi/' + track.id + '/hqdefault.jpg')
+                };
+                // 1. Recent (max 50)
+                let rec = loadRecentTracks().filter(x => x.id !== clean.id);
+                rec.unshift(clean);
+                if (rec.length > 50) rec = rec.slice(0, 50);
+                try { localStorage.setItem(RECENT_KEY, JSON.stringify(rec)); } catch(e) {}
+
+                // 2. Top Play Counts
+                const topMap = loadTopMap();
+                if (!topMap[clean.id]) topMap[clean.id] = { track: clean, count: 0 };
+                topMap[clean.id].count += 1;
+                topMap[clean.id].track = clean;
+                try { localStorage.setItem(TOP_MAP_KEY, JSON.stringify(topMap)); } catch(e) {}
+
+                renderHomeRecentStrip();
+            };
+
+            function updateHomeGreeting() {
+                const el = document.getElementById('homeGreetingTitle');
+                if (!el) return;
+                const h = new Date().getHours();
+                if (h >= 6 && h < 12) el.innerText = 'Günaydın ☀️';
+                else if (h >= 12 && h < 18) el.innerText = 'İyi Günler 🎵';
+                else if (h >= 18 && h < 23) el.innerText = 'İyi Akşamlar ✨';
+                else el.innerText = 'İyi Geceler 🌙';
+            }
+
+            function renderHomeRecentStrip() {
+                const wrap = document.getElementById('homeRecentWrap');
+                const scroll = document.getElementById('homeRecentScroll');
+                if (!wrap || !scroll) return;
+                const rec = loadRecentTracks();
+                if (!rec || rec.length === 0) {
+                    wrap.style.display = 'none';
+                    return;
+                }
+                const fb = 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=200';
+                wrap.style.display = 'block';
+                scroll.innerHTML = rec.slice(0, 12).map((t, i) => `
+                    <div class="recent-tile" onclick="playRecentTrackAt(${i})">
+                        <img class="recent-cover" src="${t.art}" onload="if(this.naturalWidth<=120)this.src='${fb}'" onerror="this.src='${fb}'" alt="art">
+                        <div class="recent-title">${escapeHtml(t.title)}</div>
+                        <div class="recent-artist">${escapeHtml(t.artist)}</div>
+                    </div>
+                `).join('');
+            }
+
+            window.playRecentTrackAt = function(idx) {
+                const rec = loadRecentTracks();
+                if (!rec[idx]) return;
+                CURRENT_PLAYLIST = [...rec];
+                loadTrack(idx, true);
+            };
+
+            window.selectHomeStoryCategory = function(catKey) {
+                const pill = document.querySelector(`#categoryPills .pill-item[data-cat="${catKey}"]`);
+                if (pill) pill.click();
+                const hdr = document.getElementById('sectionHeaderTitle');
+                if (hdr && hdr.scrollIntoView) hdr.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            };
+
+            window.openLiveKaraokeStory = function() {
+                if (isRadioMode || !CURRENT_PLAYLIST || !CURRENT_PLAYLIST[currentIndex]) {
+                    CURRENT_PLAYLIST = (CATEGORIES && CATEGORIES['all']) ? [...CATEGORIES['all']] : [];
+                    if (CURRENT_PLAYLIST.length > 0) loadTrack(0, true);
+                } else {
+                    openFullPlayer();
+                }
+                setTimeout(() => { try { openLyrics(); } catch(e) {} }, 180);
+            };
+
+            // Quick Library Jumpers
+            window.setLibPill = function(el) {
+                document.querySelectorAll('#libFilterPills .lib-filter-pill').forEach(p => p.classList.remove('active'));
+                if (el) el.classList.add('active');
+            };
+            function jumpToLibraryTab() {
+                const libNav = document.querySelector('.bottom-nav .nav-item:last-child');
+                switchTab('tab-library', libNav);
+            }
+            window.openLibraryRecentDirect = function() { jumpToLibraryTab(); window.showRecentTracksList(); };
+            window.openLibraryTopPlayedDirect = function() { jumpToLibraryTab(); window.showTopPlayedList(); };
+            window.openLibraryFavsDirect = function() { jumpToLibraryTab(); showFavoritesList(); };
+
+            function renderCustomLibraryTrackList(titleText, list, emptyMsg) {
+                if (typeof ensureLibraryDynamicListVisible === 'function') ensureLibraryDynamicListVisible();
+                const tEl = document.getElementById('library-section-title');
+                const cEl = document.getElementById('library-tracks-container');
+                if (tEl) tEl.innerText = titleText;
+                if (!cEl) return;
+                if (!list || list.length === 0) {
+                    cEl.innerHTML = `<div style="text-align:center; padding:32px 18px; color:var(--text-sub); font-size:13px;">${emptyMsg}</div>`;
+                    return;
+                }
+                window._libTempList = list;
+                const fb = 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=200';
+                cEl.innerHTML = list.map((t, i) => `
+                    <div class="track-card" onclick="playLibTempTrack(${i})">
+                        <div class="track-left">
+                            <img src="${t.art || ('https://i.ytimg.com/vi/' + t.id + '/hqdefault.jpg')}" class="track-thumb" onload="if(this.naturalWidth<=120)this.src='${fb}'" onerror="this.src='${fb}'" alt="art">
+                            <div class="track-info">
+                                <div class="track-name">${escapeHtml(t.title)}</div>
+                                <div class="track-artist">${escapeHtml(t.artist)}${t._badge ? ' • ' + t._badge : ''}</div>
+                            </div>
+                        </div>
+                        <div class="play-btn-circle">▶</div>
+                    </div>
+                `).join('');
+            }
+            window.playLibTempTrack = function(idx) {
+                if (!window._libTempList || !window._libTempList[idx]) return;
+                CURRENT_PLAYLIST = [...window._libTempList];
+                loadTrack(idx, true);
+            };
+
+            window.showRecentTracksList = function() {
+                const rec = loadRecentTracks();
+                renderCustomLibraryTrackList(`🕒 Son Çalınanlar (${rec.length})`, rec, 'Henüz şarkı çalmadın. Keşfet sekmesinden bir şarkı açtığında burada listelenir!');
+            };
+
+            window.showTopPlayedList = function() {
+                const topMap = loadTopMap();
+                const sorted = Object.values(topMap)
+                    .sort((a, b) => (b.count || 0) - (a.count || 0))
+                    .slice(0, 30)
+                    .map(x => ({ ...x.track, _badge: `${x.count} kez dinlendi` }));
+                renderCustomLibraryTrackList(`🏆 2026'da En Çok Dinlediklerin (${sorted.length})`, sorted, 'Şarkıları dinledikçe en çok tekrar ettiklerin burada otomatik Top Listene dönüşür!');
+            };
+
+            window.showLibraryArtistsList = function() {
+                if (typeof ensureLibraryDynamicListVisible === 'function') ensureLibraryDynamicListVisible();
+                const tEl = document.getElementById('library-section-title');
+                const cEl = document.getElementById('library-tracks-container');
+                const allTracks = [...loadRecentTracks(), ...(FAVORITES || []), ...buildStudioCatalog().slice(0, 40)];
+                const map = {};
+                allTracks.forEach(t => {
+                    const art = (t.artist && t.artist !== 'MüzikCepte' && t.artist !== 'netd müzik')
+                        ? t.artist
+                        : ((t.title || '').includes(' - ') ? t.title.split(' - ')[0].trim() : (t.artist || 'Sanatçı'));
+                    if (!map[art]) map[art] = [];
+                    if (!map[art].some(x => x.id === t.id)) map[art].push(t);
+                });
+                const artists = Object.entries(map).sort((a, b) => b[1].length - a[1].length).slice(0, 20);
+                window._libArtistGroups = artists;
+                if (tEl) tEl.innerText = `🎤 Sanatçılar (${artists.length})`;
+                if (!cEl) return;
+                cEl.innerHTML = artists.map(([name, tracks], idx) => `
+                    <div class="track-card" onclick="playLibraryArtistGroup(${idx})">
+                        <div class="track-left">
+                            <div style="width:46px; height:46px; border-radius:50%; background:var(--gradient-accent); display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;">🎤</div>
+                            <div class="track-info">
+                                <div class="track-name">${escapeHtml(name)}</div>
+                                <div class="track-artist">${tracks.length} Şarkı</div>
+                            </div>
+                        </div>
+                        <div class="play-btn-circle">▶</div>
+                    </div>
+                `).join('');
+            };
+            window.playLibraryArtistGroup = function(idx) {
+                const grp = window._libArtistGroups && window._libArtistGroups[idx];
+                if (!grp || !grp[1].length) return;
+                CURRENT_PLAYLIST = [...grp[1]];
+                loadTrack(0, true);
+                showToast(`🎤 ${grp[0]} şarkıları başlatıldı!`);
+            };
+
+            window.showRadarHistoryList = function() {
+                const items = loadRadarHistory();
+                if (typeof ensureLibraryDynamicListVisible === 'function') ensureLibraryDynamicListVisible();
+                const tEl = document.getElementById('library-section-title');
+                const cEl = document.getElementById('library-tracks-container');
+                if (tEl) tEl.innerText = `📡 Radarına Takılanlar (${items.length})`;
+                if (!cEl) return;
+                if (items.length === 0) {
+                    cEl.innerHTML = `
+                        <div style="text-align:center; padding:30px 18px; color:var(--text-sub); font-size:13px;">
+                            Henüz sesli radar araman yok.<br><br>
+                            <button class="studio-btn" onclick="triggerVoiceRadarSearch()">🎤 Sesli Şarkı Bul'u Dene</button>
+                        </div>
+                    `;
+                    return;
+                }
+                cEl.innerHTML = items.map(item => `
+                    <div class="track-card" onclick="applySearchTag('${escapeHtml(item.query).replace(/'/g, '')}'); switchTab('tab-search', document.querySelectorAll('.bottom-nav .nav-item')[1]);">
+                        <div class="track-left">
+                            <div style="width:44px; height:44px; border-radius:12px; background:linear-gradient(135deg,#3B82F6,#06B6D4); display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;">📡</div>
+                            <div class="track-info">
+                                <div class="track-name">${escapeHtml(item.query)}</div>
+                                <div class="track-artist">Sesli Radar • ${escapeHtml(item.date || 'Bugün')}</div>
+                            </div>
+                        </div>
+                        <div class="play-btn-circle">🔍</div>
+                    </div>
+                `).join('');
+            };
+
+            // ---------- SESLİ RADAR & ARA KEŞİF KARTLARI ----------
+            window.triggerVoiceRadarSearch = function() {
+                if (window.AndroidBridge && window.AndroidBridge.startVoiceSongFinder) {
+                    window.AndroidBridge.startVoiceSongFinder();
+                } else {
+                    const spoken = prompt('🎤 Aklındaki şarkının adını veya 2-3 kelimelik sözünü yaz:');
+                    if (spoken && spoken.trim()) {
+                        window.onVoiceSongRecognized(spoken.trim());
+                    }
+                }
+            };
+
+            window.onVoiceSongRecognized = function(spokenText) {
+                if (!spokenText || !spokenText.trim()) return;
+                const clean = spokenText.trim();
+                // Save to Radarına Takılanlar
+                let hist = loadRadarHistory().filter(x => x.query.toLowerCase() !== clean.toLowerCase());
+                hist.unshift({ query: clean, date: getTodayStr() });
+                if (hist.length > 30) hist = hist.slice(0, 30);
+                try { localStorage.setItem(RADAR_KEY, JSON.stringify(hist)); } catch(e) {}
+
+                const searchNav = document.querySelectorAll('.bottom-nav .nav-item')[1];
+                switchTab('tab-search', searchNav);
+                const inp = document.getElementById('searchInput');
+                if (inp) inp.value = clean;
+                executeSearch();
+                showToast('📡 Radar buldu & arıyor: "' + clean + '"');
+            };
+
+            window.openSearchPresetCategory = function(catKey, label) {
+                const list = (CATEGORIES && CATEGORIES[catKey]) ? [...CATEGORIES[catKey]] : buildStudioCatalog().slice(0, 15);
+                SEARCH_RESULTS = list;
+                const hdr = document.getElementById('search-header-title');
+                if (hdr) hdr.innerText = label + ` (${list.length} Şarkı)`;
+                renderSearchResults(SEARCH_RESULTS, false);
+                const sc = document.getElementById('search-results-container');
+                if (sc && sc.scrollIntoView) sc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            };
+
+            // ---------- ZAMANDA YOLCULUK (YILLAR & MEVSİMLER) ----------
+            let currentTimeCapsuleTracks = [];
+
+            window.openTimeTravelModal = function() {
+                const m = document.getElementById('timeTravelModal');
+                if (m) m.classList.add('active');
+                window.openTimeCapsule('2026', true);
+            };
+            window.closeTimeTravelModal = function() {
+                const m = document.getElementById('timeTravelModal');
+                if (m) m.classList.remove('active');
+            };
+
+            window.openTimeCapsule = function(key, silent) {
+                const catalog = buildStudioCatalog();
+                let title = '';
+                let tracks = [];
+                if (key === '2026') {
+                    title = '🔥 2026 Müzik Yolculuğun';
+                    const topSaved = Object.values(loadTopMap()).sort((a, b) => b.count - a.count).map(x => x.track);
+                    const hits = (CATEGORIES && CATEGORIES['haftanin-hitleri']) ? CATEGORIES['haftanin-hitleri'] : [];
+                    const seen = new Set();
+                    [...topSaved, ...hits].forEach(t => { if (t && t.id && !seen.has(t.id)) { seen.add(t.id); tracks.push(t); } });
+                    tracks = tracks.slice(0, 15);
+                } else if (key === '2025') {
+                    title = '✨ 2025 Hitleri';
+                    tracks = (CATEGORIES && CATEGORIES['ayin-sarkilari']) ? [...CATEGORIES['ayin-sarkilari']].slice(0, 15) : catalog.slice(0, 15);
+                } else if (key === '2000s') {
+                    title = "💿 2000'ler Türkçe Pop";
+                    tracks = (CATEGORIES && CATEGORIES['turkce-pop']) ? [...CATEGORIES['turkce-pop']].slice(0, 15) : catalog.slice(0, 15);
+                } else if (key === '90s') {
+                    title = "📻 90'lar Nostalji Efsaneleri";
+                    tracks = (CATEGORIES && CATEGORIES['nostalji']) ? [...CATEGORIES['nostalji']].slice(0, 15) : catalog.slice(0, 15);
+                } else if (key === 'spring') {
+                    title = '🌸 İlkbahar Yolculuğu';
+                    tracks = catalog.filter(t => t.genre === 'turkce-pop' || t.genre === 'akustik').slice(0, 14);
+                } else if (key === 'summer') {
+                    title = '☀️ Yaz Enerjisi';
+                    tracks = catalog.filter(t => t.genre === 'turkce-pop' || t.genre === 'rap').slice(0, 14);
+                } else if (key === 'autumn') {
+                    title = '🍂 Sonbahar & Yağmur';
+                    tracks = catalog.filter(t => t.genre === 'akustik' || t.genre === 'rock').slice(0, 14);
+                } else {
+                    title = '❄️ Kış & Gece Slow';
+                    tracks = catalog.filter(t => t.genre === 'arabesk' || t.genre === 'nostalji').slice(0, 14);
+                }
+                if (tracks.length === 0) tracks = catalog.slice(0, 12);
+                currentTimeCapsuleTracks = tracks;
+
+                const box = document.getElementById('ttCapsuleResultBox');
+                const tEl = document.getElementById('ttCapsuleTitle');
+                const listEl = document.getElementById('ttCapsuleTracks');
+                if (box) box.style.display = 'block';
+                if (tEl) tEl.innerText = title + ` (${tracks.length})`;
+                const fb = 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=200';
+                if (listEl) {
+                    listEl.innerHTML = tracks.map((t, i) => `
+                        <div class="track-card" style="margin-bottom:8px;" onclick="playTimeCapsuleTrack(${i})">
+                            <div class="track-left">
+                                <img src="${t.art || ('https://i.ytimg.com/vi/' + t.id + '/hqdefault.jpg')}" class="track-thumb" onload="if(this.naturalWidth<=120)this.src='${fb}'" onerror="this.src='${fb}'" alt="art">
+                                <div class="track-info">
+                                    <div class="track-name">${escapeHtml(t.title)}</div>
+                                    <div class="track-artist">${escapeHtml(t.artist)}</div>
+                                </div>
+                            </div>
+                            <div class="play-btn-circle">▶</div>
+                        </div>
+                    `).join('');
+                }
+                if (!silent) showToast(`⏳ ${title} açıldı!`);
+            };
+
+            window.playTimeCapsuleTrack = function(idx) {
+                if (!currentTimeCapsuleTracks[idx]) return;
+                CURRENT_PLAYLIST = [...currentTimeCapsuleTracks];
+                window.closeTimeTravelModal();
+                loadTrack(idx, true);
+            };
+            window.playTimeCapsuleAll = function() {
+                window.playTimeCapsuleTrack(0);
+            };
+
+            // Initialize v2.3.0 UI cleanly on boot
+            try {
+                updateHomeGreeting();
+                renderHomeRecentStrip();
+            } catch(e) {}
         })();
 </script>
 </body>
