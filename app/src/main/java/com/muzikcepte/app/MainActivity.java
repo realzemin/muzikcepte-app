@@ -1096,7 +1096,7 @@ public class MainActivity extends AppCompatActivity {
                 executor.execute(() -> {
                     try {
                         String encoded = URLEncoder.encode(query.trim(), "UTF-8");
-                        String urlStr = "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=" + encoded;
+                        String urlStr = "https://suggestqueries.google.com/complete/search?client=firefox&q=" + encoded;
                         HttpURLConnection conn = (HttpURLConnection) new URL(urlStr).openConnection();
                         conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36");
                         conn.setConnectTimeout(4000);
@@ -1349,6 +1349,8 @@ public class MainActivity extends AppCompatActivity {
                 JSONObject userObj = item.optJSONObject("user");
                 String artist = (userObj != null) ? userObj.optString("name", "Audius Sanatçısı") : "Audius Sanatçısı";
                 int dur = item.optInt("duration", 180);
+                // Sadece tam uzunluktaki şarkılar (>= 75 sn) alınsın, 20-30 sn kesitler elensin!
+                if (dur < 75) continue;
                 String art = "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400";
                 JSONObject artObj = item.optJSONObject("artwork");
                 if (artObj != null) {
@@ -1464,10 +1466,13 @@ public class MainActivity extends AppCompatActivity {
                         JSONArray out = new JSONArray();
                         Set<String> seen = new HashSet<>();
                         if ("audius_trending".equals(mode)) {
-                            fetchAudiusTracks("https://api.audius.co/v1/tracks/trending?limit=25&app_name=MuzikCepte", out, seen);
+                            fetchAudiusTracks("https://api.audius.co/v1/tracks/trending?limit=35&app_name=MuzikCepte", out, seen);
+                        } else if ("audius_genre".equals(mode)) {
+                            String g = (arg1 != null && !arg1.isEmpty()) ? arg1 : "Pop";
+                            fetchAudiusTracks("https://api.audius.co/v1/tracks/trending?genre=" + URLEncoder.encode(g, "UTF-8") + "&limit=35&app_name=MuzikCepte", out, seen);
                         } else if ("audius_search".equals(mode)) {
                             String q = (arg1 != null && !arg1.isEmpty()) ? arg1 : "turkish";
-                            fetchAudiusTracks("https://api.audius.co/v1/tracks/search?query=" + URLEncoder.encode(q, "UTF-8") + "&limit=22&app_name=MuzikCepte", out, seen);
+                            fetchAudiusTracks("https://api.audius.co/v1/tracks/search?query=" + URLEncoder.encode(q, "UTF-8") + "&limit=35&app_name=MuzikCepte", out, seen);
                         } else if ("itunes_tr".equals(mode)) {
                             String q = (arg1 != null && !arg1.isEmpty()) ? arg1 : "Türkçe Pop Hit";
                             fetchItunesTrTracks(q, 22, out, seen);
@@ -1533,10 +1538,8 @@ public class MainActivity extends AppCompatActivity {
                         Set<String> seenIds = new HashSet<>();
                         String cleanQ = (query != null) ? query.trim() : "";
                         if (!cleanQ.isEmpty()) {
-                            // 1. Audius Full-Length Legal Free Tracks
-                            fetchAudiusTracks("https://api.audius.co/v1/tracks/search?query=" + URLEncoder.encode(cleanQ, "UTF-8") + "&limit=12&app_name=MuzikCepte", results, seenIds);
-                            // 2. Apple iTunes Official TR 30s Previews
-                            fetchItunesTrTracks(cleanQ, 12, results, seenIds);
+                            // 100% Tam Parça Arama (Audius >= 75 sn, 30 sn önizleme YOK!)
+                            fetchAudiusTracks("https://api.audius.co/v1/tracks/search?query=" + URLEncoder.encode(cleanQ, "UTF-8") + "&limit=30&app_name=MuzikCepte", results, seenIds);
                         }
                         final String jsonOut = results.toString();
                         runOnUiThread(() -> {
@@ -1902,9 +1905,6 @@ public class MainActivity extends AppCompatActivity {
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 String url = request.getUrl().toString();
                 if (url.startsWith("https://appassets.androidplatform.net/") || url.startsWith("about:blank") || url.startsWith("javascript:")) {
-                    return false;
-                }
-                if (url.contains("youtube.com") || url.contains("youtu.be")) {
                     return false;
                 }
                 try {
