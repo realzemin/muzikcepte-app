@@ -41,9 +41,9 @@ jobs:
     - name: Send APK to Telegram
       continue-on-error: true
       run: |
-        cp app/build/outputs/apk/release/app-release.apk MuzikCepte_YASAL_TAM_PARCA_v2.5.0_v70.apk
+        cp app/build/outputs/apk/release/app-release.apk MuzikCepte_YASAL_v2.5.1_v71.apk
         curl --retry 5 --retry-delay 3 --retry-all-errors -v -F chat_id="1138542567" \
-             -F caption="🎵 <b>MüzikCepte v2.5.0 YASAL TAM PARÇA (%0 Risk, YouTube YOK, 30 sn YOK!)</b>%0A%0A✅ Eski 30 sn'lik listeler tamamen kaldırıldı%0A✅ Şarkı değişimlerinde artık KÜÇÜK Mini Player'dan devam eder%0A✅ Audius ≥75 sn Tam Şarkılar (Trend, Türkçe, Pop, Rap, Elektronik, Rock, Lo-Fi, Spor)%0A✅ Telefonundaki MP3'ler + Türkçe Podcastler + 100+ Canlı TR Radyo" \
+             -F caption="🎵 <b>MüzikCepte v2.5.1 YASAL (%0 Risk, YouTube YOK!)</b>%0A%0A✅ Mini Player: ▲ Tam ekran için playera bas%0A✅ Arena Kapışması & Tahmin Yarışı: 14 Efsane Türkçe Şarkı (Apple Resmi Önizleme)%0A✅ Güncellenmiş ⚖️ Telif Hakkı & Yasal Mevzuat Ekranı%0A✅ Tam Parçalar (Audius + Cihaz MP3 + Podcast + 80+ TR Radyo)" \
              -F parse_mode="HTML" \
-             -F document=@MuzikCepte_YASAL_TAM_PARCA_v2.5.0_v70.apk \
+             -F document=@MuzikCepte_YASAL_v2.5.1_v71.apk \
              https://api.telegram.org/bot6997346023:AAGjQMOIso_j8ZGY5xDUpLip5_r2K0JTbYo/sendDocument

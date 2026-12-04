@@ -2266,31 +2266,56 @@
         }
         .search-cat-card:active { transform: scale(0.96); }
 
-        /* Library Top Filter Pills */
+        /* Library Top Filter Pills & 2-Column Big Cards */
         .lib-filter-pills {
             display: flex;
-            gap: 7px;
+            gap: 8px;
             overflow-x: auto;
             scrollbar-width: none;
-            margin-bottom: 13px;
+            margin-bottom: 14px;
             padding-bottom: 2px;
         }
         .lib-filter-pills::-webkit-scrollbar { display: none; }
         .lib-filter-pill {
             flex-shrink: 0;
-            padding: 7px 13px;
+            padding: 9px 15px;
             border-radius: 18px;
             background: var(--bg-card);
-            border: 1px solid rgba(255,255,255,0.12);
-            color: #CBD5E1;
-            font-size: 12px;
+            border: 1.5px solid rgba(255,255,255,0.14);
+            color: #F1F5F9;
+            font-size: 12.5px;
             font-weight: 800;
             cursor: pointer;
         }
         .lib-filter-pill.active {
             background: var(--gradient-accent);
-            border-color: rgba(255,255,255,0.35);
+            border-color: rgba(255,255,255,0.4);
             color: #fff;
+        }
+        #tab-library .lib-grid {
+            display: grid !important;
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 10px !important;
+        }
+        #tab-library .lib-card {
+            padding: 15px 13px !important;
+            border-radius: 16px !important;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+        }
+        #tab-library .lib-card.highlight-mp3 {
+            background: linear-gradient(135deg, rgba(16,185,129,0.22), rgba(6,182,212,0.14));
+            border: 1.5px solid rgba(16,185,129,0.55);
+        }
+        #tab-library .lib-icon {
+            font-size: 26px !important;
+            margin-bottom: 3px;
+        }
+        #tab-library .lib-title {
+            font-size: 14px !important;
+            font-weight: 900 !important;
         }
 
         /* Rehberli Yukarı Doğru Hareket Eden Mini Player Simülasyonu */
@@ -2647,27 +2672,21 @@
 
         <!-- 4. TAB: KÜTÜPHANEM (LIBRARY) -->
         <section id="tab-library" class="tab-panel">
-            <!-- Muud Tarzı Kütüphane Filtre Çubuğu -->
-            <div class="lib-filter-pills" id="libFilterPills">
-                <button class="lib-filter-pill active" onclick="setLibPill(this); showCustomPlaylistsList()">📁 Listelerim</button>
-                <button class="lib-filter-pill" onclick="setLibPill(this); triggerDeviceMusicScanFromLib()">📂 Telefonum (MP3)</button>
-                <button class="lib-filter-pill" onclick="setLibPill(this); showRecentTracksList()">🕒 Son Çalınanlar</button>
-                <button class="lib-filter-pill" onclick="setLibPill(this); showTopPlayedList()">🏆 2026 Top</button>
-                <button class="lib-filter-pill" onclick="setLibPill(this); showLibraryArtistsList()">🎤 Sanatçılar</button>
-                <button class="lib-filter-pill" onclick="setLibPill(this); showRadarHistoryList()">📡 Radarım</button>
-                <button class="lib-filter-pill" onclick="setLibPill(this); showOfflineList()">📶 Çevrimdışı</button>
+            <div style="font-size:19px; font-weight:900; color:#fff; margin-bottom:12px; display:flex; align-items:center; justify-content:space-between;">
+                <span>📚 Kütüphanem</span>
+                <button class="mood-strip-action" onclick="showRadarHistoryList()">📡 Radarım</button>
             </div>
 
             <div class="lib-grid">
+                <div class="lib-card highlight-mp3" onclick="triggerDeviceMusicScanFromLib()">
+                    <div class="lib-icon">📂</div>
+                    <div class="lib-title">Telefondaki MP3'ler</div>
+                    <div class="lib-count" style="color:#6EE7B7;">Cihazı Tara &amp; Çal</div>
+                </div>
                 <div class="lib-card" onclick="showFavoritesList()">
                     <div class="lib-icon">❤️</div>
                     <div class="lib-title">Beğenilenler</div>
                     <div class="lib-count" id="fav-count">0 Parça</div>
-                </div>
-                <div class="lib-card" onclick="showOfflineList()">
-                    <div class="lib-icon">📶</div>
-                    <div class="lib-title">Çevrimdışı Şarkılar</div>
-                    <div class="lib-count" id="offline-count">0 Parça</div>
                 </div>
                 <div class="lib-card" onclick="showCustomPlaylistsList()">
                     <div class="lib-icon">📁</div>
@@ -2677,7 +2696,27 @@
                 <div class="lib-card" onclick="promptCreatePlaylist()">
                     <div class="lib-icon">➕</div>
                     <div class="lib-title">Yeni Liste</div>
-                    <div class="lib-count">Oluştur</div>
+                    <div class="lib-count">Oluştur / Paylaş</div>
+                </div>
+                <div class="lib-card" onclick="showRecentTracksList()">
+                    <div class="lib-icon">🕒</div>
+                    <div class="lib-title">Son Çalınanlar</div>
+                    <div class="lib-count">Geçmişin</div>
+                </div>
+                <div class="lib-card" onclick="showTopPlayedList()">
+                    <div class="lib-icon">🏆</div>
+                    <div class="lib-title">2026 En Çok</div>
+                    <div class="lib-count">Top Listen</div>
+                </div>
+                <div class="lib-card" onclick="showLibraryArtistsList()">
+                    <div class="lib-icon">🎤</div>
+                    <div class="lib-title">Sanatçılar</div>
+                    <div class="lib-count">Sanatçıya Göre</div>
+                </div>
+                <div class="lib-card" onclick="showOfflineList()">
+                    <div class="lib-icon">📶</div>
+                    <div class="lib-title">Çevrimdışı</div>
+                    <div class="lib-count" id="offline-count">0 Parça</div>
                 </div>
             </div>
 
@@ -2953,7 +2992,7 @@
                         </div>
                         <div style="display:flex; gap:8px; margin-bottom:12px;">
                             <button class="studio-btn" style="flex:1; padding:9px 10px; font-size:12px;" onclick="playSmartPlaylistAll()">▶ Hepsini Çal</button>
-                            <button class="studio-btn secondary" style="flex:1; padding:9px 10px; font-size:12px;" onclick="saveSmartPlaylistToLibrary()">💾 Kitaplığıma Kaydet</button>
+                            <button class="studio-btn secondary" style="flex:1; padding:9px 10px; font-size:12px;" onclick="saveSmartPlaylistToLibrary()">💾 Kütüphaneme Kaydet</button>
                         </div>
                         <div id="smartResultTracks"></div>
                     </div>
@@ -3126,7 +3165,7 @@
 
     <!-- Sticky Mini Player (Hidden on launch until user starts a track or radio) -->
     <div class="mini-player" id="miniPlayer" style="display:none;" onclick="openFullPlayer()">
-        <div class="mini-expand-hint" id="miniExpandHint"><span>▲</span><span>Büyütmek için dokun</span></div>
+        <div class="mini-expand-hint" id="miniExpandHint"><span>▲</span><span>Tam ekran için playera bas</span></div>
         <div class="mini-left">
             <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400" id="miniThumb" class="mini-vinyl" alt="Art" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300'">
             <div class="mini-info">
@@ -3163,7 +3202,7 @@
         </button>
         <button class="nav-item" onclick="switchTab('tab-library', this)">
             <span class="nav-icon">📚</span>
-            <span>Kitaplığım</span>
+            <span>Kütüphanem</span>
         </button>
     </nav>
 
@@ -3453,8 +3492,8 @@
                     <span><b>Sınırsız Akıllı Liste</b> oluşturma ve kitaplığa kaydetme</span>
                 </div>
                 <div style="display:flex; align-items:center; gap:8px; font-size:11.5px; color:#F8FAFC; font-weight:600;">
-                    <span style="font-size:14px; flex-shrink:0;">📥</span>
-                    <span><b>Video İzlemeden</b> anında şarkı indirme &amp; çevrimdışı dinleme</span>
+                    <span style="font-size:14px; flex-shrink:0;">🚗</span>
+                    <span><b>Araba Modu, Doğa Sesleri &amp; Podcast</b> kesintisiz sınırsız kullanım</span>
                 </div>
             </div>
 
@@ -4490,7 +4529,7 @@
             document.getElementById('fullPlayer').classList.add('active');
             window._miniExpandLearned = true;
             const hint = document.getElementById('miniExpandHint');
-            if (hint) hint.innerHTML = '<span>▲</span><span>Tam Ekran</span>';
+            if (hint) hint.innerHTML = '<span>▲</span><span>Tam ekran için playera bas</span>';
         }
         function closeFullPlayer() {
             document.getElementById('fullPlayer').classList.remove('active');
@@ -5914,8 +5953,9 @@
                 if (!currentGameRound) window.startGuessRound(false);
             }
 
+            const TR_GUESS_GAME_POOL = [{"id": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ba/b5/92/bab5928d-bb76-2e75-9b02-52d651570f05/mzaf_7953654964993604477.plus.aac.p.m4a", "streamUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ba/b5/92/bab5928d-bb76-2e75-9b02-52d651570f05/mzaf_7953654964993604477.plus.aac.p.m4a", "title": "Mert Demir - Ateşe Düştüm", "artist": "Mert Demir", "duration": "00:30", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/43/39/bb/4339bbf7-d2c3-22ed-90e7-9a14416780c8/196922638558_Cover.jpg/400x400bb.jpg", "genre": "turkce-pop"}, {"id": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/06/7e/b4/067eb49c-028a-a5b8-2e41-6aadc0fa932c/mzaf_17742850247242265748.plus.aac.p.m4a", "streamUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/06/7e/b4/067eb49c-028a-a5b8-2e41-6aadc0fa932c/mzaf_17742850247242265748.plus.aac.p.m4a", "title": "Semicenk - Mesafe", "artist": "Semicenk", "duration": "00:30", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/2f/24/72/2f2472df-ca90-b217-b80a-559aee149386/cover.jpg/400x400bb.jpg", "genre": "turkce-pop"}, {"id": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ac/65/89/ac6589d2-dbd9-a5a2-dc67-497e233ded93/mzaf_10230529567814254898.plus.aac.p.m4a", "streamUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ac/65/89/ac6589d2-dbd9-a5a2-dc67-497e233ded93/mzaf_10230529567814254898.plus.aac.p.m4a", "title": "Müslüm Gürses - Affet", "artist": "Müslüm Gürses", "duration": "00:30", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/fa/79/7c/fa797c84-2b95-f54a-02d4-3c85ecc80783/cover.jpg/400x400bb.jpg", "genre": "turkce-pop"}, {"id": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b3/12/48/b31248e3-472b-ed19-2430-19f4658f3c5a/mzaf_994253021522649003.plus.aac.p.m4a", "streamUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b3/12/48/b31248e3-472b-ed19-2430-19f4658f3c5a/mzaf_994253021522649003.plus.aac.p.m4a", "title": "Ferdi Tayfur - Huzurum Kalmadı", "artist": "Ferdi Tayfur", "duration": "00:30", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/ec/ff/a5/ecffa5e9-37b6-2474-52f8-8945996a59b7/cover.jpg/400x400bb.jpg", "genre": "turkce-pop"}, {"id": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6f/cc/65/6fcc6585-5a4d-65ec-8098-182deaea5cb3/mzaf_8211921148481507333.plus.aac.p.m4a", "streamUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6f/cc/65/6fcc6585-5a4d-65ec-8098-182deaea5cb3/mzaf_8211921148481507333.plus.aac.p.m4a", "title": "Simge - Aşkın Olayım", "artist": "Simge", "duration": "00:30", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/5f/be/25/5fbe25a2-6307-005b-5faf-a967f0b62ba9/cover.jpg/400x400bb.jpg", "genre": "turkce-pop"}, {"id": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/62/f8/f6/62f8f635-25a7-f06f-db9f-3b402ab6e4a7/mzaf_5368210126855398349.plus.aac.p.m4a", "streamUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/62/f8/f6/62f8f635-25a7-f06f-db9f-3b402ab6e4a7/mzaf_5368210126855398349.plus.aac.p.m4a", "title": "Zeynep Bastık - Lan", "artist": "Zeynep Bastık", "duration": "00:30", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/3f/d2/b8/3fd2b8ef-e0e8-0a82-f37a-664ca9ca442c/cover.jpg/400x400bb.jpg", "genre": "turkce-pop"}, {"id": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a4/26/66/a42666ad-e41b-97fe-31fa-44d2e2ce7b0a/mzaf_6737222124035794780.plus.aac.p.m4a", "streamUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a4/26/66/a42666ad-e41b-97fe-31fa-44d2e2ce7b0a/mzaf_6737222124035794780.plus.aac.p.m4a", "title": "Tarkan - Kuzu Kuzu", "artist": "Tarkan", "duration": "00:30", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/35/8d/22/358d22cf-8b9c-1e7d-996d-85aad739a255/dj.nixigvoo.jpg/400x400bb.jpg", "genre": "turkce-pop"}, {"id": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4a/55/8e/4a558e9a-ca71-a3dd-9aa5-6093332f569f/mzaf_15948659391291710746.plus.aac.p.m4a", "streamUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4a/55/8e/4a558e9a-ca71-a3dd-9aa5-6093332f569f/mzaf_15948659391291710746.plus.aac.p.m4a", "title": "Sezen Aksu - Gülümse", "artist": "Sezen Aksu", "duration": "00:30", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/75/62/48/75624807-5b53-72a5-8926-cee76fa52091/25UMGIM92899.rgb.jpg/400x400bb.jpg", "genre": "turkce-pop"}, {"id": "https://video-ssl.itunes.apple.com/itunes-assets/Video221/v4/47/3d/ab/473dab04-3c52-405b-bf6a-54d85db8a766/mzvf_1800959452310621360.1920w.h264lc.U.p.m4v", "streamUrl": "https://video-ssl.itunes.apple.com/itunes-assets/Video221/v4/47/3d/ab/473dab04-3c52-405b-bf6a-54d85db8a766/mzvf_1800959452310621360.1920w.h264lc.U.p.m4v", "title": "BLOK3 - AFFETMEM", "artist": "BLOK3", "duration": "00:30", "art": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/98/80/82/9880829e-5932-ce71-61d0-80ac9d3a7056/3617394324406_1_01.jpg/400x400bb.jpg", "genre": "turkce-pop"}, {"id": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b0/5d/d9/b05dd937-a5c7-7e18-9633-2e32030a0567/mzaf_9058310009958782007.plus.aac.p.m4a", "streamUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b0/5d/d9/b05dd937-a5c7-7e18-9633-2e32030a0567/mzaf_9058310009958782007.plus.aac.p.m4a", "title": "Emir Can İğrek - Ali Cabbar", "artist": "Emir Can İğrek", "duration": "00:30", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/61/df/55/61df55f5-3ab4-32a4-496f-b51554d69807/cover.jpg/400x400bb.jpg", "genre": "turkce-pop"}, {"id": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/40/a4/5d/40a45d19-4637-6ae5-6655-034f6c70ec58/mzaf_9820452304472154379.plus.aac.p.m4a", "streamUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/40/a4/5d/40a45d19-4637-6ae5-6655-034f6c70ec58/mzaf_9820452304472154379.plus.aac.p.m4a", "title": "Dedublüman - Belki (Akustik)", "artist": "Dedublüman", "duration": "00:30", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/15/19/83/151983a9-0c68-ee9d-0350-a6940b795054/cover.jpg/400x400bb.jpg", "genre": "turkce-pop"}, {"id": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a6/aa/9f/a6aa9f56-e4a9-3d44-3721-261f08f84746/mzaf_12380959067272603691.plus.aac.p.m4a", "streamUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a6/aa/9f/a6aa9f56-e4a9-3d44-3721-261f08f84746/mzaf_12380959067272603691.plus.aac.p.m4a", "title": "Barış Manço - Gülpembe", "artist": "Barış Manço", "duration": "00:30", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/96/b5/6f/96b56f34-4bb9-3aa5-add2-5a2504e74562/cover.jpg/400x400bb.jpg", "genre": "turkce-pop"}, {"id": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4a/1c/13/4a1c13b9-90b7-2c5e-53b6-5291ecff4be6/mzaf_13431618052970824212.plus.aac.p.m4a", "streamUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4a/1c/13/4a1c13b9-90b7-2c5e-53b6-5291ecff4be6/mzaf_13431618052970824212.plus.aac.p.m4a", "title": "Derya Uluğ - Okyanus", "artist": "Derya Uluğ", "duration": "00:30", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/7f/41/39/7f4139aa-afad-b664-c6de-a218f434a30c/cover.jpg/400x400bb.jpg", "genre": "turkce-pop"}, {"id": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8e/91/7f/8e917f8b-f0b3-8d3d-7836-f6ae287b2840/mzaf_11118516473933413129.plus.aac.p.m4a", "streamUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8e/91/7f/8e917f8b-f0b3-8d3d-7836-f6ae287b2840/mzaf_11118516473933413129.plus.aac.p.m4a", "title": "EDIS - Martılar", "artist": "EDIS", "duration": "00:30", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/9c/76/cf/9c76cf21-3501-04a6-34d5-cd95c0b9c958/cover.jpg/400x400bb.jpg", "genre": "turkce-pop"}];
             window.startGuessRound = function(autoPlayAudio = true) {
-                const pool = buildStudioCatalog().filter(isCleanSingleSong);
+                const pool = TR_GUESS_GAME_POOL;
                 if (pool.length < 4) return;
                 const shuffled = [...pool].sort(() => Math.random() - 0.5);
                 const answer = shuffled[0];
@@ -7285,36 +7325,7 @@
             }
 
             // ---------- A) HAFTALIK ŞARKI KAPIŞMASI + YORUMLAR ----------
-            const BATTLE_MATCHUPS = [
-                {
-                    id: 'vs_audius_1',
-                    left:  { id: 'https://api.audius.co/v1/tracks/mRqz49r/stream?app_name=MuzikCepte', streamUrl: 'https://api.audius.co/v1/tracks/mRqz49r/stream?app_name=MuzikCepte', title: 'Drunken Banana', artist: 'Fer Bronckers', art: 'https://audius-creator-9.theblueprint.xyz/content/baeaaaiqsebmjdb4yua6lkwcvv47awnhyji2r3k5d3ca5lnh7h2lerer2yas6q/480x480.jpg' },
-                    right: { id: 'https://api.audius.co/v1/tracks/yxP6Pd/stream?app_name=MuzikCepte', streamUrl: 'https://api.audius.co/v1/tracks/yxP6Pd/stream?app_name=MuzikCepte', title: 'Meant to Say Goodbye', artist: 'Stony100', art: 'https://val018.open-audio-validator.com/content/baeaaaiqseallbdjk2ymwmfuq3zjefewhsidwitpu2zzzmfxdb2xrtj36au6k6/480x480.jpg' },
-                    baseL: 142, baseR: 128,
-                    seedComments: [
-                        { nick: 'Kaan_34', text: 'Gece araba sürerken harika gidiyor 🔥', side: 'left', time: '12 dk önce', likes: 9 },
-                        { nick: 'ElifMuzik', text: 'Stony100 açık ara kazanır bence ❤️', side: 'right', time: '25 dk önce', likes: 7 }
-                    ]
-                },
-                {
-                    id: 'vs_audius_2',
-                    left:  { id: 'https://api.audius.co/v1/tracks/M2l69g9/stream?app_name=MuzikCepte', streamUrl: 'https://api.audius.co/v1/tracks/M2l69g9/stream?app_name=MuzikCepte', title: 'Jack Got Jacked', artist: 'Raar', art: 'https://val011.open-audio-validator.com/content/baeaaaiqseanulmmvbt4nzwsbpyxcgpnlu33dh3rjsa44twncnaafq5kpjmbkw/480x480.jpg' },
-                    right: { id: 'https://api.audius.co/v1/tracks/NR8EjJx/stream?app_name=MuzikCepte', streamUrl: 'https://api.audius.co/v1/tracks/NR8EjJx/stream?app_name=MuzikCepte', title: 'One More Time', artist: 'SantoRitmo', art: 'https://audius-content-1.figment.io/content/baeaaaiqsea63qaabtpjaarzix4mqi7z2olw2ywviej767gefbdp4wzpsx4ji2/480x480.jpg' },
-                    baseL: 165, baseR: 151,
-                    seedComments: [
-                        { nick: 'BeatMaster', text: 'Basslar efsane vuruyor 🔥', side: 'left', time: '8 dk önce', likes: 11 }
-                    ]
-                },
-                {
-                    id: 'vs_audius_3',
-                    left:  { id: 'https://api.audius.co/v1/tracks/QZWlxEW/stream?app_name=MuzikCepte', streamUrl: 'https://api.audius.co/v1/tracks/QZWlxEW/stream?app_name=MuzikCepte', title: 'Die Young Remix', artist: 'GabyBau', art: 'https://audius-creator-5.theblueprint.xyz/content/baeaaaiqsedcxxbw4wjpwj35qzay7fg5jtyzbbokltozlsi2hsijorw57sh27k/480x480.jpg' },
-                    right: { id: 'https://api.audius.co/v1/tracks/wz6xaKK/stream?app_name=MuzikCepte', streamUrl: 'https://api.audius.co/v1/tracks/wz6xaKK/stream?app_name=MuzikCepte', title: 'Redituable', artist: 'Jazcardan', art: 'https://audius-creator-9.theblueprint.xyz/content/baeaaaiqsebrzs5e6bl5zr2kaotw6s3d64fexspbeuz73kwwnamvh7ma224vxk/480x480.jpg' },
-                    baseL: 130, baseR: 118,
-                    seedComments: [
-                        { nick: 'SelinPop', text: 'Remix enerjisi çok iyi 🎧', side: 'left', time: '16 dk önce', likes: 8 }
-                    ]
-                }
-            ];
+            const BATTLE_MATCHUPS = [{"id": "vs_tr_mert_semicenk", "left": {"id": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ba/b5/92/bab5928d-bb76-2e75-9b02-52d651570f05/mzaf_7953654964993604477.plus.aac.p.m4a", "streamUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ba/b5/92/bab5928d-bb76-2e75-9b02-52d651570f05/mzaf_7953654964993604477.plus.aac.p.m4a", "title": "Ateşe Düştüm", "artist": "Mert Demir", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/43/39/bb/4339bbf7-d2c3-22ed-90e7-9a14416780c8/196922638558_Cover.jpg/400x400bb.jpg"}, "right": {"id": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/06/7e/b4/067eb49c-028a-a5b8-2e41-6aadc0fa932c/mzaf_17742850247242265748.plus.aac.p.m4a", "streamUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/06/7e/b4/067eb49c-028a-a5b8-2e41-6aadc0fa932c/mzaf_17742850247242265748.plus.aac.p.m4a", "title": "Mesafe", "artist": "Semicenk", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/2f/24/72/2f2472df-ca90-b217-b80a-559aee149386/cover.jpg/400x400bb.jpg"}, "baseL": 186, "baseR": 164, "seedComments": [{"nick": "Kaan_34", "text": "Mert Demir gece araba sürerken efsane gidiyor 🔥", "side": "left", "time": "12 dk önce", "likes": 9}, {"nick": "ElifMuzik", "text": "Semicenk Mesafe açık ara kazanır bence ❤️", "side": "right", "time": "25 dk önce", "likes": 7}]}, {"id": "vs_tr_muslum_ferdi", "left": {"id": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ac/65/89/ac6589d2-dbd9-a5a2-dc67-497e233ded93/mzaf_10230529567814254898.plus.aac.p.m4a", "streamUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ac/65/89/ac6589d2-dbd9-a5a2-dc67-497e233ded93/mzaf_10230529567814254898.plus.aac.p.m4a", "title": "Affet", "artist": "Müslüm Gürses", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/fa/79/7c/fa797c84-2b95-f54a-02d4-3c85ecc80783/cover.jpg/400x400bb.jpg"}, "right": {"id": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b3/12/48/b31248e3-472b-ed19-2430-19f4658f3c5a/mzaf_994253021522649003.plus.aac.p.m4a", "streamUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b3/12/48/b31248e3-472b-ed19-2430-19f4658f3c5a/mzaf_994253021522649003.plus.aac.p.m4a", "title": "Huzurum Kalmadı", "artist": "Ferdi Tayfur", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/ec/ff/a5/ecffa5e9-37b6-2474-52f8-8945996a59b7/cover.jpg/400x400bb.jpg"}, "baseL": 248, "baseR": 229, "seedComments": [{"nick": "DamarciBaskan", "text": "Müslüm Baba tartışmasız zirve 👑", "side": "left", "time": "8 dk önce", "likes": 14}, {"nick": "Adana01", "text": "Ferdi Baba Huzurum Kalmadı efsanedir 🪕", "side": "right", "time": "19 dk önce", "likes": 11}]}, {"id": "vs_tr_simge_zeynep", "left": {"id": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6f/cc/65/6fcc6585-5a4d-65ec-8098-182deaea5cb3/mzaf_8211921148481507333.plus.aac.p.m4a", "streamUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6f/cc/65/6fcc6585-5a4d-65ec-8098-182deaea5cb3/mzaf_8211921148481507333.plus.aac.p.m4a", "title": "Aşkın Olayım", "artist": "Simge", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/5f/be/25/5fbe25a2-6307-005b-5faf-a967f0b62ba9/cover.jpg/400x400bb.jpg"}, "right": {"id": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/62/f8/f6/62f8f635-25a7-f06f-db9f-3b402ab6e4a7/mzaf_5368210126855398349.plus.aac.p.m4a", "streamUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/62/f8/f6/62f8f635-25a7-f06f-db9f-3b402ab6e4a7/mzaf_5368210126855398349.plus.aac.p.m4a", "title": "Lan", "artist": "Zeynep Bastık", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/3f/d2/b8/3fd2b8ef-e0e8-0a82-f37a-664ca9ca442c/cover.jpg/400x400bb.jpg"}, "baseL": 194, "baseR": 172, "seedComments": [{"nick": "SelinPop", "text": "Aşkın Olayım stadları inletti resmen 🎤", "side": "left", "time": "16 dk önce", "likes": 8}]}, {"id": "vs_tr_tarkan_sezen", "left": {"id": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a4/26/66/a42666ad-e41b-97fe-31fa-44d2e2ce7b0a/mzaf_6737222124035794780.plus.aac.p.m4a", "streamUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a4/26/66/a42666ad-e41b-97fe-31fa-44d2e2ce7b0a/mzaf_6737222124035794780.plus.aac.p.m4a", "title": "Kuzu Kuzu", "artist": "Tarkan", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/35/8d/22/358d22cf-8b9c-1e7d-996d-85aad739a255/dj.nixigvoo.jpg/400x400bb.jpg"}, "right": {"id": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4a/55/8e/4a558e9a-ca71-a3dd-9aa5-6093332f569f/mzaf_15948659391291710746.plus.aac.p.m4a", "streamUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4a/55/8e/4a558e9a-ca71-a3dd-9aa5-6093332f569f/mzaf_15948659391291710746.plus.aac.p.m4a", "title": "Gülümse", "artist": "Sezen Aksu", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/75/62/48/75624807-5b53-72a5-8926-cee76fa52091/25UMGIM92899.rgb.jpg/400x400bb.jpg"}, "baseL": 215, "baseR": 208, "seedComments": [{"nick": "Doksanlar90", "text": "İkisi de Türkiye'nin efsanesi, seçmek imkansız ❤️", "side": "left", "time": "5 dk önce", "likes": 15}]}];
 
             let currentBattleIdx = 0;
             const BATTLE_VOTES_KEY = 'muzikcepte_battle_votes_v1';
