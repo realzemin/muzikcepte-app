@@ -66,7 +66,9 @@ import com.android.billingclient.api.QueryPurchasesParams;
 import com.onesignal.Continue;
 import com.onesignal.OneSignal;
 
+import android.content.ContentUris;
 import android.content.ContentValues;
+import android.database.Cursor;
 import android.media.MediaScannerConnection;
 import android.os.Environment;
 import android.provider.MediaStore;
@@ -276,6 +278,79 @@ public class MainActivity extends AppCompatActivity {
         setIntent(intent);
         captureAlarmIntent(intent);
         dispatchPendingAlarmToJs();
+    }
+
+    private static final int REQ_AUDIO_SCAN = 1002;
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQ_AUDIO_SCAN && grantResults.length > 0 && grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            runDeviceMusicScanAsync();
+        } else if (requestCode == REQ_AUDIO_SCAN) {
+            Toast.makeText(this, "Telefonundaki MP3 şarkılarını listelemek için ses dosyası izni gerekiyor.", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void runDeviceMusicScanAsync() {
+        executor.execute(() -> {
+            JSONArray tracks = new JSONArray();
+            try {
+                String[] proj = {
+                        MediaStore.Audio.Media._ID,
+                        MediaStore.Audio.Media.TITLE,
+                        MediaStore.Audio.Media.ARTIST,
+                        MediaStore.Audio.Media.DURATION
+                };
+                String sel = MediaStore.Audio.Media.IS_MUSIC + " != 0 AND " + MediaStore.Audio.Media.DURATION + " > 15000";
+                try (Cursor cursor = getContentResolver().query(
+                        MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
+                        proj,
+                        sel,
+                        null,
+                        MediaStore.Audio.Media.DATE_ADDED + " DESC"
+                )) {
+                    if (cursor != null) {
+                        int idCol = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media._ID);
+                        int titleCol = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.TITLE);
+                        int artistCol = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.ARTIST);
+                        int durCol = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.DURATION);
+                        int count = 0;
+                        while (cursor.moveToNext() && count < 200) {
+                            long id = cursor.getLong(idCol);
+                            String t = cursor.getString(titleCol);
+                            String a = cursor.getString(artistCol);
+                            long durMs = cursor.getLong(durCol);
+                            if (t == null || t.trim().isEmpty()) continue;
+                            if (a == null || a.trim().isEmpty() || "<unknown>".equalsIgnoreCase(a.trim())) a = "Cihaz Müziğim";
+                            Uri contentUri = ContentUris.withAppendedId(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, id);
+                            long totalSec = durMs / 1000L;
+                            String durStr = String.format(java.util.Locale.US, "%02d:%02d", totalSec / 60, totalSec % 60);
+
+                            JSONObject obj = new JSONObject();
+                            obj.put("id", contentUri.toString());
+                            obj.put("streamUrl", contentUri.toString());
+                            obj.put("title", t.trim());
+                            obj.put("artist", a.trim());
+                            obj.put("duration", durStr);
+                            obj.put("art", "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300");
+                            obj.put("thumb", "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300");
+                            obj.put("badge", "📂 Cihazım");
+                            tracks.put(obj);
+                            count++;
+                        }
+                    }
+                }
+            } catch (Throwable e) {
+                e.printStackTrace();
+            }
+            final String jsonOut = tracks.toString();
+            runOnUiThread(() -> {
+                if (webView != null) {
+                    webView.evaluateJavascript("if(window.onDeviceMusicScanned) window.onDeviceMusicScanned(" + jsonOut + ");", null);
+                }
+            });
+        });
     }
 
     // ==========================================
@@ -891,10 +966,11 @@ public class MainActivity extends AppCompatActivity {
             }
 
             @JavascriptInterface
-            public boolean isTrackOffline(String ytId) {
-                if (ytId == null || ytId.trim().isEmpty()) return false;
-                File localFile = new File(getFilesDir(), "offline_" + ytId.trim() + ".mp3");
-                return localFile.exists() && localFile.length() > 50000;
+            public boolean isTrackOffline(String trackId) {
+                if (trackId == null || trackId.trim().isEmpty()) return false;
+                String safeKey = String.valueOf(Math.abs(trackId.trim().hashCode()));
+                File localFile = new File(getFilesDir(), "offline_" + safeKey + ".mp3");
+                return localFile.exists() && localFile.length() > 30000;
             }
 
             @JavascriptInterface
@@ -914,18 +990,19 @@ public class MainActivity extends AppCompatActivity {
             }
 
             @JavascriptInterface
-            public void playTrackNative(String ytId, String title, String artist, String artUrl) {
+            public void playTrackNative(String idOrUrl, String title, String artist, String artUrl) {
                 executor.execute(() -> {
                     try {
                         String streamUrl = null;
-                        if (ytId != null && !ytId.trim().isEmpty()) {
-                            File localFile = new File(getFilesDir(), "offline_" + ytId.trim() + ".mp3");
-                            if (localFile.exists() && localFile.length() > 50000) {
+                        if (idOrUrl != null && !idOrUrl.trim().isEmpty()) {
+                            String safeKey = String.valueOf(Math.abs(idOrUrl.trim().hashCode()));
+                            File localFile = new File(getFilesDir(), "offline_" + safeKey + ".mp3");
+                            if (localFile.exists() && localFile.length() > 30000) {
                                 streamUrl = localFile.getAbsolutePath();
                             }
                         }
                         if (streamUrl == null) {
-                            streamUrl = resolveDirectAudioStream(ytId);
+                            streamUrl = resolveDirectAudioStream(idOrUrl, title, artist);
                         }
                         if (streamUrl != null && !streamUrl.isEmpty()) {
                             final String finalStreamUrl = streamUrl;
@@ -961,23 +1038,29 @@ public class MainActivity extends AppCompatActivity {
             }
 
             @JavascriptInterface
-            public void saveTrackOffline(String ytId, String title, String artist) {
-                if (ytId == null || ytId.trim().isEmpty()) return;
+            public void saveTrackOffline(String idOrUrl, String title, String artist) {
+                if (idOrUrl == null || idOrUrl.trim().isEmpty()) return;
                 executor.execute(() -> {
                     try {
-                        String cleanId = ytId.trim();
-                        File dest = new File(getFilesDir(), "offline_" + cleanId + ".mp3");
-                        if (dest.exists() && dest.length() > 50000) {
+                        String cleanId = idOrUrl.trim();
+                        if (cleanId.startsWith("content://") || cleanId.startsWith("/")) {
+                            runOnUiThread(() -> Toast.makeText(MainActivity.this, "✅ Bu parça zaten cihaz hafızanızda!", Toast.LENGTH_SHORT).show());
+                            return;
+                        }
+                        String safeKey = String.valueOf(Math.abs(cleanId.hashCode()));
+                        File dest = new File(getFilesDir(), "offline_" + safeKey + ".mp3");
+                        if (dest.exists() && dest.length() > 30000) {
                             runOnUiThread(() -> Toast.makeText(MainActivity.this, "✅ '" + title + "' zaten çevrimdışı kitaplığınızda kayıtlı!", Toast.LENGTH_SHORT).show());
                             return;
                         }
                         runOnUiThread(() -> Toast.makeText(MainActivity.this, "📶 '" + title + "' çevrimdışı dinleme için kaydediliyor...", Toast.LENGTH_SHORT).show());
-                        String streamUrl = resolveDirectAudioStream(cleanId);
-                        if (streamUrl != null && !streamUrl.isEmpty()) {
+                        String streamUrl = resolveDirectAudioStream(cleanId, title, artist);
+                        if (streamUrl != null && streamUrl.startsWith("http")) {
                             HttpURLConnection conn = (HttpURLConnection) new URL(streamUrl).openConnection();
-                            conn.setRequestProperty("User-Agent", "MuzikCepte/1.8.6");
+                            conn.setInstanceFollowRedirects(true);
+                            conn.setRequestProperty("User-Agent", "MuzikCepte/2.4");
                             conn.setConnectTimeout(10000);
-                            conn.setReadTimeout(15000);
+                            conn.setReadTimeout(20000);
                             conn.connect();
                             int code = conn.getResponseCode();
                             if (code == 200 || code == 206) {
@@ -990,7 +1073,7 @@ public class MainActivity extends AppCompatActivity {
                                     out.flush();
                                 }
                                 runOnUiThread(() -> {
-                                    Toast.makeText(MainActivity.this, "✅ '" + title + "' başarıyla çevrimdışı kaydedildi! Artık internetsiz dinleyebilirsiniz.", Toast.LENGTH_LONG).show();
+                                    Toast.makeText(MainActivity.this, "✅ '" + title + "' başarıyla çevrimdışı kaydedildi!", Toast.LENGTH_LONG).show();
                                     if (webView != null) {
                                         webView.evaluateJavascript("if(window.updateOfflineBadges) window.updateOfflineBadges();", null);
                                     }
@@ -998,7 +1081,7 @@ public class MainActivity extends AppCompatActivity {
                             }
                             conn.disconnect();
                         } else {
-                            runOnUiThread(() -> Toast.makeText(MainActivity.this, "Şarkı akışı alınamadı, lütfen internetinizi kontrol edin.", Toast.LENGTH_SHORT).show());
+                            runOnUiThread(() -> Toast.makeText(MainActivity.this, "Şarkı akışı alınamadı, internetinizi kontrol edin.", Toast.LENGTH_SHORT).show());
                         }
                     } catch (Exception e) {
                         e.printStackTrace();
@@ -1173,219 +1256,303 @@ public class MainActivity extends AppCompatActivity {
             }
 
 
-    private final java.util.concurrent.ConcurrentHashMap<String, String> rapidAudioCache = new java.util.concurrent.ConcurrentHashMap<>();
-    private final String[] RAPID_API_KEYS = {
-        "b679f59925mshde76e681de5fc13p1f973ejsn08126948d58f"
-    };
-
-    public String resolveDirectAudioStream(String ytId) {
-        if (ytId == null || ytId.trim().isEmpty()) return null;
-        String cleanId = ytId.trim();
-        if (rapidAudioCache.containsKey(cleanId)) {
-            String cached = rapidAudioCache.get(cleanId);
-            if (cached != null && !cached.isEmpty()) return cached;
-        }
-
-        for (String apiKey : RAPID_API_KEYS) {
-            if (apiKey == null || apiKey.trim().isEmpty()) continue;
-            try {
-                String apiUrl = "https://youtube-mp36.p.rapidapi.com/dl?id=" + cleanId;
-                HttpURLConnection conn = (HttpURLConnection) new URL(apiUrl).openConnection();
-                conn.setRequestMethod("GET");
-                conn.setRequestProperty("X-RapidAPI-Key", apiKey.trim());
-                conn.setRequestProperty("X-RapidAPI-Host", "youtube-mp36.p.rapidapi.com");
-                conn.setRequestProperty("User-Agent", "MuzikCepte/1.8.5");
-                conn.setConnectTimeout(10000);
-                conn.setReadTimeout(15000);
-
-                int code = conn.getResponseCode();
-                if (code == 200) {
-                    StringBuilder sb = new StringBuilder();
-                    try (BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8))) {
-                        String line;
-                        while ((line = reader.readLine()) != null) {
-                            sb.append(line);
-                        }
-                    }
-                    conn.disconnect();
-
-                    JSONObject json = new JSONObject(sb.toString());
-                    if ("ok".equalsIgnoreCase(json.optString("status")) && json.has("link")) {
-                        String link = json.getString("link");
-                        if (link != null && !link.isEmpty()) {
-                            rapidAudioCache.put(cleanId, link);
-                            return link;
-                        }
-                    }
-                } else {
-                    conn.disconnect();
-                    // 429 veya başka hata durumunda diğer anahtarı dene
+    // ==========================================================
+    // %100 YASAL SES MOTORU (ZERO YOUTUBE / ZERO RAPIDAPI)
+    // Audius (Tam MP3) + Apple iTunes TR (30 sn & Podcast) +
+    // Radio-Browser TR + Cihaz MediaStore MP3
+    // ==========================================================
+    private String httpGetSimple(String urlStr, int timeoutMs) {
+        try {
+            HttpURLConnection conn = (HttpURLConnection) new URL(urlStr).openConnection();
+            conn.setRequestMethod("GET");
+            conn.setInstanceFollowRedirects(true);
+            conn.setRequestProperty("User-Agent", "MuzikCepte/2.4.0");
+            conn.setConnectTimeout(timeoutMs);
+            conn.setReadTimeout(timeoutMs);
+            int code = conn.getResponseCode();
+            if (code != 200) {
+                conn.disconnect();
+                return null;
+            }
+            StringBuilder sb = new StringBuilder();
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    sb.append(line).append("\n");
                 }
-            } catch (Exception e) {
-                e.printStackTrace();
+            }
+            conn.disconnect();
+            return sb.toString();
+        } catch (Throwable e) {
+            return null;
+        }
+    }
+
+    private String formatSecondsToDuration(int sec) {
+        if (sec <= 0) return "03:00";
+        int m = sec / 60;
+        int s = sec % 60;
+        return String.format(java.util.Locale.US, "%02d:%02d", m, s);
+    }
+
+    public String resolveDirectAudioStream(String idOrUrl) {
+        return resolveDirectAudioStream(idOrUrl, "", "");
+    }
+
+    public String resolveDirectAudioStream(String idOrUrl, String title, String artist) {
+        if (idOrUrl != null) {
+            String trimmed = idOrUrl.trim();
+            if (trimmed.startsWith("http://") || trimmed.startsWith("https://") || trimmed.startsWith("content://") || trimmed.startsWith("/")) {
+                return trimmed;
+            }
+            if (trimmed.startsWith("audius:")) {
+                return "https://api.audius.co/v1/tracks/" + trimmed.substring(7) + "/stream?app_name=MuzikCepte";
             }
         }
+        // Fallback: look up official Apple iTunes TR preview by title + artist
+        try {
+            String q = ((artist != null ? artist : "") + " " + (title != null ? title : "")).trim();
+            if (!q.isEmpty()) {
+                String url = "https://itunes.apple.com/search?term=" + URLEncoder.encode(q, "UTF-8") + "&country=tr&media=music&limit=3";
+                String body = httpGetSimple(url, 8000);
+                if (body != null) {
+                    JSONObject root = new JSONObject(body);
+                    JSONArray arr = root.optJSONArray("results");
+                    if (arr != null && arr.length() > 0) {
+                        for (int i = 0; i < arr.length(); i++) {
+                            String prev = arr.getJSONObject(i).optString("previewUrl", "");
+                            if (!prev.isEmpty()) return prev;
+                        }
+                    }
+                }
+            }
+        } catch (Throwable ignored) {}
         return null;
     }
 
-    private void fetchYouTubeInnertubeSearch(String q, JSONArray results, Set<String> seenIds) {
-                try {
-                    String apiUrl = "https://www.youtube.com/youtubei/v1/search?key=AIzaSyA8eiZmM1FaDVjRy-df2KTyQ_vz_yYM39w";
-                    JSONObject clientJson = new JSONObject();
-                    clientJson.put("clientName", "ANDROID");
-                    clientJson.put("clientVersion", "20.10.38");
-                    clientJson.put("hl", "tr");
-                    clientJson.put("gl", "TR");
+    private void fetchAudiusTracks(String endpointUrl, JSONArray results, Set<String> seenIds) {
+        try {
+            String body = httpGetSimple(endpointUrl, 9000);
+            if (body == null) return;
+            JSONObject root = new JSONObject(body);
+            JSONArray data = root.optJSONArray("data");
+            if (data == null) return;
+            for (int i = 0; i < data.length(); i++) {
+                JSONObject item = data.getJSONObject(i);
+                String tid = item.optString("id", "");
+                if (tid.isEmpty()) continue;
+                String streamUrl = "https://api.audius.co/v1/tracks/" + tid + "/stream?app_name=MuzikCepte";
+                if (seenIds.contains(streamUrl)) continue;
+                seenIds.add(streamUrl);
 
-                    JSONObject contextJson = new JSONObject();
-                    contextJson.put("client", clientJson);
-
-                    JSONObject payloadJson = new JSONObject();
-                    payloadJson.put("context", contextJson);
-                    payloadJson.put("query", q);
-
-                    byte[] postBytes = payloadJson.toString().getBytes(StandardCharsets.UTF_8);
-
-                    HttpURLConnection conn = (HttpURLConnection) new URL(apiUrl).openConnection();
-                    conn.setRequestMethod("POST");
-                    conn.setRequestProperty("Content-Type", "application/json");
-                    conn.setRequestProperty("User-Agent", "com.google.android.youtube/20.10.38 (Linux; U; Android 14; TR) gzip");
-                    conn.setDoOutput(true);
-                    conn.setConnectTimeout(8000);
-                    conn.setReadTimeout(15000);
-
-                    try (OutputStream os = conn.getOutputStream()) {
-                        os.write(postBytes);
-                        os.flush();
-                    }
-
-                    int code = conn.getResponseCode();
-                    if (code != 200) {
-                        conn.disconnect();
-                        return;
-                    }
-
-                    StringBuilder sb = new StringBuilder();
-                    try (BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8))) {
-                        String line;
-                        while ((line = reader.readLine()) != null) {
-                            sb.append(line);
-                        }
-                    }
-                    conn.disconnect();
-
-                    JSONObject root = new JSONObject(sb.toString());
-                    JSONObject contentsObj = root.optJSONObject("contents");
-                    if (contentsObj == null) return;
-                    JSONObject sectionList = contentsObj.optJSONObject("sectionListRenderer");
-                    if (sectionList == null) return;
-                    JSONArray sections = sectionList.optJSONArray("contents");
-                    if (sections == null) return;
-
-                    for (int s = 0; s < sections.length(); s++) {
-                        JSONObject sec = sections.getJSONObject(s);
-                        JSONObject itemSection = sec.optJSONObject("itemSectionRenderer");
-                        if (itemSection == null) continue;
-                        JSONArray items = itemSection.optJSONArray("contents");
-                        if (items == null) continue;
-
-                        for (int i = 0; i < items.length(); i++) {
-                            JSONObject item = items.getJSONObject(i);
-                            JSONObject videoObj = item.optJSONObject("compactVideoRenderer");
-                            if (videoObj == null) {
-                                videoObj = item.optJSONObject("videoRenderer");
-                            }
-                            if (videoObj == null) continue;
-
-                            String videoId = videoObj.optString("videoId", "");
-                            if (videoId.isEmpty() || seenIds.contains(videoId)) continue;
-                            seenIds.add(videoId);
-
-                            String title = "";
-                            JSONObject titleObj = videoObj.optJSONObject("title");
-                            if (titleObj != null) {
-                                JSONArray runs = titleObj.optJSONArray("runs");
-                                if (runs != null && runs.length() > 0) {
-                                    title = runs.getJSONObject(0).optString("text", "");
-                                } else {
-                                    title = titleObj.optString("simpleText", "");
-                                }
-                            }
-                            if (title.isEmpty()) continue;
-
-                            String artist = "";
-                            JSONObject byline = videoObj.optJSONObject("longBylineText");
-                            if (byline == null) byline = videoObj.optJSONObject("shortBylineText");
-                            if (byline != null) {
-                                JSONArray runs = byline.optJSONArray("runs");
-                                if (runs != null && runs.length() > 0) {
-                                    artist = runs.getJSONObject(0).optString("text", "");
-                                }
-                            }
-                            if (artist.isEmpty()) artist = "Müzik";
-
-                            String duration = "03:30";
-                            JSONObject lengthObj = videoObj.optJSONObject("lengthText");
-                            if (lengthObj != null) {
-                                JSONArray runs = lengthObj.optJSONArray("runs");
-                                if (runs != null && runs.length() > 0) {
-                                    duration = runs.getJSONObject(0).optString("text", "03:30");
-                                } else {
-                                    duration = lengthObj.optString("simpleText", "03:30");
-                                }
-                            }
-
-                            String art = "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg";
-
-                            JSONObject song = new JSONObject();
-                            song.put("id", videoId);
-                            song.put("title", title);
-                            song.put("artist", artist);
-                            song.put("duration", duration);
-                            song.put("art", art);
-                            song.put("thumb", art);
-
-                            results.put(song);
-                        }
-                    }
-                } catch (Exception e) {
-                    e.printStackTrace();
+                String title = item.optString("title", "Parça");
+                JSONObject userObj = item.optJSONObject("user");
+                String artist = (userObj != null) ? userObj.optString("name", "Audius Sanatçısı") : "Audius Sanatçısı";
+                int dur = item.optInt("duration", 180);
+                String art = "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400";
+                JSONObject artObj = item.optJSONObject("artwork");
+                if (artObj != null) {
+                    String a480 = artObj.optString("480x480", "");
+                    String a150 = artObj.optString("150x150", "");
+                    if (!a480.isEmpty()) art = a480;
+                    else if (!a150.isEmpty()) art = a150;
                 }
+
+                JSONObject song = new JSONObject();
+                song.put("id", streamUrl);
+                song.put("streamUrl", streamUrl);
+                song.put("title", title);
+                song.put("artist", artist);
+                song.put("duration", formatSecondsToDuration(dur));
+                song.put("art", art);
+                song.put("thumb", art);
+                song.put("badge", "🎵 Tam Parça");
+                results.put(song);
+            }
+        } catch (Throwable ignored) {}
+    }
+
+    private void fetchItunesTrTracks(String query, int limit, JSONArray results, Set<String> seenIds) {
+        try {
+            String url = "https://itunes.apple.com/search?term=" + URLEncoder.encode(query, "UTF-8") + "&country=tr&media=music&limit=" + limit;
+            String body = httpGetSimple(url, 8000);
+            if (body == null) return;
+            JSONObject root = new JSONObject(body);
+            JSONArray arr = root.optJSONArray("results");
+            if (arr == null) return;
+            for (int i = 0; i < arr.length(); i++) {
+                JSONObject item = arr.getJSONObject(i);
+                String prevUrl = item.optString("previewUrl", "");
+                if (prevUrl.isEmpty() || seenIds.contains(prevUrl)) continue;
+                seenIds.add(prevUrl);
+
+                String title = item.optString("trackName", "");
+                String artist = item.optString("artistName", "Sanatçı");
+                if (title.isEmpty()) continue;
+                String art = item.optString("artworkUrl100", "").replace("100x100bb", "400x400bb");
+                if (art.isEmpty()) art = "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400";
+
+                JSONObject song = new JSONObject();
+                song.put("id", prevUrl);
+                song.put("streamUrl", prevUrl);
+                song.put("title", title);
+                song.put("artist", artist);
+                song.put("duration", "00:30");
+                song.put("art", art);
+                song.put("thumb", art);
+                song.put("badge", "🎧 Resmi 30 sn");
+                results.put(song);
+            }
+        } catch (Throwable ignored) {}
+    }
+
+    private JSONArray parsePodcastRssEpisodes(String feedUrl, String podcastName, String podcastArt) {
+        JSONArray episodes = new JSONArray();
+        try {
+            String xml = httpGetSimple(feedUrl, 9000);
+            if (xml == null) return episodes;
+            Pattern itemPat = Pattern.compile("<item[^>]*>(.*?)</item>", Pattern.DOTALL | Pattern.CASE_INSENSITIVE);
+            Pattern titlePat = Pattern.compile("<title[^>]*>(?:<!\\[CDATA\\[)?(.*?)(?:\\]\\]>)?\\s*</title>", Pattern.DOTALL | Pattern.CASE_INSENSITIVE);
+            Pattern encPat = Pattern.compile("<enclosure[^>]*url=[\"']([^\"']+)[\"']", Pattern.CASE_INSENSITIVE);
+            Matcher im = itemPat.matcher(xml);
+            int count = 0;
+            while (im.find() && count < 15) {
+                String block = im.group(1);
+                Matcher em = encPat.matcher(block);
+                if (!em.find()) continue;
+                String audioUrl = em.group(1).replace("&amp;", "&").trim();
+                if (!audioUrl.startsWith("http")) continue;
+                String epTitle = "Bölüm " + (count + 1);
+                Matcher tm = titlePat.matcher(block);
+                if (tm.find()) {
+                    epTitle = tm.group(1).replaceAll("<[^>]+>", "").trim();
+                }
+                JSONObject ep = new JSONObject();
+                ep.put("id", audioUrl);
+                ep.put("streamUrl", audioUrl);
+                ep.put("title", epTitle);
+                ep.put("artist", podcastName != null ? podcastName : "Türkçe Podcast");
+                ep.put("duration", "Podcast");
+                ep.put("art", podcastArt != null && !podcastArt.isEmpty() ? podcastArt : "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=400");
+                ep.put("thumb", ep.getString("art"));
+                ep.put("badge", "🎙️ Tam Bölüm");
+                episodes.put(ep);
+                count++;
+            }
+        } catch (Throwable ignored) {}
+        return episodes;
+    }
+
+            @JavascriptInterface
+            public void scanDeviceMusic() {
+                runOnUiThread(() -> {
+                    String perm = (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
+                            ? android.Manifest.permission.READ_MEDIA_AUDIO
+                            : android.Manifest.permission.READ_EXTERNAL_STORAGE;
+                    if (checkSelfPermission(perm) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                        runDeviceMusicScanAsync();
+                    } else {
+                        requestPermissions(new String[]{perm}, REQ_AUDIO_SCAN);
+                    }
+                });
+            }
+
+            @JavascriptInterface
+            public void fetchLegalCatalog(String mode, String arg1, String arg2) {
+                executor.execute(() -> {
+                    try {
+                        JSONArray out = new JSONArray();
+                        Set<String> seen = new HashSet<>();
+                        if ("audius_trending".equals(mode)) {
+                            fetchAudiusTracks("https://api.audius.co/v1/tracks/trending?limit=25&app_name=MuzikCepte", out, seen);
+                        } else if ("audius_search".equals(mode)) {
+                            String q = (arg1 != null && !arg1.isEmpty()) ? arg1 : "turkish";
+                            fetchAudiusTracks("https://api.audius.co/v1/tracks/search?query=" + URLEncoder.encode(q, "UTF-8") + "&limit=22&app_name=MuzikCepte", out, seen);
+                        } else if ("itunes_tr".equals(mode)) {
+                            String q = (arg1 != null && !arg1.isEmpty()) ? arg1 : "Türkçe Pop Hit";
+                            fetchItunesTrTracks(q, 22, out, seen);
+                        } else if ("podcasts_tr".equals(mode)) {
+                            String q = (arg1 != null && !arg1.isEmpty()) ? arg1 : "türkiye";
+                            String body = httpGetSimple("https://itunes.apple.com/search?term=" + URLEncoder.encode(q, "UTF-8") + "&country=tr&media=podcast&limit=20", 9000);
+                            if (body != null) {
+                                JSONArray arr = new JSONObject(body).optJSONArray("results");
+                                if (arr != null) {
+                                    for (int i = 0; i < arr.length(); i++) {
+                                        JSONObject p = arr.getJSONObject(i);
+                                        String feed = p.optString("feedUrl", "");
+                                        if (feed.isEmpty()) continue;
+                                        JSONObject pod = new JSONObject();
+                                        pod.put("feedUrl", feed);
+                                        pod.put("name", p.optString("collectionName", "Podcast"));
+                                        pod.put("artist", p.optString("artistName", "Yayıncı"));
+                                        pod.put("genre", p.optString("primaryGenreName", "Podcast"));
+                                        pod.put("art", p.optString("artworkUrl600", p.optString("artworkUrl100", "")));
+                                        out.put(pod);
+                                    }
+                                }
+                            }
+                        } else if ("podcast_episodes".equals(mode)) {
+                            out = parsePodcastRssEpisodes(arg1, arg2, "");
+                        } else if ("radios_tr".equals(mode)) {
+                            String body = httpGetSimple("https://de1.api.radio-browser.info/json/stations/bycountrycodeexact/TR?limit=80&order=clickcount&reverse=true&hidebroken=true", 9000);
+                            if (body != null) {
+                                JSONArray arr = new JSONArray(body);
+                                for (int i = 0; i < arr.length(); i++) {
+                                    JSONObject r = arr.getJSONObject(i);
+                                    String url = r.optString("url_resolved", r.optString("url", ""));
+                                    String name = r.optString("name", "").trim();
+                                    if (url.isEmpty() || name.isEmpty() || seen.contains(url)) continue;
+                                    seen.add(url);
+                                    JSONObject ro = new JSONObject();
+                                    ro.put("name", name);
+                                    ro.put("url", url);
+                                    ro.put("genre", r.optString("tags", "Canlı Radyo").split(",")[0]);
+                                    ro.put("logo", r.optString("favicon", "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=150"));
+                                    out.put(ro);
+                                }
+                            }
+                        }
+                        final String jsonOut = out.toString();
+                        final String safeMode = mode.replace("'", "");
+                        runOnUiThread(() -> {
+                            if (webView != null) {
+                                webView.evaluateJavascript("if(window.onLegalCatalogLoaded) window.onLegalCatalogLoaded('" + safeMode + "', " + jsonOut + ");", null);
+                            }
+                        });
+                    } catch (Throwable e) {
+                        e.printStackTrace();
+                    }
+                });
             }
 
             @JavascriptInterface
             public void searchOnlineMusic(String query, int page) {
-                new Thread(() -> {
+                executor.execute(() -> {
                     try {
                         JSONArray results = new JSONArray();
                         Set<String> seenIds = new HashSet<>();
-
-                        String targetQuery = query;
-                        if (page == 2) {
-                            targetQuery = query + " şarkıları";
-                        } else if (page == 3) {
-                            targetQuery = query + " albüm";
-                        } else if (page > 3) {
-                            targetQuery = query + " hit şarkılar";
+                        String cleanQ = (query != null) ? query.trim() : "";
+                        if (!cleanQ.isEmpty()) {
+                            // 1. Audius Full-Length Legal Free Tracks
+                            fetchAudiusTracks("https://api.audius.co/v1/tracks/search?query=" + URLEncoder.encode(cleanQ, "UTF-8") + "&limit=12&app_name=MuzikCepte", results, seenIds);
+                            // 2. Apple iTunes Official TR 30s Previews
+                            fetchItunesTrTracks(cleanQ, 12, results, seenIds);
                         }
-
-                        fetchYouTubeInnertubeSearch(targetQuery, results, seenIds);
-
+                        final String jsonOut = results.toString();
                         runOnUiThread(() -> {
                             if (webView != null) {
-                                webView.evaluateJavascript("if(window.onMusicSearchResults) window.onMusicSearchResults(" + results.toString() + ", " + page + ");", null);
+                                webView.evaluateJavascript("if(window.onMusicSearchResults) window.onMusicSearchResults(" + jsonOut + ", " + page + ");", null);
                             }
                         });
-
                     } catch (Exception e) {
                         e.printStackTrace();
                         runOnUiThread(() -> {
                             if (webView != null) {
-                                webView.evaluateJavascript("if(window.onMusicSearchError) window.onMusicSearchError('" + e.getMessage() + "');", null);
+                                webView.evaluateJavascript("if(window.onMusicSearchError) window.onMusicSearchError('Arama başarısız');", null);
                             }
                         });
                     }
-                }).start();
+                });
             }
 
             @JavascriptInterface

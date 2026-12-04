@@ -2479,6 +2479,17 @@
                 </div>
             </div>
 
+            <!-- %100 Yasal 4'lü Ses Kaynağı Seçici (Audius + Cihaz MP3 + Podcast + iTunes) -->
+            <div class="pills-scroll" id="legalSourcePills" style="margin-bottom:8px;">
+                <div class="pill-item active" data-legal="audius_trending" onclick="loadLegalSource('audius_trending','',this,'🔥 Trend Tam Parçalar (Audius)')">🔥 Trend Tam Parçalar</div>
+                <div class="pill-item" data-legal="audius_tr" onclick="loadLegalSource('audius_search','turkish istanbul',this,'🇹🇷 Türkçe & İstanbul (Tam)')">🇹🇷 Türkçe &amp; İstanbul</div>
+                <div class="pill-item" data-legal="audius_lofi" onclick="loadLegalSource('audius_search','lofi chill',this,'☕ Lo-Fi & Odak (Tam)')">☕ Lo-Fi &amp; Odak</div>
+                <div class="pill-item" data-legal="audius_sport" onclick="loadLegalSource('audius_search','workout hip hop',this,'💪 Spor & Enerji (Tam)')">💪 Spor &amp; Enerji</div>
+                <div class="pill-item" data-legal="podcasts_tr" onclick="loadLegalSource('podcasts_tr','türkiye',this,'🎙️ Türkçe Podcastler')">🎙️ Türkçe Podcastler</div>
+                <div class="pill-item" data-legal="device_mp3" onclick="triggerDeviceMusicScan(this)">📂 Telefonumdaki MP3</div>
+                <div class="pill-item" data-legal="itunes_tr" onclick="loadLegalSource('itunes_tr','Mert Demir Semicenk Simge',this,'🎧 Popüler TR (Resmi 30 sn)')">🎧 Popüler TR (30 sn)</div>
+            </div>
+
             <!-- Categories & Genres Scroll -->
             <div class="pills-scroll" id="categoryPills">
                 <div class="pill-item active" data-cat="all">🌟 Tümü</div>
@@ -2598,6 +2609,10 @@
                 </span>
             </div>
 
+            <div style="margin-bottom:12px;">
+                <button class="studio-btn secondary" id="loadMoreRadiosBtn" style="width:100%; padding:10px; font-size:12px;" onclick="loadExtraTurkishRadios()">🌍 +80 Canlı Türkiye Radyosu Daha Yükle (Ücretsiz)</button>
+            </div>
+
             <div id="radios-container"></div>
         </section>
 
@@ -2606,6 +2621,7 @@
             <!-- Muud Tarzı Kütüphane Filtre Çubuğu -->
             <div class="lib-filter-pills" id="libFilterPills">
                 <button class="lib-filter-pill active" onclick="setLibPill(this); showCustomPlaylistsList()">📁 Listelerim</button>
+                <button class="lib-filter-pill" onclick="setLibPill(this); triggerDeviceMusicScanFromLib()">📂 Telefonum (MP3)</button>
                 <button class="lib-filter-pill" onclick="setLibPill(this); showRecentTracksList()">🕒 Son Çalınanlar</button>
                 <button class="lib-filter-pill" onclick="setLibPill(this); showTopPlayedList()">🏆 2026 Top</button>
                 <button class="lib-filter-pill" onclick="setLibPill(this); showLibraryArtistsList()">🎤 Sanatçılar</button>
@@ -3464,7 +3480,7 @@
                 <b>MüzikCepte</b>, 5846 sayılı Fikir ve Sanat Eserleri Kanunu (FSEK) ve 5651 sayılı İnternet Ortamında Yapılan Yayınların Düzenlenmesi Kanunu kapsamında <b>"Yer Sağlayıcı / Arama Arayüzü"</b> prensibiyle faaliyet göstermektedir.
             </p>
             <p style="font-size:12px; color:var(--text-sub); line-height:1.6; margin-bottom:12px;">
-                Uygulamamız sunucularında hiçbir ses veya video dosyası depolanmamakta olup; içerikler YouTube açık API servisi ve RTÜK lisanslı internet radyoları üzerinden kullanıcılara sunulmaktadır.
+                Uygulamamız sunucularında telifli eser depolanmamakta olup; içerikler <b>Audius</b> açık sanatçı ağı, <b>Apple iTunes</b> resmi önizleme/podcast servisi, kullanıcının kendi cihaz müzikleri ve lisanslı canlı internet radyoları üzerinden sunulmaktadır.
             </p>
             <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:12px; margin-bottom:14px;">
                 <div style="font-size:12px; font-weight:700; color:#F59E0B; margin-bottom:4px;">📩 Uyar-Kaldır (Notice & Takedown) Bildirimi:</div>
@@ -3488,7 +3504,30 @@
     </div>
 
     <!-- YouTube IFrame API -->
-    <script src="https://www.youtube.com/iframe_api"></script>
+    <!-- Rehberli Ortak Liste Modalı (Ekranda Sabit Kalır, Adım Adım Anlatır) -->
+    <div class="vip-modal" id="sharedPlaylistModal" style="display:none; z-index:99997;">
+        <div class="vip-card" style="max-width:390px; width:92%; max-height:90vh; overflow-y:auto; padding:20px 16px; box-sizing:border-box; text-align:left;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <span style="font-size:16.5px; font-weight:900; color:#fff;">🤝 Arkadaşınla Ortak Liste</span>
+                <button class="icon-btn" onclick="closeSharedPlaylistModal()">✕</button>
+            </div>
+
+            <div style="background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.38); border-radius:14px; padding:11px 12px; margin-bottom:12px; font-size:12px; line-height:1.5; color:#E2E8F0;">
+                <div style="font-weight:900; color:#38BDF8; margin-bottom:4px;">💡 Nasıl Çalışır? (2 Kolay Adım)</div>
+                <div style="margin-bottom:5px;"><b>1️⃣ Kendi Listeni Paylaşmak İçin:</b> Önce <b>➕ Yeni Liste</b> oluşturup içine şarkı ekle. Sonra listenin yanındaki <b>🤝 Paylaş</b> butonuna bas ve çıkan mesajı WhatsApp/Telegram'dan arkadaşına gönder!</div>
+                <div><b>2️⃣ Arkadaşının Listesini Eklemek İçin:</b> Arkadaşının sana gönderdiği mesajın tamamını (içindeki <code style="color:#FCD34D;">MC-LIST:...</code> koduyla birlikte) aşağıya yapıştır ve <b>Listeyi Ekle</b>'ye bas!</div>
+            </div>
+
+            <textarea id="sharedPlaylistCodeInput" rows="3" placeholder="Arkadaşından gelen ortak liste mesajını buraya yapıştır..." style="width:100%; background:rgba(15,23,42,0.88); border:1.5px solid rgba(255,255,255,0.16); border-radius:12px; padding:10px 12px; color:#fff; font-size:12.5px; resize:none; outline:none; margin-bottom:9px; font-family:inherit;"></textarea>
+
+            <div id="sharedPlaylistMsgBox" style="display:none; padding:10px 12px; border-radius:12px; font-size:12px; font-weight:700; line-height:1.45; margin-bottom:10px;"></div>
+
+            <button class="studio-btn" style="width:100%; margin-bottom:8px;" onclick="submitSharedPlaylistCode()">📥 Arkadaşımın Listesini Ekle</button>
+            <button class="studio-btn secondary" style="width:100%;" onclick="closeSharedPlaylistModal(); promptCreatePlaylist();">➕ Önce Kendi Listemi Oluştur</button>
+        </div>
+    </div>
+
+    <!-- Legal Direct Audio Mode (Zero YouTube) -->
 
     <script>
         // Override visibility to keep playing audio in background / screen locked
@@ -3662,7 +3701,7 @@
                         <img src="${t.art || t.thumb || 'https://i.ytimg.com/vi/' + t.id + '/hqdefault.jpg'}" class="track-thumb" alt="art" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300'">
                         <div class="track-info">
                             <div class="track-name">${escapeHtml(t.title)}</div>
-                            <div class="track-artist">${escapeHtml(t.artist)}</div>
+                            <div class="track-artist">${escapeHtml(t.artist)}${t.badge ? ' <span style="font-size:9.5px; padding:1px 6px; border-radius:8px; background:rgba(16,185,129,0.2); color:#6EE7B7; font-weight:800; margin-left:4px;">' + escapeHtml(t.badge) + '</span>' : ''}</div>
                         </div>
                     </div>
                     <div class="track-right">
@@ -3818,18 +3857,19 @@
             updatePlayButtons();
             updateFavBadges();
 
-            // Hardware C++ Android Audio Streamer via RapidAPI MP3 (100% Pure Audio, Zero Video, Instant Buffering)
+            // Hardware C++ Android Audio Streamer (100% Legal Direct Stream — Zero YouTube)
+            const directTarget = t.streamUrl || t.id;
             if (window.AndroidBridge && window.AndroidBridge.playTrackNative) {
-                if (ytPlayer && ytReady && ytPlayer.pauseVideo) {
-                    try { ytPlayer.pauseVideo(); } catch(e){}
-                }
-                window.AndroidBridge.playTrackNative(t.id, t.title, t.artist, t.art || t.thumb || '');
-            } else if (ytPlayer && ytReady && ytPlayer.loadVideoById) {
-                ytPlayer.loadVideoById({
-                    videoId: t.id
-                });
+                window.AndroidBridge.playTrackNative(directTarget, t.title, t.artist, t.art || t.thumb || '');
+            } else if (directTarget && String(directTarget).startsWith('http') && radioAudio) {
+                try {
+                    radioAudio.pause();
+                    radioAudio.src = directTarget;
+                    radioAudio.load();
+                    radioAudio.play().catch(() => {});
+                } catch(e) {}
             } else {
-                pendingTrackToPlay = t.id;
+                pendingTrackToPlay = directTarget;
             }
 
             notifyAndroidBackground(true);
@@ -3849,10 +3889,12 @@
             // Arama sonuçlarındaki TÜM şarkıları sırayla çalma listesi yap (başka sanatçıya geçmez!)
             CURRENT_PLAYLIST = SEARCH_RESULTS.map(item => ({
                 id: item.id,
+                streamUrl: item.streamUrl || item.id,
                 title: item.title,
                 artist: item.artist,
                 duration: item.duration || "03:30",
-                art: item.art || item.thumb || ('https://i.ytimg.com/vi/' + item.id + '/hqdefault.jpg')
+                badge: item.badge || "",
+                art: item.art || item.thumb || 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300'
             }));
             loadTrack(idx, true);
         }
@@ -5094,7 +5136,7 @@
                         <img src="${t.art || t.thumb || 'https://i.ytimg.com/vi/' + t.id + '/hqdefault.jpg'}" class="track-thumb" alt="art" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300'">
                         <div class="track-info">
                             <div class="track-name">${escapeHtml(t.title)}</div>
-                            <div class="track-artist">${escapeHtml(t.artist)}</div>
+                            <div class="track-artist">${escapeHtml(t.artist)}${t.badge ? ' <span style="font-size:9.5px; padding:1px 6px; border-radius:8px; background:rgba(16,185,129,0.2); color:#6EE7B7; font-weight:800; margin-left:4px;">' + escapeHtml(t.badge) + '</span>' : ''}</div>
                         </div>
                     </div>
                     <div class="track-right" style="gap:8px;">
@@ -6991,12 +7033,39 @@
                 }
             };
 
+            window.closeSharedPlaylistModal = function() {
+                const m = document.getElementById('sharedPlaylistModal');
+                if (m) m.style.display = 'none';
+            };
+
             window.importSharedPlaylistPrompt = function() {
-                const raw = prompt('Arkadaşının gönderdiği MC-LIST kodunu buraya yapıştır:');
-                if (!raw || !raw.trim()) return;
+                const m = document.getElementById('sharedPlaylistModal');
+                const inp = document.getElementById('sharedPlaylistCodeInput');
+                const box = document.getElementById('sharedPlaylistMsgBox');
+                if (inp) inp.value = '';
+                if (box) box.style.display = 'none';
+                if (m) m.style.display = 'flex';
+            };
+
+            window.submitSharedPlaylistCode = function() {
+                const inp = document.getElementById('sharedPlaylistCodeInput');
+                const box = document.getElementById('sharedPlaylistMsgBox');
+                const raw = inp ? inp.value.trim() : '';
+                function showBox(isErr, html) {
+                    if (!box) return;
+                    box.style.display = 'block';
+                    box.style.background = isErr ? 'rgba(244,63,94,0.18)' : 'rgba(16,185,129,0.2)';
+                    box.style.border = isErr ? '1px solid rgba(244,63,94,0.55)' : '1px solid rgba(16,185,129,0.55)';
+                    box.style.color = isErr ? '#FECDD3' : '#A7F3D0';
+                    box.innerHTML = html;
+                }
+                if (!raw) {
+                    showBox(true, '⚠️ Henüz bir kod yapıştırmadın!<br>Önce arkadaşın kendi listesindeki <b>🤝 Paylaş</b> butonuna basıp mesajı sana göndermeli; ya da alttaki <b>➕ Önce Kendi Listemi Oluştur</b> butonuna basarak kendi listeni yapıp paylaşabilirsin.');
+                    return;
+                }
                 const match = raw.match(/MC-LIST:([A-Za-z0-9+/=]+)/);
                 if (!match) {
-                    showToast('❌ Geçersiz liste kodu! MC-LIST: ile başlamalı.');
+                    showBox(true, '⚠️ Bu metinde geçerli bir <b>MC-LIST:...</b> ortak liste kodu bulunamadı!<br>Lütfen önce <b>➕ Yeni Liste</b> oluşturup içine şarkı ekleyerek <b>🤝 Paylaş</b> tuşundan kod üret ya da arkadaşının sana gönderdiği mesajın tamamını buraya yapıştır.');
                     return;
                 }
                 try {
@@ -7005,10 +7074,11 @@
                     if (!obj || !obj.n || !Array.isArray(obj.t)) throw new Error('bad');
                     const tracks = obj.t.map(arr => ({
                         id: arr[0],
+                        streamUrl: arr[0],
                         title: arr[1] || 'Şarkı',
                         artist: arr[2] || 'MüzikCepte',
                         duration: '03:30',
-                        art: 'https://i.ytimg.com/vi/' + arr[0] + '/hqdefault.jpg'
+                        art: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300'
                     }));
                     CUSTOM_PLAYLISTS.unshift({
                         id: 'pl_shared_' + Date.now(),
@@ -7017,9 +7087,10 @@
                     });
                     saveCustomPlaylistsToStorage();
                     showCustomPlaylistsList();
-                    showToast(`✅ "${obj.n}" ortak listesi (${tracks.length} şarkı) eklendi!`);
+                    showBox(false, `✅ Harika! <b>"${escapeHtml(obj.n)}"</b> ortak listesi (${tracks.length} şarkı) Çalma Listelerim bölümüne eklendi!`);
+                    setTimeout(() => window.closeSharedPlaylistModal(), 1800);
                 } catch(e) {
-                    showToast('❌ Liste kodu okunamadı.');
+                    showBox(true, '❌ Kod eksik veya hatalı kopyalanmış görünüyor. Arkadaşının gönderdiği mesajın tamamını tekrar yapıştırmayı dene.');
                 }
             };
 
@@ -7887,6 +7958,204 @@
                 updateHomeGreeting();
                 renderHomeRecentStrip();
             } catch(e) {}
+
+            // ==========================================================
+            // v2.4.0 YASAL TEST MOTORU (AUDIUS + CİHAZ MP3 + PODCAST + RADYO + ITUNES)
+            // ==========================================================
+            let activeLegalTitle = '🔥 Trend Tam Parçalar (Audius)';
+            let activePodcastList = [];
+            let deviceScanTargetLib = false;
+
+            window.loadLegalSource = function(mode, arg1, pillEl, label) {
+                document.querySelectorAll('#legalSourcePills .pill-item').forEach(p => p.classList.remove('active'));
+                if (pillEl) pillEl.classList.add('active');
+                activeLegalTitle = label || 'Yasal Müzikler';
+                const hdr = document.getElementById('sectionHeaderTitle');
+                if (hdr) hdr.innerText = activeLegalTitle;
+                const container = document.getElementById('track-list-container');
+                if (container) {
+                    container.innerHTML = '<div style="text-align:center; padding:34px 16px; color:var(--accent-purple); font-weight:700;">⚡ Yasal kaynak yükleniyor...</div>';
+                }
+                if (window.AndroidBridge && window.AndroidBridge.fetchLegalCatalog) {
+                    window.AndroidBridge.fetchLegalCatalog(mode, arg1 || '', '');
+                } else {
+                    // Direct browser fallback for Playwright/desktop testing
+                    if (mode === 'audius_trending' || mode === 'audius_search') {
+                        const url = mode === 'audius_trending'
+                            ? 'https://api.audius.co/v1/tracks/trending?limit=18&app_name=MuzikCepte'
+                            : 'https://api.audius.co/v1/tracks/search?query=' + encodeURIComponent(arg1 || 'turkish') + '&limit=18&app_name=MuzikCepte';
+                        fetch(url).then(r => r.json()).then(j => {
+                            const tracks = (j.data || []).map(item => {
+                                const sid = 'https://api.audius.co/v1/tracks/' + item.id + '/stream?app_name=MuzikCepte';
+                                const m = Math.floor((item.duration || 180) / 60);
+                                const s = (item.duration || 180) % 60;
+                                return {
+                                    id: sid, streamUrl: sid,
+                                    title: item.title || 'Parça',
+                                    artist: (item.user && item.user.name) || 'Audius',
+                                    duration: String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0'),
+                                    art: (item.artwork && (item.artwork['480x480'] || item.artwork['150x150'])) || 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300',
+                                    badge: '🎵 Tam Parça'
+                                };
+                            });
+                            window.onLegalCatalogLoaded(mode, tracks);
+                        }).catch(() => {});
+                    } else if (mode === 'podcasts_tr') {
+                        fetch('https://itunes.apple.com/search?term=' + encodeURIComponent(arg1 || 'türkiye') + '&country=tr&media=podcast&limit=15')
+                            .then(r => r.json()).then(j => {
+                                const pods = (j.results || []).filter(p => p.feedUrl).map(p => ({
+                                    feedUrl: p.feedUrl, name: p.collectionName, artist: p.artistName,
+                                    genre: p.primaryGenreName, art: p.artworkUrl600 || p.artworkUrl100 || ''
+                                }));
+                                window.onLegalCatalogLoaded('podcasts_tr', pods);
+                            }).catch(() => {});
+                    } else if (mode === 'itunes_tr') {
+                        fetch('https://itunes.apple.com/search?term=' + encodeURIComponent(arg1 || 'Mert Demir') + '&country=tr&media=music&limit=18')
+                            .then(r => r.json()).then(j => {
+                                const tracks = (j.results || []).filter(x => x.previewUrl).map(x => ({
+                                    id: x.previewUrl, streamUrl: x.previewUrl,
+                                    title: x.trackName, artist: x.artistName, duration: '00:30',
+                                    art: (x.artworkUrl100 || '').replace('100x100bb','400x400bb'),
+                                    badge: '🎧 Resmi 30 sn'
+                                }));
+                                window.onLegalCatalogLoaded('itunes_tr', tracks);
+                            }).catch(() => {});
+                    }
+                }
+            };
+
+            window.onLegalCatalogLoaded = function(mode, data) {
+                try {
+                    const list = Array.isArray(data) ? data : [];
+                    if (mode === 'podcasts_tr') {
+                        activePodcastList = list;
+                        const container = document.getElementById('track-list-container');
+                        const badge = document.getElementById('trackCountBadge');
+                        if (badge) badge.innerText = list.length + ' Podcast';
+                        if (!container) return;
+                        if (list.length === 0) {
+                            container.innerHTML = '<div style="text-align:center; padding:30px; color:var(--text-sub);">Podcast yüklenemedi.</div>';
+                            return;
+                        }
+                        container.innerHTML = list.map((p, i) => `
+                            <div class="track-card" onclick="openPodcastEpisodes(${i})">
+                                <div class="track-left">
+                                    <img src="${p.art || 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=300'}" class="track-thumb" alt="pod">
+                                    <div class="track-info">
+                                        <div class="track-name">${escapeHtml(p.name)}</div>
+                                        <div class="track-artist">${escapeHtml(p.artist)} • <span style="color:#38BDF8;">🎙️ Bölümleri Aç</span></div>
+                                    </div>
+                                </div>
+                                <div class="play-btn-circle">➔</div>
+                            </div>
+                        `).join('');
+                        return;
+                    }
+                    if (mode === 'radios_tr') {
+                        const existingUrls = new Set(RADIOS.map(r => r.url));
+                        let added = 0;
+                        list.forEach(r => {
+                            if (r && r.url && !existingUrls.has(r.url)) {
+                                existingUrls.add(r.url);
+                                RADIOS.push(r);
+                                added++;
+                            }
+                        });
+                        renderRadios();
+                        const btn = document.getElementById('loadMoreRadiosBtn');
+                        if (btn) btn.innerText = `✅ Toplam ${RADIOS.length} Canlı Türkiye Radyosu Yüklü`;
+                        showToast(`📻 +${added} yeni canlı Türkiye radyosu eklendi!`);
+                        return;
+                    }
+                    if (list.length > 0) {
+                        CURRENT_PLAYLIST = list;
+                        renderTracks(CURRENT_PLAYLIST);
+                    } else {
+                        const container = document.getElementById('track-list-container');
+                        if (container) container.innerHTML = '<div style="text-align:center; padding:30px; color:var(--text-sub);">Bu kategoride sonuç bulunamadı.</div>';
+                    }
+                } catch(e) {
+                    console.warn('onLegalCatalogLoaded err:', e);
+                }
+            };
+
+            window.openPodcastEpisodes = function(podIdx) {
+                const pod = activePodcastList[podIdx];
+                if (!pod || !pod.feedUrl) return;
+                const hdr = document.getElementById('sectionHeaderTitle');
+                if (hdr) hdr.innerText = '🎙️ ' + pod.name;
+                const container = document.getElementById('track-list-container');
+                if (container) container.innerHTML = '<div style="text-align:center; padding:34px; color:#38BDF8; font-weight:700;">⚡ Podcast bölümleri yükleniyor...</div>';
+                if (window.AndroidBridge && window.AndroidBridge.fetchLegalCatalog) {
+                    window.AndroidBridge.fetchLegalCatalog('podcast_episodes', pod.feedUrl, pod.name);
+                } else {
+                    showToast('🎙️ Android cihazda tam podcast bölümleri doğrudan açılır!');
+                }
+            };
+
+            window.triggerDeviceMusicScan = function(pillEl) {
+                deviceScanTargetLib = false;
+                document.querySelectorAll('#legalSourcePills .pill-item').forEach(p => p.classList.remove('active'));
+                if (pillEl) pillEl.classList.add('active');
+                const hdr = document.getElementById('sectionHeaderTitle');
+                if (hdr) hdr.innerText = '📂 Telefonumdaki Müzikler (MP3)';
+                if (window.AndroidBridge && window.AndroidBridge.scanDeviceMusic) {
+                    window.AndroidBridge.scanDeviceMusic();
+                } else {
+                    showToast('📂 Cihaz MP3 taraması Android telefonunda anında çalışır!');
+                }
+            };
+
+            window.triggerDeviceMusicScanFromLib = function() {
+                deviceScanTargetLib = true;
+                if (window.AndroidBridge && window.AndroidBridge.scanDeviceMusic) {
+                    window.AndroidBridge.scanDeviceMusic();
+                } else {
+                    renderCustomLibraryTrackList('📂 Telefonumdaki Müzikler (0)', [], 'Android telefonunda kendi MP3 / M4A / FLAC müziklerin burada taranıp Ekolayzer + Slowed+Reverb ile çalar!');
+                }
+            };
+
+            window.onDeviceMusicScanned = function(tracks) {
+                const list = Array.isArray(tracks) ? tracks : [];
+                if (deviceScanTargetLib) {
+                    renderCustomLibraryTrackList(`📂 Telefonumdaki Müzikler (${list.length})`, list, 'Telefon hafızasında MP3 şarkı bulunamadı. İndirdiğin müzikler buraya otomatik düşer!');
+                } else {
+                    if (list.length > 0) {
+                        CURRENT_PLAYLIST = list;
+                        renderTracks(CURRENT_PLAYLIST);
+                        showToast(`📂 Telefonundan ${list.length} şarkı bulundu!`);
+                    } else {
+                        const container = document.getElementById('track-list-container');
+                        if (container) container.innerHTML = '<div style="text-align:center; padding:32px; color:var(--text-sub);">📂 Telefon hafızasında MP3 bulunamadı.</div>';
+                    }
+                }
+            };
+
+            window.loadExtraTurkishRadios = function() {
+                const btn = document.getElementById('loadMoreRadiosBtn');
+                if (btn) btn.innerText = '⚡ Türkiye radyoları yükleniyor...';
+                if (window.AndroidBridge && window.AndroidBridge.fetchLegalCatalog) {
+                    window.AndroidBridge.fetchLegalCatalog('radios_tr', '', '');
+                } else {
+                    fetch('https://de1.api.radio-browser.info/json/stations/bycountrycodeexact/TR?limit=60&order=clickcount&reverse=true&hidebroken=true')
+                        .then(r => r.json()).then(arr => {
+                            const mapped = (arr || []).filter(x => x.url_resolved && x.name).map(x => ({
+                                name: x.name.trim(), url: x.url_resolved,
+                                genre: (x.tags || 'Canlı Radyo').split(',')[0],
+                                logo: x.favicon || 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=150'
+                            }));
+                            window.onLegalCatalogLoaded('radios_tr', mapped);
+                        }).catch(() => {});
+                }
+            };
+
+            // Auto-load Audius Trending legal full-length songs on launch!
+            setTimeout(() => {
+                try {
+                    const firstLegal = document.querySelector('#legalSourcePills .pill-item[data-legal="audius_trending"]');
+                    window.loadLegalSource('audius_trending', '', firstLegal, '🔥 Trend Tam Parçalar (Audius)');
+                } catch(e) {}
+            }, 350);
         })();
 </script>
 </body>
